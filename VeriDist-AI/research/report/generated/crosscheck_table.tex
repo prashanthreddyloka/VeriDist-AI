@@ -1,0 +1,15 @@
+\begin{table}[h]\centering\small
+\begin{adjustbox}{max width=\linewidth}\begin{tabular}{llllr}\toprule
+Benchmark & Specification & Fault model & Outcome & Distinct states \\\midrule
+consensus & baseline.tla (hand-written) & dup\_reorder & PASS & 6,916 \\
+ & compiled reference & dup\_reorder & PASS & 6,916 \\
+consensus & faulty.tla (hand-written) & dup\_reorder & SAFETY\_VIOLATION & 5,004 \\
+mutual\_exclusion & baseline.tla (hand-written) & dup\_reorder & PASS & 2,715 \\
+ & compiled reference & dup\_reorder & PASS & 2,715 \\
+mutual\_exclusion & faulty.tla (hand-written) & dup\_reorder & SAFETY\_VIOLATION & 349 \\
+reliable\_delivery & baseline.tla (hand-written) & crash\_dup & PASS & 836 \\
+ & compiled reference & crash\_dup & PASS & 836 \\
+reliable\_delivery & faulty.tla (hand-written) & crash\_dup & SAFETY\_VIOLATION & 37 \\
+\bottomrule\end{tabular}\end{adjustbox}
+\caption{Independent cross-check of the compiler: hand-written specifications vs. the compiled reference candidate (identical distinct-state counts are expected).}
+\end{table}

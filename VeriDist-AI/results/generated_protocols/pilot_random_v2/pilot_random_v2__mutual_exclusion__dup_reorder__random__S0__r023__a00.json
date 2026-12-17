@@ -1,0 +1,45 @@
+{
+  "attempt": 0,
+  "outcome": "DEADLOCK",
+  "candidate": {
+    "protocol_id": "pilot_random_v2__mutual_exclusion__dup_reorder__random__S0__r023-a0",
+    "benchmark": "mutual_exclusion",
+    "rules": [
+      {
+        "handler": "on_request",
+        "accept_guards": [
+          "request_is_fresh"
+        ],
+        "wait_guards": [],
+        "effects": [
+          "assign_request_owner",
+          "send_grant_with_request_id"
+        ],
+        "reject_effects": []
+      },
+      {
+        "handler": "on_release",
+        "accept_guards": [],
+        "wait_guards": [
+          "owner_matches_process",
+          "owner_matches_request"
+        ],
+        "effects": [
+          "clear_owner"
+        ],
+        "reject_effects": []
+      },
+      {
+        "handler": "on_grant",
+        "accept_guards": [],
+        "wait_guards": [
+          "grant_matches_request",
+          "process_is_waiting"
+        ],
+        "effects": [],
+        "reject_effects": []
+      }
+    ],
+    "rationale": "uniform random sample (non-LLM baseline)"
+  }
+}

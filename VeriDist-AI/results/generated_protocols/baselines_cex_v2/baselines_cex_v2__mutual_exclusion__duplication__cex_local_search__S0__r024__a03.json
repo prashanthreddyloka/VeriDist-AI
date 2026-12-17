@@ -1,0 +1,46 @@
+{
+  "attempt": 3,
+  "outcome": "SAFETY_VIOLATION",
+  "candidate": {
+    "protocol_id": "baselines_cex_v2__mutual_exclusion__duplication__cex_local_search__S0__r024-a3",
+    "benchmark": "mutual_exclusion",
+    "rules": [
+      {
+        "handler": "on_grant",
+        "accept_guards": [
+          "process_is_waiting"
+        ],
+        "wait_guards": [],
+        "effects": [
+          "enter_critical_section"
+        ],
+        "reject_effects": []
+      },
+      {
+        "handler": "on_release",
+        "accept_guards": [
+          "owner_matches_process",
+          "owner_matches_request"
+        ],
+        "wait_guards": [],
+        "effects": [
+          "clear_owner"
+        ],
+        "reject_effects": []
+      },
+      {
+        "handler": "on_request",
+        "accept_guards": [
+          "owner_is_empty"
+        ],
+        "wait_guards": [],
+        "effects": [
+          "record_served_request",
+          "send_grant_without_request_id"
+        ],
+        "reject_effects": []
+      }
+    ],
+    "rationale": null
+  }
+}

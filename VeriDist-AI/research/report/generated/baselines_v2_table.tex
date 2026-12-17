@@ -1,0 +1,10 @@
+\begin{table}[h]\centering\small
+\begin{adjustbox}{max width=\linewidth}\begin{tabular}{llllrrrrr}\toprule
+Benchmark & Fault & Model & Str. & Runs & Verified [95\% CI] & 1st try & Held-out & Cand./verified \\\midrule
+mutual\_exclusion & dup1\_reorder & cex\_local\_search & S0 & 30 & 0\% [0\%, 11\%] & 0\% & -- & -- \\
+mutual\_exclusion & dup1\_reorder & random & S0 & 30 & 0\% [0\%, 11\%] & 0\% & -- & -- \\
+reliable\_delivery & dup1\_reorder & cex\_local\_search & S0 & 30 & 17\% [7\%, 34\%] & 3\% & 20\% (5) & 53.6 \\
+reliable\_delivery & dup1\_reorder & random & S0 & 30 & 30\% [17\%, 48\%] & 3\% & 0\% (9) & 27.7 \\
+\bottomrule\end{tabular}\end{adjustbox}
+\caption{baselines\_v2: verified success (training configuration, verification version 2).}
+\end{table}

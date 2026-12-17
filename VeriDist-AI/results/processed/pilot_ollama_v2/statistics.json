@@ -1,0 +1,954 @@
+{
+  "mutual_exclusion / dup1_reorder / qwen3b": {
+    "success_counts": {
+      "S0": [
+        0,
+        1
+      ],
+      "S1": [
+        0,
+        1
+      ],
+      "S2": [
+        0,
+        1
+      ],
+      "S3": [
+        0,
+        1
+      ],
+      "SH": [
+        0,
+        1
+      ]
+    },
+    "pairwise_fisher_holm": [
+      {
+        "a": "S0",
+        "b": "S1",
+        "successes_a": 0,
+        "n_a": 1,
+        "successes_b": 0,
+        "n_b": 1,
+        "difference": 0.0,
+        "diff_ci_low": -0.7934506856227626,
+        "diff_ci_high": 0.7934506856227626,
+        "cohens_h": 0.0,
+        "odds_ratio": NaN,
+        "p_value": 1.0,
+        "p_holm": 1.0
+      },
+      {
+        "a": "S0",
+        "b": "S2",
+        "successes_a": 0,
+        "n_a": 1,
+        "successes_b": 0,
+        "n_b": 1,
+        "difference": 0.0,
+        "diff_ci_low": -0.7934506856227626,
+        "diff_ci_high": 0.7934506856227626,
+        "cohens_h": 0.0,
+        "odds_ratio": NaN,
+        "p_value": 1.0,
+        "p_holm": 1.0
+      },
+      {
+        "a": "S0",
+        "b": "S3",
+        "successes_a": 0,
+        "n_a": 1,
+        "successes_b": 0,
+        "n_b": 1,
+        "difference": 0.0,
+        "diff_ci_low": -0.7934506856227626,
+        "diff_ci_high": 0.7934506856227626,
+        "cohens_h": 0.0,
+        "odds_ratio": NaN,
+        "p_value": 1.0,
+        "p_holm": 1.0
+      },
+      {
+        "a": "S0",
+        "b": "SH",
+        "successes_a": 0,
+        "n_a": 1,
+        "successes_b": 0,
+        "n_b": 1,
+        "difference": 0.0,
+        "diff_ci_low": -0.7934506856227626,
+        "diff_ci_high": 0.7934506856227626,
+        "cohens_h": 0.0,
+        "odds_ratio": NaN,
+        "p_value": 1.0,
+        "p_holm": 1.0
+      },
+      {
+        "a": "S1",
+        "b": "S2",
+        "successes_a": 0,
+        "n_a": 1,
+        "successes_b": 0,
+        "n_b": 1,
+        "difference": 0.0,
+        "diff_ci_low": -0.7934506856227626,
+        "diff_ci_high": 0.7934506856227626,
+        "cohens_h": 0.0,
+        "odds_ratio": NaN,
+        "p_value": 1.0,
+        "p_holm": 1.0
+      },
+      {
+        "a": "S1",
+        "b": "S3",
+        "successes_a": 0,
+        "n_a": 1,
+        "successes_b": 0,
+        "n_b": 1,
+        "difference": 0.0,
+        "diff_ci_low": -0.7934506856227626,
+        "diff_ci_high": 0.7934506856227626,
+        "cohens_h": 0.0,
+        "odds_ratio": NaN,
+        "p_value": 1.0,
+        "p_holm": 1.0
+      },
+      {
+        "a": "S1",
+        "b": "SH",
+        "successes_a": 0,
+        "n_a": 1,
+        "successes_b": 0,
+        "n_b": 1,
+        "difference": 0.0,
+        "diff_ci_low": -0.7934506856227626,
+        "diff_ci_high": 0.7934506856227626,
+        "cohens_h": 0.0,
+        "odds_ratio": NaN,
+        "p_value": 1.0,
+        "p_holm": 1.0
+      },
+      {
+        "a": "S2",
+        "b": "S3",
+        "successes_a": 0,
+        "n_a": 1,
+        "successes_b": 0,
+        "n_b": 1,
+        "difference": 0.0,
+        "diff_ci_low": -0.7934506856227626,
+        "diff_ci_high": 0.7934506856227626,
+        "cohens_h": 0.0,
+        "odds_ratio": NaN,
+        "p_value": 1.0,
+        "p_holm": 1.0
+      },
+      {
+        "a": "S2",
+        "b": "SH",
+        "successes_a": 0,
+        "n_a": 1,
+        "successes_b": 0,
+        "n_b": 1,
+        "difference": 0.0,
+        "diff_ci_low": -0.7934506856227626,
+        "diff_ci_high": 0.7934506856227626,
+        "cohens_h": 0.0,
+        "odds_ratio": NaN,
+        "p_value": 1.0,
+        "p_holm": 1.0
+      },
+      {
+        "a": "S3",
+        "b": "SH",
+        "successes_a": 0,
+        "n_a": 1,
+        "successes_b": 0,
+        "n_b": 1,
+        "difference": 0.0,
+        "diff_ci_low": -0.7934506856227626,
+        "diff_ci_high": 0.7934506856227626,
+        "cohens_h": 0.0,
+        "odds_ratio": NaN,
+        "p_value": 1.0,
+        "p_holm": 1.0
+      }
+    ],
+    "logrank": [
+      {
+        "a": "S0",
+        "b": "S1",
+        "chi2": 0.0,
+        "p_value": 1.0
+      },
+      {
+        "a": "S0",
+        "b": "S2",
+        "chi2": 0.0,
+        "p_value": 1.0
+      },
+      {
+        "a": "S0",
+        "b": "S3",
+        "chi2": 0.0,
+        "p_value": 1.0
+      },
+      {
+        "a": "S0",
+        "b": "SH",
+        "chi2": 0.0,
+        "p_value": 1.0
+      },
+      {
+        "a": "S1",
+        "b": "S2",
+        "chi2": 0.0,
+        "p_value": 1.0
+      },
+      {
+        "a": "S1",
+        "b": "S3",
+        "chi2": 0.0,
+        "p_value": 1.0
+      },
+      {
+        "a": "S1",
+        "b": "SH",
+        "chi2": 0.0,
+        "p_value": 1.0
+      },
+      {
+        "a": "S2",
+        "b": "S3",
+        "chi2": 0.0,
+        "p_value": 1.0
+      },
+      {
+        "a": "S2",
+        "b": "SH",
+        "chi2": 0.0,
+        "p_value": 1.0
+      },
+      {
+        "a": "S3",
+        "b": "SH",
+        "chi2": 0.0,
+        "p_value": 1.0
+      }
+    ]
+  },
+  "mutual_exclusion / dup1_reorder / qwen7b": {
+    "success_counts": {
+      "S0": [
+        0,
+        1
+      ],
+      "S1": [
+        0,
+        1
+      ],
+      "S2": [
+        0,
+        1
+      ],
+      "S3": [
+        0,
+        1
+      ],
+      "SH": [
+        0,
+        1
+      ]
+    },
+    "pairwise_fisher_holm": [
+      {
+        "a": "S0",
+        "b": "S1",
+        "successes_a": 0,
+        "n_a": 1,
+        "successes_b": 0,
+        "n_b": 1,
+        "difference": 0.0,
+        "diff_ci_low": -0.7934506856227626,
+        "diff_ci_high": 0.7934506856227626,
+        "cohens_h": 0.0,
+        "odds_ratio": NaN,
+        "p_value": 1.0,
+        "p_holm": 1.0
+      },
+      {
+        "a": "S0",
+        "b": "S2",
+        "successes_a": 0,
+        "n_a": 1,
+        "successes_b": 0,
+        "n_b": 1,
+        "difference": 0.0,
+        "diff_ci_low": -0.7934506856227626,
+        "diff_ci_high": 0.7934506856227626,
+        "cohens_h": 0.0,
+        "odds_ratio": NaN,
+        "p_value": 1.0,
+        "p_holm": 1.0
+      },
+      {
+        "a": "S0",
+        "b": "S3",
+        "successes_a": 0,
+        "n_a": 1,
+        "successes_b": 0,
+        "n_b": 1,
+        "difference": 0.0,
+        "diff_ci_low": -0.7934506856227626,
+        "diff_ci_high": 0.7934506856227626,
+        "cohens_h": 0.0,
+        "odds_ratio": NaN,
+        "p_value": 1.0,
+        "p_holm": 1.0
+      },
+      {
+        "a": "S0",
+        "b": "SH",
+        "successes_a": 0,
+        "n_a": 1,
+        "successes_b": 0,
+        "n_b": 1,
+        "difference": 0.0,
+        "diff_ci_low": -0.7934506856227626,
+        "diff_ci_high": 0.7934506856227626,
+        "cohens_h": 0.0,
+        "odds_ratio": NaN,
+        "p_value": 1.0,
+        "p_holm": 1.0
+      },
+      {
+        "a": "S1",
+        "b": "S2",
+        "successes_a": 0,
+        "n_a": 1,
+        "successes_b": 0,
+        "n_b": 1,
+        "difference": 0.0,
+        "diff_ci_low": -0.7934506856227626,
+        "diff_ci_high": 0.7934506856227626,
+        "cohens_h": 0.0,
+        "odds_ratio": NaN,
+        "p_value": 1.0,
+        "p_holm": 1.0
+      },
+      {
+        "a": "S1",
+        "b": "S3",
+        "successes_a": 0,
+        "n_a": 1,
+        "successes_b": 0,
+        "n_b": 1,
+        "difference": 0.0,
+        "diff_ci_low": -0.7934506856227626,
+        "diff_ci_high": 0.7934506856227626,
+        "cohens_h": 0.0,
+        "odds_ratio": NaN,
+        "p_value": 1.0,
+        "p_holm": 1.0
+      },
+      {
+        "a": "S1",
+        "b": "SH",
+        "successes_a": 0,
+        "n_a": 1,
+        "successes_b": 0,
+        "n_b": 1,
+        "difference": 0.0,
+        "diff_ci_low": -0.7934506856227626,
+        "diff_ci_high": 0.7934506856227626,
+        "cohens_h": 0.0,
+        "odds_ratio": NaN,
+        "p_value": 1.0,
+        "p_holm": 1.0
+      },
+      {
+        "a": "S2",
+        "b": "S3",
+        "successes_a": 0,
+        "n_a": 1,
+        "successes_b": 0,
+        "n_b": 1,
+        "difference": 0.0,
+        "diff_ci_low": -0.7934506856227626,
+        "diff_ci_high": 0.7934506856227626,
+        "cohens_h": 0.0,
+        "odds_ratio": NaN,
+        "p_value": 1.0,
+        "p_holm": 1.0
+      },
+      {
+        "a": "S2",
+        "b": "SH",
+        "successes_a": 0,
+        "n_a": 1,
+        "successes_b": 0,
+        "n_b": 1,
+        "difference": 0.0,
+        "diff_ci_low": -0.7934506856227626,
+        "diff_ci_high": 0.7934506856227626,
+        "cohens_h": 0.0,
+        "odds_ratio": NaN,
+        "p_value": 1.0,
+        "p_holm": 1.0
+      },
+      {
+        "a": "S3",
+        "b": "SH",
+        "successes_a": 0,
+        "n_a": 1,
+        "successes_b": 0,
+        "n_b": 1,
+        "difference": 0.0,
+        "diff_ci_low": -0.7934506856227626,
+        "diff_ci_high": 0.7934506856227626,
+        "cohens_h": 0.0,
+        "odds_ratio": NaN,
+        "p_value": 1.0,
+        "p_holm": 1.0
+      }
+    ],
+    "logrank": [
+      {
+        "a": "S0",
+        "b": "S1",
+        "chi2": 0.0,
+        "p_value": 1.0
+      },
+      {
+        "a": "S0",
+        "b": "S2",
+        "chi2": 0.0,
+        "p_value": 1.0
+      },
+      {
+        "a": "S0",
+        "b": "S3",
+        "chi2": 0.0,
+        "p_value": 1.0
+      },
+      {
+        "a": "S0",
+        "b": "SH",
+        "chi2": 0.0,
+        "p_value": 1.0
+      },
+      {
+        "a": "S1",
+        "b": "S2",
+        "chi2": 0.0,
+        "p_value": 1.0
+      },
+      {
+        "a": "S1",
+        "b": "S3",
+        "chi2": 0.0,
+        "p_value": 1.0
+      },
+      {
+        "a": "S1",
+        "b": "SH",
+        "chi2": 0.0,
+        "p_value": 1.0
+      },
+      {
+        "a": "S2",
+        "b": "S3",
+        "chi2": 0.0,
+        "p_value": 1.0
+      },
+      {
+        "a": "S2",
+        "b": "SH",
+        "chi2": 0.0,
+        "p_value": 1.0
+      },
+      {
+        "a": "S3",
+        "b": "SH",
+        "chi2": 0.0,
+        "p_value": 1.0
+      }
+    ]
+  },
+  "reliable_delivery / dup1_reorder / qwen3b": {
+    "success_counts": {
+      "S0": [
+        0,
+        1
+      ],
+      "S1": [
+        0,
+        1
+      ],
+      "S2": [
+        0,
+        1
+      ],
+      "S3": [
+        0,
+        1
+      ],
+      "SH": [
+        0,
+        1
+      ]
+    },
+    "pairwise_fisher_holm": [
+      {
+        "a": "S0",
+        "b": "S1",
+        "successes_a": 0,
+        "n_a": 1,
+        "successes_b": 0,
+        "n_b": 1,
+        "difference": 0.0,
+        "diff_ci_low": -0.7934506856227626,
+        "diff_ci_high": 0.7934506856227626,
+        "cohens_h": 0.0,
+        "odds_ratio": NaN,
+        "p_value": 1.0,
+        "p_holm": 1.0
+      },
+      {
+        "a": "S0",
+        "b": "S2",
+        "successes_a": 0,
+        "n_a": 1,
+        "successes_b": 0,
+        "n_b": 1,
+        "difference": 0.0,
+        "diff_ci_low": -0.7934506856227626,
+        "diff_ci_high": 0.7934506856227626,
+        "cohens_h": 0.0,
+        "odds_ratio": NaN,
+        "p_value": 1.0,
+        "p_holm": 1.0
+      },
+      {
+        "a": "S0",
+        "b": "S3",
+        "successes_a": 0,
+        "n_a": 1,
+        "successes_b": 0,
+        "n_b": 1,
+        "difference": 0.0,
+        "diff_ci_low": -0.7934506856227626,
+        "diff_ci_high": 0.7934506856227626,
+        "cohens_h": 0.0,
+        "odds_ratio": NaN,
+        "p_value": 1.0,
+        "p_holm": 1.0
+      },
+      {
+        "a": "S0",
+        "b": "SH",
+        "successes_a": 0,
+        "n_a": 1,
+        "successes_b": 0,
+        "n_b": 1,
+        "difference": 0.0,
+        "diff_ci_low": -0.7934506856227626,
+        "diff_ci_high": 0.7934506856227626,
+        "cohens_h": 0.0,
+        "odds_ratio": NaN,
+        "p_value": 1.0,
+        "p_holm": 1.0
+      },
+      {
+        "a": "S1",
+        "b": "S2",
+        "successes_a": 0,
+        "n_a": 1,
+        "successes_b": 0,
+        "n_b": 1,
+        "difference": 0.0,
+        "diff_ci_low": -0.7934506856227626,
+        "diff_ci_high": 0.7934506856227626,
+        "cohens_h": 0.0,
+        "odds_ratio": NaN,
+        "p_value": 1.0,
+        "p_holm": 1.0
+      },
+      {
+        "a": "S1",
+        "b": "S3",
+        "successes_a": 0,
+        "n_a": 1,
+        "successes_b": 0,
+        "n_b": 1,
+        "difference": 0.0,
+        "diff_ci_low": -0.7934506856227626,
+        "diff_ci_high": 0.7934506856227626,
+        "cohens_h": 0.0,
+        "odds_ratio": NaN,
+        "p_value": 1.0,
+        "p_holm": 1.0
+      },
+      {
+        "a": "S1",
+        "b": "SH",
+        "successes_a": 0,
+        "n_a": 1,
+        "successes_b": 0,
+        "n_b": 1,
+        "difference": 0.0,
+        "diff_ci_low": -0.7934506856227626,
+        "diff_ci_high": 0.7934506856227626,
+        "cohens_h": 0.0,
+        "odds_ratio": NaN,
+        "p_value": 1.0,
+        "p_holm": 1.0
+      },
+      {
+        "a": "S2",
+        "b": "S3",
+        "successes_a": 0,
+        "n_a": 1,
+        "successes_b": 0,
+        "n_b": 1,
+        "difference": 0.0,
+        "diff_ci_low": -0.7934506856227626,
+        "diff_ci_high": 0.7934506856227626,
+        "cohens_h": 0.0,
+        "odds_ratio": NaN,
+        "p_value": 1.0,
+        "p_holm": 1.0
+      },
+      {
+        "a": "S2",
+        "b": "SH",
+        "successes_a": 0,
+        "n_a": 1,
+        "successes_b": 0,
+        "n_b": 1,
+        "difference": 0.0,
+        "diff_ci_low": -0.7934506856227626,
+        "diff_ci_high": 0.7934506856227626,
+        "cohens_h": 0.0,
+        "odds_ratio": NaN,
+        "p_value": 1.0,
+        "p_holm": 1.0
+      },
+      {
+        "a": "S3",
+        "b": "SH",
+        "successes_a": 0,
+        "n_a": 1,
+        "successes_b": 0,
+        "n_b": 1,
+        "difference": 0.0,
+        "diff_ci_low": -0.7934506856227626,
+        "diff_ci_high": 0.7934506856227626,
+        "cohens_h": 0.0,
+        "odds_ratio": NaN,
+        "p_value": 1.0,
+        "p_holm": 1.0
+      }
+    ],
+    "logrank": [
+      {
+        "a": "S0",
+        "b": "S1",
+        "chi2": 0.0,
+        "p_value": 1.0
+      },
+      {
+        "a": "S0",
+        "b": "S2",
+        "chi2": 0.0,
+        "p_value": 1.0
+      },
+      {
+        "a": "S0",
+        "b": "S3",
+        "chi2": 0.0,
+        "p_value": 1.0
+      },
+      {
+        "a": "S0",
+        "b": "SH",
+        "chi2": 0.0,
+        "p_value": 1.0
+      },
+      {
+        "a": "S1",
+        "b": "S2",
+        "chi2": 0.0,
+        "p_value": 1.0
+      },
+      {
+        "a": "S1",
+        "b": "S3",
+        "chi2": 0.0,
+        "p_value": 1.0
+      },
+      {
+        "a": "S1",
+        "b": "SH",
+        "chi2": 0.0,
+        "p_value": 1.0
+      },
+      {
+        "a": "S2",
+        "b": "S3",
+        "chi2": 0.0,
+        "p_value": 1.0
+      },
+      {
+        "a": "S2",
+        "b": "SH",
+        "chi2": 0.0,
+        "p_value": 1.0
+      },
+      {
+        "a": "S3",
+        "b": "SH",
+        "chi2": 0.0,
+        "p_value": 1.0
+      }
+    ]
+  },
+  "reliable_delivery / dup1_reorder / qwen7b": {
+    "success_counts": {
+      "S0": [
+        1,
+        1
+      ],
+      "S1": [
+        1,
+        1
+      ],
+      "S2": [
+        1,
+        1
+      ],
+      "S3": [
+        1,
+        1
+      ],
+      "SH": [
+        1,
+        1
+      ]
+    },
+    "pairwise_fisher_holm": [
+      {
+        "a": "S0",
+        "b": "S1",
+        "successes_a": 1,
+        "n_a": 1,
+        "successes_b": 1,
+        "n_b": 1,
+        "difference": 0.0,
+        "diff_ci_low": -0.7934506856227626,
+        "diff_ci_high": 0.7934506856227626,
+        "cohens_h": 0.0,
+        "odds_ratio": NaN,
+        "p_value": 1.0,
+        "p_holm": 1.0
+      },
+      {
+        "a": "S0",
+        "b": "S2",
+        "successes_a": 1,
+        "n_a": 1,
+        "successes_b": 1,
+        "n_b": 1,
+        "difference": 0.0,
+        "diff_ci_low": -0.7934506856227626,
+        "diff_ci_high": 0.7934506856227626,
+        "cohens_h": 0.0,
+        "odds_ratio": NaN,
+        "p_value": 1.0,
+        "p_holm": 1.0
+      },
+      {
+        "a": "S0",
+        "b": "S3",
+        "successes_a": 1,
+        "n_a": 1,
+        "successes_b": 1,
+        "n_b": 1,
+        "difference": 0.0,
+        "diff_ci_low": -0.7934506856227626,
+        "diff_ci_high": 0.7934506856227626,
+        "cohens_h": 0.0,
+        "odds_ratio": NaN,
+        "p_value": 1.0,
+        "p_holm": 1.0
+      },
+      {
+        "a": "S0",
+        "b": "SH",
+        "successes_a": 1,
+        "n_a": 1,
+        "successes_b": 1,
+        "n_b": 1,
+        "difference": 0.0,
+        "diff_ci_low": -0.7934506856227626,
+        "diff_ci_high": 0.7934506856227626,
+        "cohens_h": 0.0,
+        "odds_ratio": NaN,
+        "p_value": 1.0,
+        "p_holm": 1.0
+      },
+      {
+        "a": "S1",
+        "b": "S2",
+        "successes_a": 1,
+        "n_a": 1,
+        "successes_b": 1,
+        "n_b": 1,
+        "difference": 0.0,
+        "diff_ci_low": -0.7934506856227626,
+        "diff_ci_high": 0.7934506856227626,
+        "cohens_h": 0.0,
+        "odds_ratio": NaN,
+        "p_value": 1.0,
+        "p_holm": 1.0
+      },
+      {
+        "a": "S1",
+        "b": "S3",
+        "successes_a": 1,
+        "n_a": 1,
+        "successes_b": 1,
+        "n_b": 1,
+        "difference": 0.0,
+        "diff_ci_low": -0.7934506856227626,
+        "diff_ci_high": 0.7934506856227626,
+        "cohens_h": 0.0,
+        "odds_ratio": NaN,
+        "p_value": 1.0,
+        "p_holm": 1.0
+      },
+      {
+        "a": "S1",
+        "b": "SH",
+        "successes_a": 1,
+        "n_a": 1,
+        "successes_b": 1,
+        "n_b": 1,
+        "difference": 0.0,
+        "diff_ci_low": -0.7934506856227626,
+        "diff_ci_high": 0.7934506856227626,
+        "cohens_h": 0.0,
+        "odds_ratio": NaN,
+        "p_value": 1.0,
+        "p_holm": 1.0
+      },
+      {
+        "a": "S2",
+        "b": "S3",
+        "successes_a": 1,
+        "n_a": 1,
+        "successes_b": 1,
+        "n_b": 1,
+        "difference": 0.0,
+        "diff_ci_low": -0.7934506856227626,
+        "diff_ci_high": 0.7934506856227626,
+        "cohens_h": 0.0,
+        "odds_ratio": NaN,
+        "p_value": 1.0,
+        "p_holm": 1.0
+      },
+      {
+        "a": "S2",
+        "b": "SH",
+        "successes_a": 1,
+        "n_a": 1,
+        "successes_b": 1,
+        "n_b": 1,
+        "difference": 0.0,
+        "diff_ci_low": -0.7934506856227626,
+        "diff_ci_high": 0.7934506856227626,
+        "cohens_h": 0.0,
+        "odds_ratio": NaN,
+        "p_value": 1.0,
+        "p_holm": 1.0
+      },
+      {
+        "a": "S3",
+        "b": "SH",
+        "successes_a": 1,
+        "n_a": 1,
+        "successes_b": 1,
+        "n_b": 1,
+        "difference": 0.0,
+        "diff_ci_low": -0.7934506856227626,
+        "diff_ci_high": 0.7934506856227626,
+        "cohens_h": 0.0,
+        "odds_ratio": NaN,
+        "p_value": 1.0,
+        "p_holm": 1.0
+      }
+    ],
+    "logrank": [
+      {
+        "a": "S0",
+        "b": "S1",
+        "chi2": 0.0,
+        "p_value": 1.0
+      },
+      {
+        "a": "S0",
+        "b": "S2",
+        "chi2": 1.0,
+        "p_value": 0.31731050786291115
+      },
+      {
+        "a": "S0",
+        "b": "S3",
+        "chi2": 0.0,
+        "p_value": 1.0
+      },
+      {
+        "a": "S0",
+        "b": "SH",
+        "chi2": 0.0,
+        "p_value": 1.0
+      },
+      {
+        "a": "S1",
+        "b": "S2",
+        "chi2": 1.0,
+        "p_value": 0.31731050786291115
+      },
+      {
+        "a": "S1",
+        "b": "S3",
+        "chi2": 0.0,
+        "p_value": 1.0
+      },
+      {
+        "a": "S1",
+        "b": "SH",
+        "chi2": 0.0,
+        "p_value": 1.0
+      },
+      {
+        "a": "S2",
+        "b": "S3",
+        "chi2": 1.0,
+        "p_value": 0.31731050786291115
+      },
+      {
+        "a": "S2",
+        "b": "SH",
+        "chi2": 1.0,
+        "p_value": 0.31731050786291115
+      },
+      {
+        "a": "S3",
+        "b": "SH",
+        "chi2": 0.0,
+        "p_value": 1.0
+      }
+    ]
+  }
+}

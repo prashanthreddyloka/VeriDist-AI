@@ -1,0 +1,41 @@
+{
+  "attempt": 9,
+  "outcome": "DEADLOCK",
+  "candidate": {
+    "protocol_id": "baselines_cex_v2__mutual_exclusion__dup_reorder__cex_local_search__S0__r012-a9",
+    "benchmark": "mutual_exclusion",
+    "rules": [
+      {
+        "handler": "on_grant",
+        "accept_guards": [],
+        "wait_guards": [
+          "grant_matches_request",
+          "process_is_waiting"
+        ],
+        "effects": [],
+        "reject_effects": []
+      },
+      {
+        "handler": "on_release",
+        "accept_guards": [],
+        "wait_guards": [
+          "owner_matches_request"
+        ],
+        "effects": [],
+        "reject_effects": []
+      },
+      {
+        "handler": "on_request",
+        "accept_guards": [],
+        "wait_guards": [
+          "owner_is_empty"
+        ],
+        "effects": [
+          "send_grant_without_request_id"
+        ],
+        "reject_effects": []
+      }
+    ],
+    "rationale": null
+  }
+}

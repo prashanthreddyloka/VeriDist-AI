@@ -1,0 +1,34 @@
+{
+  "attempt": 9,
+  "outcome": "DEADLOCK",
+  "candidate": {
+    "protocol_id": "baselines_cex_v2__reliable_delivery__duplication__cex_local_search__S0__r024-a9",
+    "benchmark": "reliable_delivery",
+    "rules": [
+      {
+        "handler": "on_ack",
+        "accept_guards": [
+          "ack_matches_current"
+        ],
+        "wait_guards": [],
+        "effects": [],
+        "reject_effects": []
+      },
+      {
+        "handler": "on_data",
+        "accept_guards": [
+          "id_not_in_persistent_dedup"
+        ],
+        "wait_guards": [],
+        "effects": [
+          "record_volatile_dedup",
+          "send_ack"
+        ],
+        "reject_effects": [
+          "send_ack_on_reject"
+        ]
+      }
+    ],
+    "rationale": null
+  }
+}

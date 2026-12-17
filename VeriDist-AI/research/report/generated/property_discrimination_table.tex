@@ -1,0 +1,15 @@
+\begin{table}[h]\centering\small
+\begin{adjustbox}{max width=\linewidth}\begin{tabular}{llrr}\toprule
+Benchmark & Property & Candidates violating & \ldots{} as the only violation \\\midrule
+mutual\_exclusion & TypeOK & 0 & 0 \\
+mutual\_exclusion & MutualExclusion & 387 & 160 \\
+mutual\_exclusion & RequestIntegrity & 247 & 0 \\
+mutual\_exclusion & ReleaseIntegrity & 44 & 0 \\
+mutual\_exclusion & ProgressPossible & 1,660 & 1,570 \\
+reliable\_delivery & TypeOK & 948 & 0 \\
+reliable\_delivery & NoDuplicateEffects & 1,536 & 128 \\
+reliable\_delivery & NoUnauthorizedDelivery & 0 & 0 \\
+reliable\_delivery & AckIntegrity & 2,186 & 662 \\
+reliable\_delivery & ProgressPossible & 8,514 & 6,392 \\
+\bottomrule\end{tabular}\end{adjustbox}
+\caption{Which properties discriminate between candidates (all violations per candidate, not only the first). A property never violated holds by construction in this vocabulary.}\label{tab:propdisc}\end{table}

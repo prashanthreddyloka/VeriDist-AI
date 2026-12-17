@@ -1,0 +1,60 @@
+# Benchmark definition (TRUSTED). See requirements.md for the prose model.
+name: mutual_exclusion
+# Version history: see CHANGELOG at the end of this file.
+version: 2
+title: Coordinator-based distributed mutual exclusion
+template: template.tla
+properties: invariants.tla
+vocabulary: vocabulary.yaml
+requirements: requirements.md
+
+# TLA+ constants. Scale constants vary between training and held-out runs;
+# fault constants are derived from the fault model (configs/fault_models.yaml).
+scale_constants: [N, MaxReq]
+fault_constants:
+  duplication: DupBudget
+  loss: LossBudget
+  reorder: Reorder
+unsupported_faults: [crash]
+
+# Properties that must hold in every reachable state.
+safety_invariants: [TypeOK, MutualExclusion, RequestIntegrity, ReleaseIntegrity]
+
+# Invariant that a useful protocol must VIOLATE (non-vacuity witness).
+witness_invariant: NoClientEverInCS
+witness_meaning: some client can enter its critical section
+
+# Deadlock (= getting stuck before Terminated) is a failure in every fault
+# model. Since version 2, a stuck state is excused only after a message has
+# actually been lost (LossOccurred in template.tla).
+deadlock_check_disabled_when: []
+
+# State invariants that express progress (a violation is a DEADLOCK).
+progress_invariants: [ProgressPossible]
+
+# Universal progress, checked with TLC under FairSpec (verification profile v2).
+fair_spec: FairSpec
+liveness_properties: [EveryRequestServed]
+
+# Where the message handled by each action comes from (for trace annotation).
+message_sources:
+  CoordOnRequest: toCoord[p][i]
+  CoordOnRelease: toCoord[p][i]
+  ClientOnGrant: toProc[p][i]
+
+# Which synthesised handler each TLA+ action belongs to (used by the
+# counterexample-guided local-search baseline).
+action_handlers:
+  CoordOnRequest: on_request
+  CoordOnRelease: on_release
+  ClientOnGrant: on_grant
+
+# CHANGELOG
+# NOTE v2: protocol and fault steps are separated; progress is the
+#     invariant ProgressPossible (ENABLED <<ProtocolNext>>_vars); in v1 an
+#     enabled loss/crash step could mask a stuck protocol in TLC's deadlock check.
+# v1 (2026-12-09): initial version; deadlock checking disabled under loss.
+#     Used by experiment pilot_random (results/raw/pilot_random).
+# v2 (2026-12-13): stuck states excused only after an actual loss
+#     (LossOccurred); progress checked in every fault model via
+#     ProgressPossible; liveness EveryRequestServed under WF_vars(ProtocolNext).

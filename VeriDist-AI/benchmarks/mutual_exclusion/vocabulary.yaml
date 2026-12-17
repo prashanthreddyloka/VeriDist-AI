@@ -1,0 +1,86 @@
+# TRUSTED vocabulary for Benchmark 1 (mutual exclusion).
+#
+# A candidate protocol is a choice, for every handler below, of
+#   accept_guards  - if any is FALSE the message is consumed and discarded
+#                    (and the chosen reject_effects apply);
+#   wait_guards    - if any is FALSE the message stays in the channel and the
+#                    handler is disabled until the guard becomes TRUE;
+#   effects        - state updates applied when the message is accepted;
+#   reject_effects - state updates applied when the message is discarded.
+#
+# Models only ever emit the identifiers below. The TLA+ fragments are written
+# by the benchmark author and are inserted by a deterministic compiler.
+# Two effects in one rule may not write the same variable.
+
+benchmark: mutual_exclusion
+message_var: m
+
+handlers:
+  on_request:
+    node: coordinator
+    description: >
+      The coordinator receives a lock request message m = [type |-> "req",
+      pid |-> requesting process, rid |-> request identifier].
+    writable: [owner, ownerReq, served, toProc]
+    guards:
+      owner_is_empty:
+        tla: "owner = None"
+        description: No process currently holds the lock.
+      request_is_fresh:
+        tla: "m.rid > served[m.pid]"
+        description: >
+          The request id is larger than the last request id the coordinator
+          has granted to the same process (requires record_served_request to
+          be meaningful).
+    effects:
+      assign_request_owner:
+        writes: {owner: "m.pid", ownerReq: "m.rid"}
+        description: Record (m.pid, m.rid) as the current lock owner.
+      record_served_request:
+        writes: {served: "[served EXCEPT ![m.pid] = m.rid]"}
+        description: Remember m.rid as the last granted request of m.pid.
+      send_grant_with_request_id:
+        writes: {toProc: "[toProc EXCEPT ![m.pid] = Append(@, Grant(m.pid, m.rid))]"}
+        description: Send grant(pid, rid) carrying the request identifier.
+      send_grant_without_request_id:
+        writes: {toProc: "[toProc EXCEPT ![m.pid] = Append(@, Grant(m.pid, 0))]"}
+        description: Send grant(pid, 0); the grant does not identify the request.
+    reject_effects: {}
+
+  on_release:
+    node: coordinator
+    description: >
+      The coordinator receives a release message m = [type |-> "rel",
+      pid |-> releasing process, rid |-> request identifier being released].
+    writable: [owner, ownerReq, served, toProc]
+    guards:
+      owner_matches_process:
+        tla: "owner = m.pid"
+        description: The releasing process is the current owner.
+      owner_matches_request:
+        tla: "owner = m.pid /\\ ownerReq = m.rid"
+        description: The released (process, request id) pair is the current owner.
+    effects:
+      clear_owner:
+        writes: {owner: "None", ownerReq: "0"}
+        description: Mark the lock as free.
+    reject_effects: {}
+
+  on_grant:
+    node: client
+    description: >
+      Client p receives a grant message m = [type |-> "grant", pid |-> p,
+      rid |-> request identifier carried by the grant, or 0].
+    writable: [pc]
+    guards:
+      process_is_waiting:
+        tla: "pc[p] = \"waiting\""
+        description: The client is currently waiting for the lock.
+      grant_matches_request:
+        tla: "m.rid = reqId[p]"
+        description: The grant carries the client's current request identifier.
+    effects:
+      enter_critical_section:
+        writes: {pc: "[pc EXCEPT ![p] = \"CS\"]"}
+        description: The client enters its critical section.
+    reject_effects: {}

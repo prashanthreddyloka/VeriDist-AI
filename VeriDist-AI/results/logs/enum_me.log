@@ -1,0 +1,18 @@
+mutual_exclusion/dup1_reorder_sample2000: 2000 candidates, 0 done, 2000 to go
+  500/2000  2.07 cand/s  eta 12 min
+  1000/2000  2.12 cand/s  eta 8 min
+  1500/2000  2.13 cand/s  eta 4 min
+  2000/2000  2.16 cand/s  eta 0 min
+{
+  "evaluated": 2000,
+  "verdicts": {
+    "DEADLOCK": 1570,
+    "SAFETY_VIOLATION": 430
+  },
+  "pass_fraction": 0.0,
+  "distinct_behaviours": 327,
+  "distinct_passing_behaviours": 0,
+  "never_violated_properties": [
+    "TypeOK"
+  ]
+}

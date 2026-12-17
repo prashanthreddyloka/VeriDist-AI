@@ -1,0 +1,9 @@
+# FROZEN: expected outcomes under benchmark/verification version 1 (pilot_random).
+# Expected TLC outcomes at the training scale (NAcc=3, MaxBallot=2).
+ref_paxos_style:         {dup_reorder: PASS}
+propose_own_value:       {dup_reorder: SAFETY_VIOLATION/Agreement}
+minority_quorum:         {dup_reorder: SAFETY_VIOLATION/Agreement}
+promise_without_history: {dup_reorder: SAFETY_VIOLATION/Agreement}
+accept_ignores_promise:  {dup_reorder: SAFETY_VIOLATION/Agreement}
+promise_not_recorded:    {dup_reorder: SAFETY_VIOLATION/Agreement}
+strict_accept:           {dup_reorder: VACUOUS/NothingChosen}

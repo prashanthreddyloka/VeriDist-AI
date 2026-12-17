@@ -1,0 +1,33 @@
+{
+  "protocol_id": "sequence_number_only",
+  "benchmark": "reliable_delivery",
+  "rationale": "Defect: in-order acceptance with a volatile expected-id counter; correct without crashes, but the counter resets on a crash.",
+  "rules": [
+    {
+      "handler": "on_data",
+      "accept_guards": [
+        "id_is_expected"
+      ],
+      "wait_guards": [],
+      "effects": [
+        "apply_effect",
+        "advance_expected",
+        "send_ack"
+      ],
+      "reject_effects": [
+        "send_ack_on_reject"
+      ]
+    },
+    {
+      "handler": "on_ack",
+      "accept_guards": [
+        "ack_matches_current"
+      ],
+      "wait_guards": [],
+      "effects": [
+        "advance_next"
+      ],
+      "reject_effects": []
+    }
+  ]
+}

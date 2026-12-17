@@ -1,0 +1,20 @@
+# Expected TLC outcomes, verification profile v2, training scale (K=2, Retries=2, Cap=2).
+# v1 outcomes preserved in expected_outcomes_v1.yaml. v2 adds the crash fault model
+# for four variants; no v1 outcome changed.
+
+ref_persistent_dedup:
+  {normal: PASS, duplication: PASS, reordering: PASS, dup_reorder: PASS, loss: PASS, crash: PASS, crash_dup: PASS, lossy_dup: PASS}
+volatile_dedup_only:
+  {normal: PASS, dup_reorder: PASS, lossy_dup: PASS, crash: SAFETY_VIOLATION/NoDuplicateEffects, crash_dup: SAFETY_VIOLATION/NoDuplicateEffects}
+sequence_number_only:
+  {normal: PASS, dup_reorder: PASS, lossy_dup: PASS, crash: SAFETY_VIOLATION/NoDuplicateEffects, crash_dup: SAFETY_VIOLATION/NoDuplicateEffects}
+no_dedup:
+  {normal: SAFETY_VIOLATION/NoDuplicateEffects, dup_reorder: SAFETY_VIOLATION/NoDuplicateEffects, crash: SAFETY_VIOLATION/NoDuplicateEffects}
+no_reack_on_duplicate:
+  {normal: PASS, dup_reorder: PASS, crash_dup: PASS, loss: DEADLOCK, lossy_dup: DEADLOCK, crash: PASS}
+stale_ack_advances:
+  {normal: SAFETY_VIOLATION/AckIntegrity, dup_reorder: SAFETY_VIOLATION/AckIntegrity, crash: SAFETY_VIOLATION/AckIntegrity}
+ack_before_apply:
+  {normal: SAFETY_VIOLATION/AckIntegrity, crash: SAFETY_VIOLATION/AckIntegrity}
+never_acks:
+  {normal: DEADLOCK, lossy_dup: DEADLOCK, crash: DEADLOCK}

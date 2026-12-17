@@ -1,0 +1,62 @@
+{
+  "mutual_exclusion / dup_reorder / random": {
+    "success_counts": {
+      "S0": [
+        0,
+        30
+      ]
+    },
+    "pairwise_fisher_holm": [],
+    "logrank": []
+  },
+  "mutual_exclusion / duplication / random": {
+    "success_counts": {
+      "S0": [
+        0,
+        30
+      ]
+    },
+    "pairwise_fisher_holm": [],
+    "logrank": []
+  },
+  "mutual_exclusion / normal / random": {
+    "success_counts": {
+      "S0": [
+        6,
+        30
+      ]
+    },
+    "pairwise_fisher_holm": [],
+    "logrank": []
+  },
+  "reliable_delivery / dup_reorder / random": {
+    "success_counts": {
+      "S0": [
+        7,
+        30
+      ]
+    },
+    "pairwise_fisher_holm": [],
+    "logrank": []
+  },
+  "reliable_delivery / duplication / random": {
+    "success_counts": {
+      "S0": [
+        5,
+        30
+      ]
+    },
+    "pairwise_fisher_holm": [],
+    "logrank": []
+  },
+  "reliable_delivery / normal / random": {
+    "success_counts": {
+      "S0": [
+        12,
+        30
+      ]
+    },
+    "pairwise_fisher_holm": [],
+    "logrank": []
+  }
+}

@@ -1,0 +1,41 @@
+{
+  "benchmark": "mutual_exclusion",
+  "fault_model": "dup1_reorder",
+  "benchmark_version": 2,
+  "candidate_space_size": 34992,
+  "evaluated": 2000,
+  "mode": "uniform sample of 2000",
+  "complete": true,
+  "verdicts": {
+    "DEADLOCK": 1570,
+    "SAFETY_VIOLATION": 430
+  },
+  "pass_fraction": 0.0,
+  "random_success_probability_10_draws": 0.0,
+  "distinct_behaviours": 327,
+  "distinct_passing_behaviours": 0,
+  "first_pass_index_canonical_order": null,
+  "property_violations": {
+    "TypeOK": 0,
+    "MutualExclusion": 387,
+    "RequestIntegrity": 247,
+    "ReleaseIntegrity": 44,
+    "ProgressPossible": 1660
+  },
+  "property_sole_violation": {
+    "TypeOK": 0,
+    "MutualExclusion": 160,
+    "RequestIntegrity": 0,
+    "ReleaseIntegrity": 0,
+    "ProgressPossible": 1570
+  },
+  "never_violated_properties": [
+    "TypeOK"
+  ],
+  "safety_and_progress_ok_but_vacuous": 0,
+  "witness_ok_but_liveness_violated": 0,
+  "inconclusive": 0,
+  "total_tlc_seconds": 1848.7,
+  "mean_seconds_per_candidate": 0.924,
+  "passing_candidates": []
+}

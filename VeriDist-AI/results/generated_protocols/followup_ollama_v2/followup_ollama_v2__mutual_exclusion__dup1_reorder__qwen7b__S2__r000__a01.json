@@ -1,0 +1,52 @@
+{
+  "attempt": 1,
+  "outcome": "DEADLOCK",
+  "candidate": {
+    "protocol_id": "followup_ollama_v2__mutual_exclusion__dup1_reorder__qwen7b__S2__r000-a1",
+    "benchmark": "mutual_exclusion",
+    "rules": [
+      {
+        "handler": "on_request",
+        "accept_guards": [
+          "owner_is_empty"
+        ],
+        "wait_guards": [
+          "request_is_fresh"
+        ],
+        "effects": [
+          "assign_request_owner",
+          "record_served_request",
+          "send_grant_with_request_id"
+        ],
+        "reject_effects": []
+      },
+      {
+        "handler": "on_release",
+        "accept_guards": [
+          "owner_matches_process"
+        ],
+        "wait_guards": [
+          "owner_matches_request"
+        ],
+        "effects": [
+          "clear_owner"
+        ],
+        "reject_effects": []
+      },
+      {
+        "handler": "on_grant",
+        "accept_guards": [
+          "grant_matches_request"
+        ],
+        "wait_guards": [
+          "process_is_waiting"
+        ],
+        "effects": [
+          "enter_critical_section"
+        ],
+        "reject_effects": []
+      }
+    ],
+    "rationale": "This protocol ensures that only one client can enter the critical section at a time and that each client's request is handled correctly by the coordinator. It uses guards to filter messages and effects to update the coordinator and client states. The protocol handles message duplication and reordering by ensuring that requests and grants are processed correctly even if they arrive out of order."
+  }
+}

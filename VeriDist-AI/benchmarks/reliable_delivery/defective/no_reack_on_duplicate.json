@@ -1,0 +1,31 @@
+{
+  "protocol_id": "no_reack_on_duplicate",
+  "benchmark": "reliable_delivery",
+  "rationale": "Defect: duplicates are dropped silently; if an ack is lost, retransmissions are never acknowledged and the sender gets stuck.",
+  "rules": [
+    {
+      "handler": "on_data",
+      "accept_guards": [
+        "id_not_in_persistent_dedup"
+      ],
+      "wait_guards": [],
+      "effects": [
+        "apply_effect",
+        "record_persistent_dedup",
+        "send_ack"
+      ],
+      "reject_effects": []
+    },
+    {
+      "handler": "on_ack",
+      "accept_guards": [
+        "ack_matches_current"
+      ],
+      "wait_guards": [],
+      "effects": [
+        "advance_next"
+      ],
+      "reject_effects": []
+    }
+  ]
+}

@@ -1,0 +1,52 @@
+{
+  "attempt": 1,
+  "outcome": "DEADLOCK",
+  "candidate": {
+    "protocol_id": "pilot_ollama_v2__mutual_exclusion__dup1_reorder__qwen3b__S3__r000-a1",
+    "benchmark": "mutual_exclusion",
+    "rules": [
+      {
+        "handler": "on_request",
+        "accept_guards": [
+          "owner_is_empty"
+        ],
+        "wait_guards": [
+          "request_is_fresh"
+        ],
+        "effects": [
+          "assign_request_owner",
+          "record_served_request",
+          "send_grant_with_request_id"
+        ],
+        "reject_effects": []
+      },
+      {
+        "handler": "on_release",
+        "accept_guards": [
+          "owner_matches_process"
+        ],
+        "wait_guards": [
+          "owner_matches_request"
+        ],
+        "effects": [
+          "clear_owner"
+        ],
+        "reject_effects": []
+      },
+      {
+        "handler": "on_grant",
+        "accept_guards": [
+          "grant_matches_request"
+        ],
+        "wait_guards": [
+          "process_is_waiting"
+        ],
+        "effects": [
+          "enter_critical_section"
+        ],
+        "reject_effects": []
+      }
+    ],
+    "rationale": "This protocol uses a coordinator to manage mutual exclusion among clients. It ensures that at most one client can enter its critical section by checking the coordinator's state and the client's request identifier."
+  }
+}

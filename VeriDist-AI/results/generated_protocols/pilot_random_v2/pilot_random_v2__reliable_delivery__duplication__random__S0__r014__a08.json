@@ -1,0 +1,34 @@
+{
+  "attempt": 8,
+  "outcome": "DEADLOCK",
+  "candidate": {
+    "protocol_id": "pilot_random_v2__reliable_delivery__duplication__random__S0__r014-a8",
+    "benchmark": "reliable_delivery",
+    "rules": [
+      {
+        "handler": "on_data",
+        "accept_guards": [],
+        "wait_guards": [
+          "id_is_expected",
+          "id_not_in_volatile_dedup"
+        ],
+        "effects": [
+          "advance_expected",
+          "record_persistent_dedup",
+          "send_ack"
+        ],
+        "reject_effects": [
+          "send_ack_on_reject"
+        ]
+      },
+      {
+        "handler": "on_ack",
+        "accept_guards": [],
+        "wait_guards": [],
+        "effects": [],
+        "reject_effects": []
+      }
+    ],
+    "rationale": "uniform random sample (non-LLM baseline)"
+  }
+}

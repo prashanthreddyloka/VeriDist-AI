@@ -1,0 +1,110 @@
+[
+  {
+    "run_id": "pair1_generic",
+    "seed": 20261214,
+    "arm": "generic",
+    "generation_seconds": 152.3279999999795,
+    "input_tokens": 2191,
+    "output_tokens": 10,
+    "done_reason": "stop",
+    "choice": 1,
+    "edit": {
+      "handler": "on_grant",
+      "guard": "grant_matches_request",
+      "from": "accept_guards",
+      "to": "wait_guards"
+    },
+    "fingerprint": "3e5f1a695b2e6042",
+    "outcome": "DEADLOCK"
+  },
+  {
+    "run_id": "pair1_structured",
+    "seed": 20261214,
+    "arm": "structured",
+    "generation_seconds": 57.35899999993853,
+    "input_tokens": 3038,
+    "output_tokens": 10,
+    "done_reason": "stop",
+    "choice": 1,
+    "edit": {
+      "handler": "on_grant",
+      "guard": "grant_matches_request",
+      "from": "accept_guards",
+      "to": "wait_guards"
+    },
+    "fingerprint": "3e5f1a695b2e6042",
+    "outcome": "DEADLOCK"
+  },
+  {
+    "run_id": "pair2_structured",
+    "seed": 20261215,
+    "arm": "structured",
+    "generation_seconds": 89.82799999997951,
+    "input_tokens": 3038,
+    "output_tokens": 10,
+    "done_reason": "stop",
+    "choice": 2,
+    "edit": {
+      "handler": "on_request",
+      "guard": "request_is_fresh",
+      "from": "accept_guards",
+      "to": "wait_guards"
+    },
+    "fingerprint": "13dea6bd1d8b71cd",
+    "outcome": "DEADLOCK"
+  },
+  {
+    "run_id": "pair2_generic",
+    "seed": 20261215,
+    "arm": "generic",
+    "generation_seconds": 2.672000000020489,
+    "input_tokens": 2191,
+    "output_tokens": 10,
+    "done_reason": "stop",
+    "choice": 2,
+    "edit": {
+      "handler": "on_request",
+      "guard": "request_is_fresh",
+      "from": "accept_guards",
+      "to": "wait_guards"
+    },
+    "fingerprint": "13dea6bd1d8b71cd",
+    "outcome": "DEADLOCK"
+  },
+  {
+    "run_id": "pair3_generic",
+    "seed": 20261216,
+    "arm": "generic",
+    "generation_seconds": 32.54700000002049,
+    "input_tokens": 2191,
+    "output_tokens": 7,
+    "done_reason": "stop",
+    "choice": 5,
+    "edit": {
+      "handler": "on_grant",
+      "guard": "process_is_waiting",
+      "from": "accept_guards",
+      "to": "wait_guards"
+    },
+    "fingerprint": "e5568c400d5cf3cd",
+    "outcome": "DEADLOCK"
+  },
+  {
+    "run_id": "pair3_structured",
+    "seed": 20261216,
+    "arm": "structured",
+    "generation_seconds": 55.95399999991059,
+    "input_tokens": 3038,
+    "output_tokens": 7,
+    "done_reason": "stop",
+    "choice": 5,
+    "edit": {
+      "handler": "on_grant",
+      "guard": "process_is_waiting",
+      "from": "accept_guards",
+      "to": "wait_guards"
+    },
+    "fingerprint": "e5568c400d5cf3cd",
+    "outcome": "DEADLOCK"
+  }
+]

@@ -1,0 +1,12 @@
+\begin{table}[h]\centering\small
+\begin{adjustbox}{max width=\linewidth}\begin{tabular}{llllrrrrr}\toprule
+Benchmark & Fault & Model & Str. & Runs & Verified [95\% CI] & 1st try & Held-out & Cand./verified \\\midrule
+mutual\_exclusion & dup\_reorder & random & S0 & 30 & 0\% [0\%, 11\%] & 0\% & -- & -- \\
+mutual\_exclusion & duplication & random & S0 & 30 & 0\% [0\%, 11\%] & 0\% & -- & -- \\
+mutual\_exclusion & normal & random & S0 & 30 & 20\% [10\%, 37\%] & 7\% & 0\% (6) & 44.8 \\
+reliable\_delivery & dup\_reorder & random & S0 & 30 & 23\% [12\%, 41\%] & 0\% & 0\% (7) & 38.0 \\
+reliable\_delivery & duplication & random & S0 & 30 & 17\% [7\%, 34\%] & 3\% & 20\% (5) & 56.4 \\
+reliable\_delivery & normal & random & S0 & 30 & 40\% [25\%, 58\%] & 7\% & 0\% (12) & 19.1 \\
+\bottomrule\end{tabular}\end{adjustbox}
+\caption{pilot\_random\_v2: verified success (training configuration, verification version 2).}
+\end{table}

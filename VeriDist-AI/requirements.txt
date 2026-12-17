@@ -1,0 +1,16 @@
+# Pinned versions used to produce the results in results/ (Python 3.13, Dec 2026).
+# Install with: pip install -r requirements.txt && pip install -e . --no-deps
+pydantic==2.13.5
+PyYAML==6.0.3
+numpy==2.5.3
+pandas==3.0.5
+scipy==1.18.1
+matplotlib==3.11.2
+simpy==4.1.2
+pyarrow==26.0.1
+nbformat==5.11.1
+nbconvert==7.17.2
+ipykernel==7.4.0
+streamlit==1.68.0
+plotly==7.2.0
+pytest==9.1.1

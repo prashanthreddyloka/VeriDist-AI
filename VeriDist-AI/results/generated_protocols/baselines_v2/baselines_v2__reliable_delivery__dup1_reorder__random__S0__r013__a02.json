@@ -1,0 +1,34 @@
+{
+  "attempt": 2,
+  "outcome": "SAFETY_VIOLATION",
+  "candidate": {
+    "protocol_id": "baselines_v2__reliable_delivery__dup1_reorder__random__S0__r013-a2",
+    "benchmark": "reliable_delivery",
+    "rules": [
+      {
+        "handler": "on_data",
+        "accept_guards": [
+          "id_is_expected",
+          "id_not_in_persistent_dedup"
+        ],
+        "wait_guards": [],
+        "effects": [
+          "apply_effect",
+          "record_persistent_dedup",
+          "send_ack"
+        ],
+        "reject_effects": []
+      },
+      {
+        "handler": "on_ack",
+        "accept_guards": [],
+        "wait_guards": [],
+        "effects": [
+          "advance_next"
+        ],
+        "reject_effects": []
+      }
+    ],
+    "rationale": "uniform random sample (non-LLM baseline)"
+  }
+}

@@ -1,0 +1,99 @@
+{
+  "experiment": "followup_ollama_v2",
+  "created_utc": "2026-12-14T20:07:36+00:00",
+  "fingerprint_id": "47c6e9619f44ea51",
+  "fingerprint": {
+    "experiment_config": {
+      "budget": 4,
+      "history_window": 1,
+      "raw_trace_chars": 12000,
+      "feedback_char_budget": null,
+      "sampling": {
+        "temperature": 0.7,
+        "max_tokens": 1500
+      },
+      "structured_output": true,
+      "verification_profile": "v2",
+      "tlc": {
+        "timeout_seconds": 120,
+        "workers": 1,
+        "heap": "1g",
+        "jvm": "fast"
+      },
+      "held_out": true,
+      "base_seed": 20261209,
+      "shuffle_run_order": true,
+      "benchmarks": [
+        "mutual_exclusion"
+      ],
+      "fault_models": [
+        "dup1_reorder"
+      ],
+      "models": [
+        "qwen7b"
+      ],
+      "strategies": [
+        "S0",
+        "SH",
+        "S1",
+        "S2",
+        "S3"
+      ],
+      "repetitions": 3,
+      "name": "followup_ollama_v2"
+    },
+    "models": {
+      "qwen7b": {
+        "provider": "openai_compatible",
+        "model": "qwen2.5-coder:7b",
+        "base_url": "http://127.0.0.1:11434/v1",
+        "api_key_env": "VERIDIST_UNUSED_LOCAL_KEY",
+        "structured_output": false
+      }
+    },
+    "verification_profile": "v2",
+    "jvm_flags": "fast",
+    "tlc_timeout_seconds": 120.0,
+    "benchmarks": {
+      "mutual_exclusion": {
+        "version": 2,
+        "trusted_hashes": {
+          "template": "5f8a861a601d73a8b1fceacd04d1c32d967f34e6f6d32fa83723e37087408a0f",
+          "properties": "575b9fa4600836f4dfb1f7460f7a10a682c3bc2033372fe46ff091e708e105aa",
+          "vocabulary": "0582e984782488f1a7e4df925fb1d58c2f26982b52fd4aee29b0462cf680bba3",
+          "benchmark": "6a4f5d23eebfd078dceb5421845fd8df3e57ade952805b9fb3a832850c45d1ad"
+        },
+        "verification_scales_sha256": "a8c30723eea723f8ebd50a5ad772358424aca5591f91734be0d9815e3b8a6a4a"
+      }
+    },
+    "fault_models_yaml_sha256": "8ffc256652a26a98a2959421816caf9e5b0f0d3cf3da7dee6a60c1b9f0b04ea3",
+    "benchmarks_yaml_sha256": "ae4b00fe2312535586958b7bd9b2b4ded9326b0e51e1852c59da2e415f965273",
+    "prompt_templates": {
+      "generic_feedback.md": "9950b6a7ae683485",
+      "history_only.md": "390ee7b0b186c3df",
+      "initial_generation.md": "7ee44b296aa18645",
+      "raw_counterexample.md": "efb3226e4fd7c396",
+      "schema_error.md": "50043c9e0c3e4ea3",
+      "structured_counterexample.md": "80b236588ef05aa1"
+    },
+    "tla2tools_sha256": "a44d1d017b5f3c3c3e55434793e4ab35e740d08f3da2327b4733a184f90ed8b6",
+    "veridist_version": "0.1.0"
+  },
+  "git_commit": "e179827b81ec7c27840eb1fadfee259bf5f7895b",
+  "git_dirty": false,
+  "git_diff_sha256": null,
+  "python": "3.11.9",
+  "platform": "Windows-10-10.0.26200-SP0",
+  "java": "java version \"17.0.12\" 2024-07-16 LTS",
+  "dependencies": {
+    "pydantic": "2.14.4",
+    "PyYAML": "6.0.4",
+    "numpy": "2.4.6",
+    "pandas": "3.1.2",
+    "scipy": "1.17.1",
+    "matplotlib": "3.11.2",
+    "simpy": "4.1.2"
+  },
+  "n_runs_planned": 15,
+  "run_ids_sha256": "ac7d4fe8d8b225a99d738dec1ab93dfda16b1f5b26993fef258dd22eaacd7e8f"
+}

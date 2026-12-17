@@ -1,0 +1,43 @@
+{
+  "protocol_id": "strict_accept",
+  "benchmark": "consensus",
+  "rationale": "Defect (vacuous): acceptors only accept ballots strictly above their promise, so after promising b they reject 2a(b).",
+  "rules": [
+    {
+      "handler": "on_prepare",
+      "accept_guards": [
+        "ballot_above_promise"
+      ],
+      "wait_guards": [],
+      "effects": [
+        "raise_promise",
+        "send_promise_reporting_accepted"
+      ],
+      "reject_effects": []
+    },
+    {
+      "handler": "on_accept",
+      "accept_guards": [
+        "ballot_above_promise"
+      ],
+      "wait_guards": [],
+      "effects": [
+        "record_accepted",
+        "raise_promise",
+        "send_accepted"
+      ],
+      "reject_effects": []
+    },
+    {
+      "handler": "on_promises",
+      "accept_guards": [],
+      "wait_guards": [
+        "promises_from_majority"
+      ],
+      "effects": [
+        "propose_highest_reported_value"
+      ],
+      "reject_effects": []
+    }
+  ]
+}

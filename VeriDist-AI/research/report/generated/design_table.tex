@@ -1,0 +1,9 @@
+\begin{table}[h]\centering\scriptsize
+\begin{adjustbox}{max width=\linewidth}\begin{tabular}{lp{2.6cm}p{5cm}p{5cm}}\toprule
+Benchmark & Training scale & Exploratory held-out & Confirmatory held-out \\\midrule
+consensus & NAcc=3, MaxBallot=2 & scale NAcc=3, MaxBallot=3 & scale NAcc=4, MaxBallot=2 \\
+mutual\_exclusion & N=2, MaxReq=2 & scale N=3, MaxReq=2; faults dup1, reorder, loss1, dup1\_reorder; scale+fault N=3, MaxReq=2 / reorder\_loss1 & scale N=2, MaxReq=3; faults duplication, dup\_reorder, dup1\_reorder\_loss1; scale+fault N=2, MaxReq=3 / dup\_reorder \\
+reliable\_delivery & K=2, Retries=2, Cap=2 & scale K=3, Retries=2, Cap=2; faults dup1, reorder, loss1, crash1; scale+fault K=3, Retries=2, Cap=2 / crash1 & scale K=2, Retries=3, Cap=3; faults dup1\_crash1, reorder\_crash1, all1; scale+fault K=2, Retries=3, Cap=3 / all1 \\
+\bottomrule\end{tabular}\end{adjustbox}
+\caption{Verification configurations (version 2). Held-out configurations are never fed back; a held-out configuration equal to the training configuration is dropped.}
+\end{table}

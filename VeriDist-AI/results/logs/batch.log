@@ -1,0 +1,23 @@
+=== 2026-12-13T20:55:04Z START veridist run pilot_random_v2
+=== 2026-12-13T20:56:51Z START veridist run pilot_random_v2
+=== 2026-12-13T21:10:01Z END rc=0 veridist run pilot_random_v2
+=== 2026-12-13T21:10:01Z START veridist run baselines_v2
+=== 2026-12-13T21:10:01Z END rc=0 veridist run baselines_v2
+=== 2026-12-13T21:10:01Z START veridist run baselines_cex_v2
+=== 2026-12-13T21:10:01Z END rc=0 veridist run baselines_cex_v2
+=== 2026-12-13T21:10:01Z START python3 scripts/enumerate_space.py reliable_delivery dup1_reorder
+=== 2026-12-13T22:19:44Z END rc=0 python3 scripts/enumerate_space.py reliable_delivery dup1_reorder
+=== 2026-12-13T22:19:44Z START python3 scripts/enumerate_space.py mutual_exclusion dup1_reorder --sample 2000
+=== 2026-12-13T22:35:11Z END rc=0 python3 scripts/enumerate_space.py mutual_exclusion dup1_reorder --sample 2000
+=== 2026-12-13T22:35:11Z START python3 scripts/state_space_bounds.py 900
+=== 2026-12-13T22:44:11Z END rc=0 python3 scripts/state_space_bounds.py 900
+=== 2026-12-13T22:44:11Z BATCH DONE
+=== 2026-12-13T22:44:29Z START veridist run baselines_v2
+=== 2026-12-13T22:44:29Z END rc=1 veridist run baselines_v2
+=== 2026-12-13T22:44:29Z START veridist run baselines_cex_v2
+=== 2026-12-13T22:44:30Z END rc=1 veridist run baselines_cex_v2
+=== 2026-12-13T22:44:30Z BATCH2 DONE
+=== 2026-12-13T22:46:35Z START veridist run baselines_v2
+=== 2026-12-13T22:55:58Z END rc=0 veridist run baselines_v2
+=== 2026-12-13T22:55:58Z START veridist run baselines_cex_v2
+=== 2026-12-13T23:10:55Z END rc=0 veridist run baselines_cex_v2

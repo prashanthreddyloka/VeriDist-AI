@@ -1,0 +1,17 @@
+{
+  "model": "qwen2.5-coder:7b",
+  "created_at": "2026-12-14T21:39:11.9372922Z",
+  "message": {
+    "role": "assistant",
+    "content": "{\n  \"choice\": 2\n}"
+  },
+  "done": true,
+  "done_reason": "stop",
+  "total_duration": 2651530100,
+  "load_duration": 6429700,
+  "prompt_eval_count": 2191,
+  "prompt_eval_cached_count": 2185,
+  "prompt_eval_duration": 663707000,
+  "eval_count": 10,
+  "eval_duration": 1958962000
+}

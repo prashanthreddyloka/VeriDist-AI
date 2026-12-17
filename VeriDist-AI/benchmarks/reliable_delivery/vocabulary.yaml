@@ -1,0 +1,59 @@
+# TRUSTED vocabulary for Benchmark 2 (reliable delivery). See the mutual
+# exclusion vocabulary for the meaning of accept/wait guards and effects.
+benchmark: reliable_delivery
+message_var: m
+
+handlers:
+  on_data:
+    node: receiver
+    description: >
+      The receiver handles a data message m = [type |-> "data", id |-> message
+      id]. Applying the effect writes to the outside world and cannot be
+      undone.
+    writable: [expected, seenV, seenP, applyCount, toS]
+    guards:
+      id_not_in_volatile_dedup:
+        tla: "m.id \\notin seenV"
+        description: The id is not in the volatile (in-memory) dedup set.
+      id_not_in_persistent_dedup:
+        tla: "m.id \\notin seenP"
+        description: The id is not in the persistent (durable) dedup set.
+      id_is_expected:
+        tla: "m.id = expected"
+        description: The id equals the next id the receiver expects in sequence (volatile counter).
+    effects:
+      apply_effect:
+        writes: {applyCount: "[applyCount EXCEPT ![m.id] = @ + 1]"}
+        description: Apply the message's effect to the outside world.
+      record_volatile_dedup:
+        writes: {seenV: "seenV \\cup {m.id}"}
+        description: Add the id to the volatile dedup set.
+      record_persistent_dedup:
+        writes: {seenP: "seenP \\cup {m.id}"}
+        description: Add the id to the persistent dedup set (atomic with the other effects).
+      advance_expected:
+        writes: {expected: "expected + 1"}
+        description: Increment the volatile expected-id counter.
+      send_ack:
+        writes: {toS: "Append(toS, Ack(m.id))"}
+        description: Send ack(m.id) to the sender.
+    reject_effects:
+      send_ack_on_reject:
+        writes: {toS: "Append(toS, Ack(m.id))"}
+        description: Acknowledge a rejected (e.g. duplicate) message anyway.
+
+  on_ack:
+    node: sender
+    description: >
+      The sender handles an ack m = [type |-> "ack", id |-> acknowledged id].
+      The sender is currently transmitting message `next`.
+    writable: [next]
+    guards:
+      ack_matches_current:
+        tla: "m.id = next"
+        description: The ack is for the message currently being sent.
+    effects:
+      advance_next:
+        writes: {next: "next + 1"}
+        description: Consider the current message delivered and move to the next one.
+    reject_effects: {}

@@ -1,0 +1,13 @@
+{
+  "protocol_id": "ref_request_id_coordinator",
+  "benchmark": "mutual_exclusion",
+  "rationale": "Reference protocol (human-authored). The coordinator grants only fresh requests while the lock is free, records the granted request id, and tags grants with it. Releases only clear the lock when (pid, rid) matches the current owner. Clients only enter on a grant for their current request while waiting. Stale or duplicated messages are discarded instead of deferred so they cannot block FIFO channels.",
+  "rules": [
+    {"handler": "on_request", "accept_guards": ["request_is_fresh"], "wait_guards": ["owner_is_empty"],
+     "effects": ["assign_request_owner", "record_served_request", "send_grant_with_request_id"], "reject_effects": []},
+    {"handler": "on_release", "accept_guards": ["owner_matches_request"], "wait_guards": [],
+     "effects": ["clear_owner"], "reject_effects": []},
+    {"handler": "on_grant", "accept_guards": ["process_is_waiting", "grant_matches_request"], "wait_guards": [],
+     "effects": ["enter_critical_section"], "reject_effects": []}
+  ]
+}

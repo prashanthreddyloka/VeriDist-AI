@@ -1,0 +1,20 @@
+{
+  "consensus": {
+    "benchmark": "767d7b3026b9e62c8fba5c1b710110042f274273d4503fb22e8b61fb052626cc",
+    "properties": "edad6ca57c504ef57ef6907b5e1815068df562fd90990c5c1a6c896aa2415619",
+    "template": "0497abaf090ea0d89db16e03dba5bad39f014e7546b7377a728ca7699dad4c38",
+    "vocabulary": "af8f12ed60feb5cb7d730d9d941b6994dd64185bf28ba89bf6c551f88768a8a2"
+  },
+  "mutual_exclusion": {
+    "benchmark": "6a4f5d23eebfd078dceb5421845fd8df3e57ade952805b9fb3a832850c45d1ad",
+    "properties": "575b9fa4600836f4dfb1f7460f7a10a682c3bc2033372fe46ff091e708e105aa",
+    "template": "5f8a861a601d73a8b1fceacd04d1c32d967f34e6f6d32fa83723e37087408a0f",
+    "vocabulary": "0582e984782488f1a7e4df925fb1d58c2f26982b52fd4aee29b0462cf680bba3"
+  },
+  "reliable_delivery": {
+    "benchmark": "30eabb27135ec1b70ddaa4508454ebab9390d450c4ea0746cd16e82b61a96c27",
+    "properties": "9642e51eb8a6f7a9739f8ce9d9bf2ffb465451779ac83d25cd8a1c6913d2f397",
+    "template": "0a8aade57930a102d9636ec3a892acbe4d1564990a53cb8e3f1557b6e126d588",
+    "vocabulary": "18b6c0e1c7a71b54950be32ed94cb5559b5624ec5ba0e21131feca534b28cff4"
+  }
+}

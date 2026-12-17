@@ -1,0 +1,30 @@
+cff-version: 1.2.0
+message: "If you use this software or its benchmarks, please cite it as below."
+title: "VeriDist AI: Counterexample-Guided AI Discovery and Verification of Fault-Tolerant Distributed Protocols"
+type: software
+authors:
+  - family-names: "Loka"
+    given-names: "Prashanth Reddy"
+version: 0.1.0
+license: MIT
+keywords: [distributed systems, formal verification, TLA+, model checking, large language models, protocol synthesis]
+references:
+  - type: conference-paper
+    title: "Failure Transparency in Stateful Dataflow Systems"
+    authors: [{family-names: Veresov, given-names: Aleksey}, {family-names: Spenger, given-names: Jonas},
+              {family-names: Carbone, given-names: Paris}, {family-names: Haller, given-names: Philipp}]
+    conference: {name: "ECOOP 2024"}
+    doi: 10.4230/LIPIcs.ECOOP.2024.42
+    year: 2024
+  - type: conference-paper
+    title: "Efficient Synthesis of Symbolic Distributed Protocols by Sketching"
+    authors: [{family-names: Egolf, given-names: Derek}, {family-names: Schultz, given-names: William},
+              {family-names: Tripakis, given-names: Stavros}]
+    conference: {name: "FMCAD 2024"}
+    year: 2024
+  - type: conference-paper
+    title: "Accelerating Protocol Synthesis and Detecting Unrealizability with Interpretation Reduction"
+    authors: [{family-names: Egolf, given-names: Derek}, {family-names: Tripakis, given-names: Stavros}]
+    conference: {name: "TACAS 2025"}
+    doi: 10.1007/978-3-031-90653-4_8
+    year: 2025

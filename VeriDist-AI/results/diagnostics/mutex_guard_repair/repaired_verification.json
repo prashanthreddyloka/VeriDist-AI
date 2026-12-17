@@ -1,0 +1,1439 @@
+{
+  "candidate_id": "manual-guard-repair-001",
+  "fingerprint": "a5a930cc4b8a5b75",
+  "outcome": "PASS",
+  "violated_property": null,
+  "failing_config": null,
+  "runtime_seconds": 25.109,
+  "states_generated": 25603,
+  "distinct_states": 9399,
+  "error_text": "",
+  "results": [
+    {
+      "config": "dup1_reorder-N2-MaxReq2",
+      "fault_model": "dup1_reorder",
+      "scale": {
+        "N": 2,
+        "MaxReq": 2
+      },
+      "outcome": "PASS",
+      "violated_property": null,
+      "runtime_seconds": 4.172,
+      "states_generated": 1601,
+      "distinct_states": 684,
+      "search_depth": 22,
+      "cached": false,
+      "safety_run": {
+        "outcome": "PASS",
+        "exit_code": 0,
+        "violated_property": null,
+        "states_generated": 1601,
+        "distinct_states": 684,
+        "search_depth": 22,
+        "runtime_seconds": 1.313,
+        "trace": [],
+        "error_text": "",
+        "raw_trace_text": ""
+      },
+      "witness_run": {
+        "outcome": "SAFETY_VIOLATION",
+        "exit_code": 12,
+        "violated_property": "NoClientEverInCS",
+        "states_generated": 15,
+        "distinct_states": 13,
+        "search_depth": 4,
+        "runtime_seconds": 1.329,
+        "trace": [
+          {
+            "index": 1,
+            "action": "Init",
+            "location": null,
+            "bindings": {},
+            "state": {
+              "staleClear": false,
+              "dupLeft": 1,
+              "pc": [
+                "idle",
+                "idle"
+              ],
+              "toProc": [
+                [],
+                []
+              ],
+              "lossLeft": 0,
+              "issued": [],
+              "served": [
+                0,
+                0
+              ],
+              "toCoord": [
+                [],
+                []
+              ],
+              "ownerReq": 0,
+              "reqId": [
+                0,
+                0
+              ],
+              "owner": 0
+            }
+          },
+          {
+            "index": 2,
+            "action": "ClientRequest",
+            "location": "line 93-99 of Protocol",
+            "bindings": {
+              "p": 1
+            },
+            "state": {
+              "staleClear": false,
+              "dupLeft": 1,
+              "pc": [
+                "waiting",
+                "idle"
+              ],
+              "toProc": [
+                [],
+                []
+              ],
+              "lossLeft": 0,
+              "issued": [],
+              "served": [
+                0,
+                0
+              ],
+              "toCoord": [
+                [
+                  {
+                    "type": "req",
+                    "pid": 1,
+                    "rid": 1
+                  }
+                ],
+                []
+              ],
+              "ownerReq": 0,
+              "reqId": [
+                1,
+                0
+              ],
+              "owner": 0
+            }
+          },
+          {
+            "index": 3,
+            "action": "CoordOnRequest",
+            "location": "line 118-129 of Protocol",
+            "bindings": {
+              "p": 1,
+              "i": 1,
+              "dup": false
+            },
+            "state": {
+              "staleClear": false,
+              "dupLeft": 1,
+              "pc": [
+                "waiting",
+                "idle"
+              ],
+              "toProc": [
+                [
+                  {
+                    "type": "grant",
+                    "pid": 1,
+                    "rid": 1
+                  }
+                ],
+                []
+              ],
+              "lossLeft": 0,
+              "issued": [
+                [
+                  1,
+                  1
+                ]
+              ],
+              "served": [
+                1,
+                0
+              ],
+              "toCoord": [
+                [],
+                []
+              ],
+              "ownerReq": 1,
+              "reqId": [
+                1,
+                0
+              ],
+              "owner": 1
+            }
+          },
+          {
+            "index": 4,
+            "action": "ClientOnGrant",
+            "location": "line 149-157 of Protocol",
+            "bindings": {
+              "p": 1,
+              "i": 1,
+              "dup": false
+            },
+            "state": {
+              "staleClear": false,
+              "dupLeft": 1,
+              "pc": [
+                "CS",
+                "idle"
+              ],
+              "toProc": [
+                [],
+                []
+              ],
+              "lossLeft": 0,
+              "issued": [
+                [
+                  1,
+                  1
+                ]
+              ],
+              "served": [
+                1,
+                0
+              ],
+              "toCoord": [
+                [],
+                []
+              ],
+              "ownerReq": 1,
+              "reqId": [
+                1,
+                0
+              ],
+              "owner": 1
+            }
+          }
+        ],
+        "error_text": "",
+        "raw_trace_text": "Error: Invariant NoClientEverInCS is violated.\nError: The behavior up to this point is:\nState 1: <Initial predicate>\n/\\ staleClear = FALSE\n/\\ dupLeft = 1\n/\\ pc = <<\"idle\", \"idle\">>\n/\\ toProc = <<<<>>, <<>>>>\n/\\ lossLeft = 0\n/\\ issued = {}\n/\\ served = <<0, 0>>\n/\\ toCoord = <<<<>>, <<>>>>\n/\\ ownerReq = 0\n/\\ reqId = <<0, 0>>\n/\\ owner = 0\n\nState 2: <ClientRequest(1) line 93, col 5 to line 99, col 39 of module Protocol>\n/\\ staleClear = FALSE\n/\\ dupLeft = 1\n/\\ pc = <<\"waiting\", \"idle\">>\n/\\ toProc = <<<<>>, <<>>>>\n/\\ lossLeft = 0\n/\\ issued = {}\n/\\ served = <<0, 0>>\n/\\ toCoord = <<<<[type |-> \"req\", pid |-> 1, rid |-> 1]>>, <<>>>>\n/\\ ownerReq = 0\n/\\ reqId = <<1, 0>>\n/\\ owner = 0\n\nState 3: <CoordOnRequest(1,1,FALSE) line 118, col 5 to line 129, col 52 of module Protocol>\n/\\ staleClear = FALSE\n/\\ dupLeft = 1\n/\\ pc = <<\"waiting\", \"idle\">>\n/\\ toProc = <<<<[type |-> \"grant\", pid |-> 1, rid |-> 1]>>, <<>>>>\n/\\ lossLeft = 0\n/\\ issued = {<<1, 1>>}\n/\\ served = <<1, 0>>\n/\\ toCoord = <<<<>>, <<>>>>\n/\\ ownerReq = 1\n/\\ reqId = <<1, 0>>\n/\\ owner = 1\n\nState 4: <ClientOnGrant(1,1,FALSE) line 149, col 5 to line 157, col 39 of module Protocol>\n/\\ staleClear = FALSE\n/\\ dupLeft = 1\n/\\ pc = <<\"CS\", \"idle\">>\n/\\ toProc = <<<<>>, <<>>>>\n/\\ lossLeft = 0\n/\\ issued = {<<1, 1>>}\n/\\ served = <<1, 0>>\n/\\ toCoord = <<<<>>, <<>>>>\n/\\ ownerReq = 1\n/\\ reqId = <<1, 0>>\n/\\ owner = 1\n\n\"CounterExample written: C:\\\\Users\\\\REDACTED\\\\AppData\\\\Local\\\\Temp\\\\veridist-witness-9ow8gsiv\\\\trace.json\""
+      },
+      "liveness_run": {
+        "outcome": "PASS",
+        "exit_code": 0,
+        "violated_property": null,
+        "states_generated": 1601,
+        "distinct_states": 684,
+        "search_depth": 22,
+        "runtime_seconds": 1.5,
+        "trace": [],
+        "error_text": "",
+        "raw_trace_text": ""
+      },
+      "profile": "v2",
+      "tier": "training",
+      "kind": "training",
+      "checks": {
+        "safety": true,
+        "deadlock_freedom": true,
+        "deadlock_checked": true,
+        "existential_progress": true,
+        "liveness": true,
+        "liveness_checked": true
+      }
+    },
+    {
+      "config": "dup1_reorder-N3-MaxReq2",
+      "fault_model": "dup1_reorder",
+      "scale": {
+        "N": 3,
+        "MaxReq": 2
+      },
+      "outcome": "PASS",
+      "violated_property": null,
+      "runtime_seconds": 6.703,
+      "states_generated": 17607,
+      "distinct_states": 6287,
+      "search_depth": 32,
+      "cached": false,
+      "safety_run": {
+        "outcome": "PASS",
+        "exit_code": 0,
+        "violated_property": null,
+        "states_generated": 17607,
+        "distinct_states": 6287,
+        "search_depth": 32,
+        "runtime_seconds": 1.484,
+        "trace": [],
+        "error_text": "",
+        "raw_trace_text": ""
+      },
+      "witness_run": {
+        "outcome": "SAFETY_VIOLATION",
+        "exit_code": 12,
+        "violated_property": "NoClientEverInCS",
+        "states_generated": 29,
+        "distinct_states": 23,
+        "search_depth": 4,
+        "runtime_seconds": 1.11,
+        "trace": [
+          {
+            "index": 1,
+            "action": "Init",
+            "location": null,
+            "bindings": {},
+            "state": {
+              "staleClear": false,
+              "dupLeft": 1,
+              "pc": [
+                "idle",
+                "idle",
+                "idle"
+              ],
+              "toProc": [
+                [],
+                [],
+                []
+              ],
+              "lossLeft": 0,
+              "issued": [],
+              "served": [
+                0,
+                0,
+                0
+              ],
+              "toCoord": [
+                [],
+                [],
+                []
+              ],
+              "ownerReq": 0,
+              "reqId": [
+                0,
+                0,
+                0
+              ],
+              "owner": 0
+            }
+          },
+          {
+            "index": 2,
+            "action": "ClientRequest",
+            "location": "line 93-99 of Protocol",
+            "bindings": {
+              "p": 1
+            },
+            "state": {
+              "staleClear": false,
+              "dupLeft": 1,
+              "pc": [
+                "waiting",
+                "idle",
+                "idle"
+              ],
+              "toProc": [
+                [],
+                [],
+                []
+              ],
+              "lossLeft": 0,
+              "issued": [],
+              "served": [
+                0,
+                0,
+                0
+              ],
+              "toCoord": [
+                [
+                  {
+                    "type": "req",
+                    "pid": 1,
+                    "rid": 1
+                  }
+                ],
+                [],
+                []
+              ],
+              "ownerReq": 0,
+              "reqId": [
+                1,
+                0,
+                0
+              ],
+              "owner": 0
+            }
+          },
+          {
+            "index": 3,
+            "action": "CoordOnRequest",
+            "location": "line 118-129 of Protocol",
+            "bindings": {
+              "p": 1,
+              "i": 1,
+              "dup": false
+            },
+            "state": {
+              "staleClear": false,
+              "dupLeft": 1,
+              "pc": [
+                "waiting",
+                "idle",
+                "idle"
+              ],
+              "toProc": [
+                [
+                  {
+                    "type": "grant",
+                    "pid": 1,
+                    "rid": 1
+                  }
+                ],
+                [],
+                []
+              ],
+              "lossLeft": 0,
+              "issued": [
+                [
+                  1,
+                  1
+                ]
+              ],
+              "served": [
+                1,
+                0,
+                0
+              ],
+              "toCoord": [
+                [],
+                [],
+                []
+              ],
+              "ownerReq": 1,
+              "reqId": [
+                1,
+                0,
+                0
+              ],
+              "owner": 1
+            }
+          },
+          {
+            "index": 4,
+            "action": "ClientOnGrant",
+            "location": "line 149-157 of Protocol",
+            "bindings": {
+              "p": 1,
+              "i": 1,
+              "dup": false
+            },
+            "state": {
+              "staleClear": false,
+              "dupLeft": 1,
+              "pc": [
+                "CS",
+                "idle",
+                "idle"
+              ],
+              "toProc": [
+                [],
+                [],
+                []
+              ],
+              "lossLeft": 0,
+              "issued": [
+                [
+                  1,
+                  1
+                ]
+              ],
+              "served": [
+                1,
+                0,
+                0
+              ],
+              "toCoord": [
+                [],
+                [],
+                []
+              ],
+              "ownerReq": 1,
+              "reqId": [
+                1,
+                0,
+                0
+              ],
+              "owner": 1
+            }
+          }
+        ],
+        "error_text": "",
+        "raw_trace_text": "Error: Invariant NoClientEverInCS is violated.\nError: The behavior up to this point is:\nState 1: <Initial predicate>\n/\\ staleClear = FALSE\n/\\ dupLeft = 1\n/\\ pc = <<\"idle\", \"idle\", \"idle\">>\n/\\ toProc = <<<<>>, <<>>, <<>>>>\n/\\ lossLeft = 0\n/\\ issued = {}\n/\\ served = <<0, 0, 0>>\n/\\ toCoord = <<<<>>, <<>>, <<>>>>\n/\\ ownerReq = 0\n/\\ reqId = <<0, 0, 0>>\n/\\ owner = 0\n\nState 2: <ClientRequest(1) line 93, col 5 to line 99, col 39 of module Protocol>\n/\\ staleClear = FALSE\n/\\ dupLeft = 1\n/\\ pc = <<\"waiting\", \"idle\", \"idle\">>\n/\\ toProc = <<<<>>, <<>>, <<>>>>\n/\\ lossLeft = 0\n/\\ issued = {}\n/\\ served = <<0, 0, 0>>\n/\\ toCoord = <<<<[type |-> \"req\", pid |-> 1, rid |-> 1]>>, <<>>, <<>>>>\n/\\ ownerReq = 0\n/\\ reqId = <<1, 0, 0>>\n/\\ owner = 0\n\nState 3: <CoordOnRequest(1,1,FALSE) line 118, col 5 to line 129, col 52 of module Protocol>\n/\\ staleClear = FALSE\n/\\ dupLeft = 1\n/\\ pc = <<\"waiting\", \"idle\", \"idle\">>\n/\\ toProc = <<<<[type |-> \"grant\", pid |-> 1, rid |-> 1]>>, <<>>, <<>>>>\n/\\ lossLeft = 0\n/\\ issued = {<<1, 1>>}\n/\\ served = <<1, 0, 0>>\n/\\ toCoord = <<<<>>, <<>>, <<>>>>\n/\\ ownerReq = 1\n/\\ reqId = <<1, 0, 0>>\n/\\ owner = 1\n\nState 4: <ClientOnGrant(1,1,FALSE) line 149, col 5 to line 157, col 39 of module Protocol>\n/\\ staleClear = FALSE\n/\\ dupLeft = 1\n/\\ pc = <<\"CS\", \"idle\", \"idle\">>\n/\\ toProc = <<<<>>, <<>>, <<>>>>\n/\\ lossLeft = 0\n/\\ issued = {<<1, 1>>}\n/\\ served = <<1, 0, 0>>\n/\\ toCoord = <<<<>>, <<>>, <<>>>>\n/\\ ownerReq = 1\n/\\ reqId = <<1, 0, 0>>\n/\\ owner = 1\n\n\"CounterExample written: C:\\\\Users\\\\REDACTED\\\\AppData\\\\Local\\\\Temp\\\\veridist-witness-mz2t_0za\\\\trace.json\""
+      },
+      "liveness_run": {
+        "outcome": "PASS",
+        "exit_code": 0,
+        "violated_property": null,
+        "states_generated": 17607,
+        "distinct_states": 6287,
+        "search_depth": 32,
+        "runtime_seconds": 4.078,
+        "trace": [],
+        "error_text": "",
+        "raw_trace_text": ""
+      },
+      "profile": "v2",
+      "tier": "exploratory",
+      "kind": "scale_only",
+      "checks": {
+        "safety": true,
+        "deadlock_freedom": true,
+        "deadlock_checked": true,
+        "existential_progress": true,
+        "liveness": true,
+        "liveness_checked": true
+      }
+    },
+    {
+      "config": "dup1-N2-MaxReq2",
+      "fault_model": "dup1",
+      "scale": {
+        "N": 2,
+        "MaxReq": 2
+      },
+      "outcome": "PASS",
+      "violated_property": null,
+      "runtime_seconds": 3.672,
+      "states_generated": 1015,
+      "distinct_states": 460,
+      "search_depth": 22,
+      "cached": false,
+      "safety_run": {
+        "outcome": "PASS",
+        "exit_code": 0,
+        "violated_property": null,
+        "states_generated": 1015,
+        "distinct_states": 460,
+        "search_depth": 22,
+        "runtime_seconds": 1.141,
+        "trace": [],
+        "error_text": "",
+        "raw_trace_text": ""
+      },
+      "witness_run": {
+        "outcome": "SAFETY_VIOLATION",
+        "exit_code": 12,
+        "violated_property": "NoClientEverInCS",
+        "states_generated": 15,
+        "distinct_states": 13,
+        "search_depth": 4,
+        "runtime_seconds": 1.063,
+        "trace": [
+          {
+            "index": 1,
+            "action": "Init",
+            "location": null,
+            "bindings": {},
+            "state": {
+              "staleClear": false,
+              "dupLeft": 1,
+              "pc": [
+                "idle",
+                "idle"
+              ],
+              "toProc": [
+                [],
+                []
+              ],
+              "lossLeft": 0,
+              "issued": [],
+              "served": [
+                0,
+                0
+              ],
+              "toCoord": [
+                [],
+                []
+              ],
+              "ownerReq": 0,
+              "reqId": [
+                0,
+                0
+              ],
+              "owner": 0
+            }
+          },
+          {
+            "index": 2,
+            "action": "ClientRequest",
+            "location": "line 93-99 of Protocol",
+            "bindings": {
+              "p": 1
+            },
+            "state": {
+              "staleClear": false,
+              "dupLeft": 1,
+              "pc": [
+                "waiting",
+                "idle"
+              ],
+              "toProc": [
+                [],
+                []
+              ],
+              "lossLeft": 0,
+              "issued": [],
+              "served": [
+                0,
+                0
+              ],
+              "toCoord": [
+                [
+                  {
+                    "type": "req",
+                    "pid": 1,
+                    "rid": 1
+                  }
+                ],
+                []
+              ],
+              "ownerReq": 0,
+              "reqId": [
+                1,
+                0
+              ],
+              "owner": 0
+            }
+          },
+          {
+            "index": 3,
+            "action": "CoordOnRequest",
+            "location": "line 118-129 of Protocol",
+            "bindings": {
+              "p": 1,
+              "i": 1,
+              "dup": false
+            },
+            "state": {
+              "staleClear": false,
+              "dupLeft": 1,
+              "pc": [
+                "waiting",
+                "idle"
+              ],
+              "toProc": [
+                [
+                  {
+                    "type": "grant",
+                    "pid": 1,
+                    "rid": 1
+                  }
+                ],
+                []
+              ],
+              "lossLeft": 0,
+              "issued": [
+                [
+                  1,
+                  1
+                ]
+              ],
+              "served": [
+                1,
+                0
+              ],
+              "toCoord": [
+                [],
+                []
+              ],
+              "ownerReq": 1,
+              "reqId": [
+                1,
+                0
+              ],
+              "owner": 1
+            }
+          },
+          {
+            "index": 4,
+            "action": "ClientOnGrant",
+            "location": "line 149-157 of Protocol",
+            "bindings": {
+              "p": 1,
+              "i": 1,
+              "dup": false
+            },
+            "state": {
+              "staleClear": false,
+              "dupLeft": 1,
+              "pc": [
+                "CS",
+                "idle"
+              ],
+              "toProc": [
+                [],
+                []
+              ],
+              "lossLeft": 0,
+              "issued": [
+                [
+                  1,
+                  1
+                ]
+              ],
+              "served": [
+                1,
+                0
+              ],
+              "toCoord": [
+                [],
+                []
+              ],
+              "ownerReq": 1,
+              "reqId": [
+                1,
+                0
+              ],
+              "owner": 1
+            }
+          }
+        ],
+        "error_text": "",
+        "raw_trace_text": "Error: Invariant NoClientEverInCS is violated.\nError: The behavior up to this point is:\nState 1: <Initial predicate>\n/\\ staleClear = FALSE\n/\\ dupLeft = 1\n/\\ pc = <<\"idle\", \"idle\">>\n/\\ toProc = <<<<>>, <<>>>>\n/\\ lossLeft = 0\n/\\ issued = {}\n/\\ served = <<0, 0>>\n/\\ toCoord = <<<<>>, <<>>>>\n/\\ ownerReq = 0\n/\\ reqId = <<0, 0>>\n/\\ owner = 0\n\nState 2: <ClientRequest(1) line 93, col 5 to line 99, col 39 of module Protocol>\n/\\ staleClear = FALSE\n/\\ dupLeft = 1\n/\\ pc = <<\"waiting\", \"idle\">>\n/\\ toProc = <<<<>>, <<>>>>\n/\\ lossLeft = 0\n/\\ issued = {}\n/\\ served = <<0, 0>>\n/\\ toCoord = <<<<[type |-> \"req\", pid |-> 1, rid |-> 1]>>, <<>>>>\n/\\ ownerReq = 0\n/\\ reqId = <<1, 0>>\n/\\ owner = 0\n\nState 3: <CoordOnRequest(1,1,FALSE) line 118, col 5 to line 129, col 52 of module Protocol>\n/\\ staleClear = FALSE\n/\\ dupLeft = 1\n/\\ pc = <<\"waiting\", \"idle\">>\n/\\ toProc = <<<<[type |-> \"grant\", pid |-> 1, rid |-> 1]>>, <<>>>>\n/\\ lossLeft = 0\n/\\ issued = {<<1, 1>>}\n/\\ served = <<1, 0>>\n/\\ toCoord = <<<<>>, <<>>>>\n/\\ ownerReq = 1\n/\\ reqId = <<1, 0>>\n/\\ owner = 1\n\nState 4: <ClientOnGrant(1,1,FALSE) line 149, col 5 to line 157, col 39 of module Protocol>\n/\\ staleClear = FALSE\n/\\ dupLeft = 1\n/\\ pc = <<\"CS\", \"idle\">>\n/\\ toProc = <<<<>>, <<>>>>\n/\\ lossLeft = 0\n/\\ issued = {<<1, 1>>}\n/\\ served = <<1, 0>>\n/\\ toCoord = <<<<>>, <<>>>>\n/\\ ownerReq = 1\n/\\ reqId = <<1, 0>>\n/\\ owner = 1\n\n\"CounterExample written: C:\\\\Users\\\\REDACTED\\\\AppData\\\\Local\\\\Temp\\\\veridist-witness-p72dyfkq\\\\trace.json\""
+      },
+      "liveness_run": {
+        "outcome": "PASS",
+        "exit_code": 0,
+        "violated_property": null,
+        "states_generated": 1015,
+        "distinct_states": 460,
+        "search_depth": 22,
+        "runtime_seconds": 1.407,
+        "trace": [],
+        "error_text": "",
+        "raw_trace_text": ""
+      },
+      "profile": "v2",
+      "tier": "exploratory",
+      "kind": "fault_only",
+      "checks": {
+        "safety": true,
+        "deadlock_freedom": true,
+        "deadlock_checked": true,
+        "existential_progress": true,
+        "liveness": true,
+        "liveness_checked": true
+      }
+    },
+    {
+      "config": "reorder-N2-MaxReq2",
+      "fault_model": "reorder",
+      "scale": {
+        "N": 2,
+        "MaxReq": 2
+      },
+      "outcome": "PASS",
+      "violated_property": null,
+      "runtime_seconds": 3.422,
+      "states_generated": 152,
+      "distinct_states": 95,
+      "search_depth": 21,
+      "cached": false,
+      "safety_run": {
+        "outcome": "PASS",
+        "exit_code": 0,
+        "violated_property": null,
+        "states_generated": 152,
+        "distinct_states": 95,
+        "search_depth": 21,
+        "runtime_seconds": 1.219,
+        "trace": [],
+        "error_text": "",
+        "raw_trace_text": ""
+      },
+      "witness_run": {
+        "outcome": "SAFETY_VIOLATION",
+        "exit_code": 12,
+        "violated_property": "NoClientEverInCS",
+        "states_generated": 11,
+        "distinct_states": 9,
+        "search_depth": 4,
+        "runtime_seconds": 1.062,
+        "trace": [
+          {
+            "index": 1,
+            "action": "Init",
+            "location": null,
+            "bindings": {},
+            "state": {
+              "staleClear": false,
+              "dupLeft": 0,
+              "pc": [
+                "idle",
+                "idle"
+              ],
+              "toProc": [
+                [],
+                []
+              ],
+              "lossLeft": 0,
+              "issued": [],
+              "served": [
+                0,
+                0
+              ],
+              "toCoord": [
+                [],
+                []
+              ],
+              "ownerReq": 0,
+              "reqId": [
+                0,
+                0
+              ],
+              "owner": 0
+            }
+          },
+          {
+            "index": 2,
+            "action": "ClientRequest",
+            "location": "line 93-99 of Protocol",
+            "bindings": {
+              "p": 1
+            },
+            "state": {
+              "staleClear": false,
+              "dupLeft": 0,
+              "pc": [
+                "waiting",
+                "idle"
+              ],
+              "toProc": [
+                [],
+                []
+              ],
+              "lossLeft": 0,
+              "issued": [],
+              "served": [
+                0,
+                0
+              ],
+              "toCoord": [
+                [
+                  {
+                    "type": "req",
+                    "pid": 1,
+                    "rid": 1
+                  }
+                ],
+                []
+              ],
+              "ownerReq": 0,
+              "reqId": [
+                1,
+                0
+              ],
+              "owner": 0
+            }
+          },
+          {
+            "index": 3,
+            "action": "CoordOnRequest",
+            "location": "line 118-129 of Protocol",
+            "bindings": {
+              "p": 1,
+              "i": 1,
+              "dup": false
+            },
+            "state": {
+              "staleClear": false,
+              "dupLeft": 0,
+              "pc": [
+                "waiting",
+                "idle"
+              ],
+              "toProc": [
+                [
+                  {
+                    "type": "grant",
+                    "pid": 1,
+                    "rid": 1
+                  }
+                ],
+                []
+              ],
+              "lossLeft": 0,
+              "issued": [
+                [
+                  1,
+                  1
+                ]
+              ],
+              "served": [
+                1,
+                0
+              ],
+              "toCoord": [
+                [],
+                []
+              ],
+              "ownerReq": 1,
+              "reqId": [
+                1,
+                0
+              ],
+              "owner": 1
+            }
+          },
+          {
+            "index": 4,
+            "action": "ClientOnGrant",
+            "location": "line 149-157 of Protocol",
+            "bindings": {
+              "p": 1,
+              "i": 1,
+              "dup": false
+            },
+            "state": {
+              "staleClear": false,
+              "dupLeft": 0,
+              "pc": [
+                "CS",
+                "idle"
+              ],
+              "toProc": [
+                [],
+                []
+              ],
+              "lossLeft": 0,
+              "issued": [
+                [
+                  1,
+                  1
+                ]
+              ],
+              "served": [
+                1,
+                0
+              ],
+              "toCoord": [
+                [],
+                []
+              ],
+              "ownerReq": 1,
+              "reqId": [
+                1,
+                0
+              ],
+              "owner": 1
+            }
+          }
+        ],
+        "error_text": "",
+        "raw_trace_text": "Error: Invariant NoClientEverInCS is violated.\nError: The behavior up to this point is:\nState 1: <Initial predicate>\n/\\ staleClear = FALSE\n/\\ dupLeft = 0\n/\\ pc = <<\"idle\", \"idle\">>\n/\\ toProc = <<<<>>, <<>>>>\n/\\ lossLeft = 0\n/\\ issued = {}\n/\\ served = <<0, 0>>\n/\\ toCoord = <<<<>>, <<>>>>\n/\\ ownerReq = 0\n/\\ reqId = <<0, 0>>\n/\\ owner = 0\n\nState 2: <ClientRequest(1) line 93, col 5 to line 99, col 39 of module Protocol>\n/\\ staleClear = FALSE\n/\\ dupLeft = 0\n/\\ pc = <<\"waiting\", \"idle\">>\n/\\ toProc = <<<<>>, <<>>>>\n/\\ lossLeft = 0\n/\\ issued = {}\n/\\ served = <<0, 0>>\n/\\ toCoord = <<<<[type |-> \"req\", pid |-> 1, rid |-> 1]>>, <<>>>>\n/\\ ownerReq = 0\n/\\ reqId = <<1, 0>>\n/\\ owner = 0\n\nState 3: <CoordOnRequest(1,1,FALSE) line 118, col 5 to line 129, col 52 of module Protocol>\n/\\ staleClear = FALSE\n/\\ dupLeft = 0\n/\\ pc = <<\"waiting\", \"idle\">>\n/\\ toProc = <<<<[type |-> \"grant\", pid |-> 1, rid |-> 1]>>, <<>>>>\n/\\ lossLeft = 0\n/\\ issued = {<<1, 1>>}\n/\\ served = <<1, 0>>\n/\\ toCoord = <<<<>>, <<>>>>\n/\\ ownerReq = 1\n/\\ reqId = <<1, 0>>\n/\\ owner = 1\n\nState 4: <ClientOnGrant(1,1,FALSE) line 149, col 5 to line 157, col 39 of module Protocol>\n/\\ staleClear = FALSE\n/\\ dupLeft = 0\n/\\ pc = <<\"CS\", \"idle\">>\n/\\ toProc = <<<<>>, <<>>>>\n/\\ lossLeft = 0\n/\\ issued = {<<1, 1>>}\n/\\ served = <<1, 0>>\n/\\ toCoord = <<<<>>, <<>>>>\n/\\ ownerReq = 1\n/\\ reqId = <<1, 0>>\n/\\ owner = 1\n\n\"CounterExample written: C:\\\\Users\\\\REDACTED\\\\AppData\\\\Local\\\\Temp\\\\veridist-witness-mfplcyju\\\\trace.json\""
+      },
+      "liveness_run": {
+        "outcome": "PASS",
+        "exit_code": 0,
+        "violated_property": null,
+        "states_generated": 152,
+        "distinct_states": 95,
+        "search_depth": 21,
+        "runtime_seconds": 1.109,
+        "trace": [],
+        "error_text": "",
+        "raw_trace_text": ""
+      },
+      "profile": "v2",
+      "tier": "exploratory",
+      "kind": "fault_only",
+      "checks": {
+        "safety": true,
+        "deadlock_freedom": true,
+        "deadlock_checked": true,
+        "existential_progress": true,
+        "liveness": true,
+        "liveness_checked": true
+      }
+    },
+    {
+      "config": "loss1-N2-MaxReq2",
+      "fault_model": "loss1",
+      "scale": {
+        "N": 2,
+        "MaxReq": 2
+      },
+      "outcome": "PASS",
+      "violated_property": null,
+      "runtime_seconds": 3.359,
+      "states_generated": 462,
+      "distinct_states": 203,
+      "search_depth": 21,
+      "cached": false,
+      "safety_run": {
+        "outcome": "PASS",
+        "exit_code": 0,
+        "violated_property": null,
+        "states_generated": 462,
+        "distinct_states": 203,
+        "search_depth": 21,
+        "runtime_seconds": 1.093,
+        "trace": [],
+        "error_text": "",
+        "raw_trace_text": ""
+      },
+      "witness_run": {
+        "outcome": "SAFETY_VIOLATION",
+        "exit_code": 12,
+        "violated_property": "NoClientEverInCS",
+        "states_generated": 15,
+        "distinct_states": 13,
+        "search_depth": 4,
+        "runtime_seconds": 1.078,
+        "trace": [
+          {
+            "index": 1,
+            "action": "Init",
+            "location": null,
+            "bindings": {},
+            "state": {
+              "staleClear": false,
+              "dupLeft": 0,
+              "pc": [
+                "idle",
+                "idle"
+              ],
+              "toProc": [
+                [],
+                []
+              ],
+              "lossLeft": 1,
+              "issued": [],
+              "served": [
+                0,
+                0
+              ],
+              "toCoord": [
+                [],
+                []
+              ],
+              "ownerReq": 0,
+              "reqId": [
+                0,
+                0
+              ],
+              "owner": 0
+            }
+          },
+          {
+            "index": 2,
+            "action": "ClientRequest",
+            "location": "line 93-99 of Protocol",
+            "bindings": {
+              "p": 1
+            },
+            "state": {
+              "staleClear": false,
+              "dupLeft": 0,
+              "pc": [
+                "waiting",
+                "idle"
+              ],
+              "toProc": [
+                [],
+                []
+              ],
+              "lossLeft": 1,
+              "issued": [],
+              "served": [
+                0,
+                0
+              ],
+              "toCoord": [
+                [
+                  {
+                    "type": "req",
+                    "pid": 1,
+                    "rid": 1
+                  }
+                ],
+                []
+              ],
+              "ownerReq": 0,
+              "reqId": [
+                1,
+                0
+              ],
+              "owner": 0
+            }
+          },
+          {
+            "index": 3,
+            "action": "CoordOnRequest",
+            "location": "line 118-129 of Protocol",
+            "bindings": {
+              "p": 1,
+              "i": 1,
+              "dup": false
+            },
+            "state": {
+              "staleClear": false,
+              "dupLeft": 0,
+              "pc": [
+                "waiting",
+                "idle"
+              ],
+              "toProc": [
+                [
+                  {
+                    "type": "grant",
+                    "pid": 1,
+                    "rid": 1
+                  }
+                ],
+                []
+              ],
+              "lossLeft": 1,
+              "issued": [
+                [
+                  1,
+                  1
+                ]
+              ],
+              "served": [
+                1,
+                0
+              ],
+              "toCoord": [
+                [],
+                []
+              ],
+              "ownerReq": 1,
+              "reqId": [
+                1,
+                0
+              ],
+              "owner": 1
+            }
+          },
+          {
+            "index": 4,
+            "action": "ClientOnGrant",
+            "location": "line 149-157 of Protocol",
+            "bindings": {
+              "p": 1,
+              "i": 1,
+              "dup": false
+            },
+            "state": {
+              "staleClear": false,
+              "dupLeft": 0,
+              "pc": [
+                "CS",
+                "idle"
+              ],
+              "toProc": [
+                [],
+                []
+              ],
+              "lossLeft": 1,
+              "issued": [
+                [
+                  1,
+                  1
+                ]
+              ],
+              "served": [
+                1,
+                0
+              ],
+              "toCoord": [
+                [],
+                []
+              ],
+              "ownerReq": 1,
+              "reqId": [
+                1,
+                0
+              ],
+              "owner": 1
+            }
+          }
+        ],
+        "error_text": "",
+        "raw_trace_text": "Error: Invariant NoClientEverInCS is violated.\nError: The behavior up to this point is:\nState 1: <Initial predicate>\n/\\ staleClear = FALSE\n/\\ dupLeft = 0\n/\\ pc = <<\"idle\", \"idle\">>\n/\\ toProc = <<<<>>, <<>>>>\n/\\ lossLeft = 1\n/\\ issued = {}\n/\\ served = <<0, 0>>\n/\\ toCoord = <<<<>>, <<>>>>\n/\\ ownerReq = 0\n/\\ reqId = <<0, 0>>\n/\\ owner = 0\n\nState 2: <ClientRequest(1) line 93, col 5 to line 99, col 39 of module Protocol>\n/\\ staleClear = FALSE\n/\\ dupLeft = 0\n/\\ pc = <<\"waiting\", \"idle\">>\n/\\ toProc = <<<<>>, <<>>>>\n/\\ lossLeft = 1\n/\\ issued = {}\n/\\ served = <<0, 0>>\n/\\ toCoord = <<<<[type |-> \"req\", pid |-> 1, rid |-> 1]>>, <<>>>>\n/\\ ownerReq = 0\n/\\ reqId = <<1, 0>>\n/\\ owner = 0\n\nState 3: <CoordOnRequest(1,1,FALSE) line 118, col 5 to line 129, col 52 of module Protocol>\n/\\ staleClear = FALSE\n/\\ dupLeft = 0\n/\\ pc = <<\"waiting\", \"idle\">>\n/\\ toProc = <<<<[type |-> \"grant\", pid |-> 1, rid |-> 1]>>, <<>>>>\n/\\ lossLeft = 1\n/\\ issued = {<<1, 1>>}\n/\\ served = <<1, 0>>\n/\\ toCoord = <<<<>>, <<>>>>\n/\\ ownerReq = 1\n/\\ reqId = <<1, 0>>\n/\\ owner = 1\n\nState 4: <ClientOnGrant(1,1,FALSE) line 149, col 5 to line 157, col 39 of module Protocol>\n/\\ staleClear = FALSE\n/\\ dupLeft = 0\n/\\ pc = <<\"CS\", \"idle\">>\n/\\ toProc = <<<<>>, <<>>>>\n/\\ lossLeft = 1\n/\\ issued = {<<1, 1>>}\n/\\ served = <<1, 0>>\n/\\ toCoord = <<<<>>, <<>>>>\n/\\ ownerReq = 1\n/\\ reqId = <<1, 0>>\n/\\ owner = 1\n\n\"CounterExample written: C:\\\\Users\\\\REDACTED\\\\AppData\\\\Local\\\\Temp\\\\veridist-witness-2vln3gyd\\\\trace.json\""
+      },
+      "liveness_run": {
+        "outcome": "PASS",
+        "exit_code": 0,
+        "violated_property": null,
+        "states_generated": 462,
+        "distinct_states": 203,
+        "search_depth": 21,
+        "runtime_seconds": 1.156,
+        "trace": [],
+        "error_text": "",
+        "raw_trace_text": ""
+      },
+      "profile": "v2",
+      "tier": "exploratory",
+      "kind": "fault_only",
+      "checks": {
+        "safety": true,
+        "deadlock_freedom": true,
+        "deadlock_checked": true,
+        "existential_progress": true,
+        "liveness": true,
+        "liveness_checked": true
+      }
+    },
+    {
+      "config": "reorder_loss1-N3-MaxReq2",
+      "fault_model": "reorder_loss1",
+      "scale": {
+        "N": 3,
+        "MaxReq": 2
+      },
+      "outcome": "PASS",
+      "violated_property": null,
+      "runtime_seconds": 3.75,
+      "states_generated": 4766,
+      "distinct_states": 1670,
+      "search_depth": 31,
+      "cached": false,
+      "safety_run": {
+        "outcome": "PASS",
+        "exit_code": 0,
+        "violated_property": null,
+        "states_generated": 4766,
+        "distinct_states": 1670,
+        "search_depth": 31,
+        "runtime_seconds": 1.203,
+        "trace": [],
+        "error_text": "",
+        "raw_trace_text": ""
+      },
+      "witness_run": {
+        "outcome": "SAFETY_VIOLATION",
+        "exit_code": 12,
+        "violated_property": "NoClientEverInCS",
+        "states_generated": 29,
+        "distinct_states": 23,
+        "search_depth": 4,
+        "runtime_seconds": 1.078,
+        "trace": [
+          {
+            "index": 1,
+            "action": "Init",
+            "location": null,
+            "bindings": {},
+            "state": {
+              "staleClear": false,
+              "dupLeft": 0,
+              "pc": [
+                "idle",
+                "idle",
+                "idle"
+              ],
+              "toProc": [
+                [],
+                [],
+                []
+              ],
+              "lossLeft": 1,
+              "issued": [],
+              "served": [
+                0,
+                0,
+                0
+              ],
+              "toCoord": [
+                [],
+                [],
+                []
+              ],
+              "ownerReq": 0,
+              "reqId": [
+                0,
+                0,
+                0
+              ],
+              "owner": 0
+            }
+          },
+          {
+            "index": 2,
+            "action": "ClientRequest",
+            "location": "line 93-99 of Protocol",
+            "bindings": {
+              "p": 1
+            },
+            "state": {
+              "staleClear": false,
+              "dupLeft": 0,
+              "pc": [
+                "waiting",
+                "idle",
+                "idle"
+              ],
+              "toProc": [
+                [],
+                [],
+                []
+              ],
+              "lossLeft": 1,
+              "issued": [],
+              "served": [
+                0,
+                0,
+                0
+              ],
+              "toCoord": [
+                [
+                  {
+                    "type": "req",
+                    "pid": 1,
+                    "rid": 1
+                  }
+                ],
+                [],
+                []
+              ],
+              "ownerReq": 0,
+              "reqId": [
+                1,
+                0,
+                0
+              ],
+              "owner": 0
+            }
+          },
+          {
+            "index": 3,
+            "action": "CoordOnRequest",
+            "location": "line 118-129 of Protocol",
+            "bindings": {
+              "p": 1,
+              "i": 1,
+              "dup": false
+            },
+            "state": {
+              "staleClear": false,
+              "dupLeft": 0,
+              "pc": [
+                "waiting",
+                "idle",
+                "idle"
+              ],
+              "toProc": [
+                [
+                  {
+                    "type": "grant",
+                    "pid": 1,
+                    "rid": 1
+                  }
+                ],
+                [],
+                []
+              ],
+              "lossLeft": 1,
+              "issued": [
+                [
+                  1,
+                  1
+                ]
+              ],
+              "served": [
+                1,
+                0,
+                0
+              ],
+              "toCoord": [
+                [],
+                [],
+                []
+              ],
+              "ownerReq": 1,
+              "reqId": [
+                1,
+                0,
+                0
+              ],
+              "owner": 1
+            }
+          },
+          {
+            "index": 4,
+            "action": "ClientOnGrant",
+            "location": "line 149-157 of Protocol",
+            "bindings": {
+              "p": 1,
+              "i": 1,
+              "dup": false
+            },
+            "state": {
+              "staleClear": false,
+              "dupLeft": 0,
+              "pc": [
+                "CS",
+                "idle",
+                "idle"
+              ],
+              "toProc": [
+                [],
+                [],
+                []
+              ],
+              "lossLeft": 1,
+              "issued": [
+                [
+                  1,
+                  1
+                ]
+              ],
+              "served": [
+                1,
+                0,
+                0
+              ],
+              "toCoord": [
+                [],
+                [],
+                []
+              ],
+              "ownerReq": 1,
+              "reqId": [
+                1,
+                0,
+                0
+              ],
+              "owner": 1
+            }
+          }
+        ],
+        "error_text": "",
+        "raw_trace_text": "Error: Invariant NoClientEverInCS is violated.\nError: The behavior up to this point is:\nState 1: <Initial predicate>\n/\\ staleClear = FALSE\n/\\ dupLeft = 0\n/\\ pc = <<\"idle\", \"idle\", \"idle\">>\n/\\ toProc = <<<<>>, <<>>, <<>>>>\n/\\ lossLeft = 1\n/\\ issued = {}\n/\\ served = <<0, 0, 0>>\n/\\ toCoord = <<<<>>, <<>>, <<>>>>\n/\\ ownerReq = 0\n/\\ reqId = <<0, 0, 0>>\n/\\ owner = 0\n\nState 2: <ClientRequest(1) line 93, col 5 to line 99, col 39 of module Protocol>\n/\\ staleClear = FALSE\n/\\ dupLeft = 0\n/\\ pc = <<\"waiting\", \"idle\", \"idle\">>\n/\\ toProc = <<<<>>, <<>>, <<>>>>\n/\\ lossLeft = 1\n/\\ issued = {}\n/\\ served = <<0, 0, 0>>\n/\\ toCoord = <<<<[type |-> \"req\", pid |-> 1, rid |-> 1]>>, <<>>, <<>>>>\n/\\ ownerReq = 0\n/\\ reqId = <<1, 0, 0>>\n/\\ owner = 0\n\nState 3: <CoordOnRequest(1,1,FALSE) line 118, col 5 to line 129, col 52 of module Protocol>\n/\\ staleClear = FALSE\n/\\ dupLeft = 0\n/\\ pc = <<\"waiting\", \"idle\", \"idle\">>\n/\\ toProc = <<<<[type |-> \"grant\", pid |-> 1, rid |-> 1]>>, <<>>, <<>>>>\n/\\ lossLeft = 1\n/\\ issued = {<<1, 1>>}\n/\\ served = <<1, 0, 0>>\n/\\ toCoord = <<<<>>, <<>>, <<>>>>\n/\\ ownerReq = 1\n/\\ reqId = <<1, 0, 0>>\n/\\ owner = 1\n\nState 4: <ClientOnGrant(1,1,FALSE) line 149, col 5 to line 157, col 39 of module Protocol>\n/\\ staleClear = FALSE\n/\\ dupLeft = 0\n/\\ pc = <<\"CS\", \"idle\", \"idle\">>\n/\\ toProc = <<<<>>, <<>>, <<>>>>\n/\\ lossLeft = 1\n/\\ issued = {<<1, 1>>}\n/\\ served = <<1, 0, 0>>\n/\\ toCoord = <<<<>>, <<>>, <<>>>>\n/\\ ownerReq = 1\n/\\ reqId = <<1, 0, 0>>\n/\\ owner = 1\n\n\"CounterExample written: C:\\\\Users\\\\REDACTED\\\\AppData\\\\Local\\\\Temp\\\\veridist-witness-40q7r1qw\\\\trace.json\""
+      },
+      "liveness_run": {
+        "outcome": "PASS",
+        "exit_code": 0,
+        "violated_property": null,
+        "states_generated": 4766,
+        "distinct_states": 1670,
+        "search_depth": 31,
+        "runtime_seconds": 1.437,
+        "trace": [],
+        "error_text": "",
+        "raw_trace_text": ""
+      },
+      "profile": "v2",
+      "tier": "exploratory",
+      "kind": "scale_and_fault",
+      "checks": {
+        "safety": true,
+        "deadlock_freedom": true,
+        "deadlock_checked": true,
+        "existential_progress": true,
+        "liveness": true,
+        "liveness_checked": true
+      }
+    }
+  ]
+}

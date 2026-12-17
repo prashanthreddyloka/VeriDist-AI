@@ -1,0 +1,48 @@
+{
+  "attempt": 0,
+  "outcome": "DEADLOCK",
+  "candidate": {
+    "protocol_id": "followup_ollama_v2__mutual_exclusion__dup1_reorder__qwen7b__S0__r001-a0",
+    "benchmark": "mutual_exclusion",
+    "rules": [
+      {
+        "handler": "on_request",
+        "accept_guards": [
+          "owner_is_empty",
+          "request_is_fresh"
+        ],
+        "wait_guards": [],
+        "effects": [
+          "assign_request_owner",
+          "record_served_request",
+          "send_grant_with_request_id"
+        ],
+        "reject_effects": []
+      },
+      {
+        "handler": "on_release",
+        "accept_guards": [
+          "owner_matches_request"
+        ],
+        "wait_guards": [],
+        "effects": [
+          "clear_owner"
+        ],
+        "reject_effects": []
+      },
+      {
+        "handler": "on_grant",
+        "accept_guards": [
+          "grant_matches_request",
+          "process_is_waiting"
+        ],
+        "wait_guards": [],
+        "effects": [
+          "enter_critical_section"
+        ],
+        "reject_effects": []
+      }
+    ],
+    "rationale": "This protocol uses a coordinator to manage access to a shared resource. The coordinator ensures that only one client can enter the critical section at a time, and clients must release the lock before requesting it again. The protocol handles message duplication, reordering, and loss by ignoring duplicate messages and processing each message in the order it arrives."
+  }
+}

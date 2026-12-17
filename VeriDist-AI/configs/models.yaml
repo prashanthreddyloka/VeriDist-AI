@@ -1,0 +1,100 @@
+# Model registry. Record the EXACT model identifier you used; the identifier
+# returned by the provider is also logged with every attempt.
+#
+# Pricing is USD per million tokens and is used only to compute
+# "cost per verified candidate". Fill it from the provider's current price
+# list on the day you run experiments (prices change; do not guess).
+#
+# ${VAR} references are expanded from the environment, so you can switch
+# model versions without editing this file. The resolved identifier is part
+# of each experiment's configuration fingerprint.
+#
+# Per-model options established with `veridist smoke <model>`:
+#   omit_temperature: true    if the model rejects the temperature parameter
+#   structured_output         openai: true/false; anthropic: tool | none
+
+models:
+  random:
+    provider: random
+    model: uniform-vocabulary
+    label: Uniform random search (non-LLM baseline)
+    pricing: {input_per_mtok: 0, output_per_mtok: 0}
+
+  gpt:
+    provider: openai
+    model: ${OPENAI_MODEL}            # e.g. export OPENAI_MODEL=gpt-4.1
+    api_key_env: OPENAI_API_KEY
+    structured_output: true
+    label: OpenAI GPT
+    pricing: {input_per_mtok: null, output_per_mtok: null}
+
+  claude:
+    provider: anthropic
+    model: ${ANTHROPIC_MODEL}         # e.g. export ANTHROPIC_MODEL=claude-sonnet-5-5
+    api_key_env: ANTHROPIC_API_KEY
+    structured_output: tool           # forced tool call with the candidate JSON Schema
+    label: Anthropic Claude
+    pricing: {input_per_mtok: null, output_per_mtok: null}
+
+  qwen:
+    provider: openai_compatible
+    model: ${QWEN_MODEL}              # e.g. qwen2.5-coder:32b on Ollama
+    base_url: ${QWEN_BASE_URL}        # e.g. http://localhost:11434/v1
+    api_key_env: QWEN_API_KEY
+    structured_output: false
+    label: Qwen (open weights, self-hosted)
+    pricing: {input_per_mtok: 0, output_per_mtok: 0}
+
+  # ---- non-LLM search baselines (src/veridist/search/baselines.py)
+  cex_local_search:
+    provider: cex_local_search
+    model: cex-local-search
+    label: Counterexample-guided local search (non-LLM baseline)
+    pricing: {input_per_mtok: 0, output_per_mtok: 0}
+  enumeration:
+    provider: enumeration
+    model: canonical-enumeration
+    label: Deterministic enumeration (non-LLM baseline)
+    pricing: {input_per_mtok: 0, output_per_mtok: 0}
+
+  # Separate models for the budget-limited exploratory pilot.
+  terra:
+    provider: openai
+    model: gpt-6.1-terra
+    api_key_env: OPENAI_API_KEY
+    structured_output: true
+    omit_temperature: true
+    omit_seed: true
+    reasoning_effort: low
+    budget_guard: true
+    label: GPT-6.1 Terra
+    pricing: {input_per_mtok: 1.0, output_per_mtok: 5.0}
+  luna:
+    provider: openai
+    model: gpt-6-luna
+    api_key_env: OPENAI_API_KEY
+    structured_output: true
+    omit_temperature: true
+    omit_seed: true
+    reasoning_effort: low
+    budget_guard: true
+    label: GPT-6 Luna
+    pricing: {input_per_mtok: 0.10, output_per_mtok: 0.50}
+
+  # Local-only, zero API-credit comparison; Ollama JSON-object mode.
+  qwen3b:
+    provider: openai_compatible
+    model: qwen2.5-coder:3b
+    base_url: http://127.0.0.1:11434/v1
+    api_key_env: VERIDIST_UNUSED_LOCAL_KEY
+    structured_output: false
+    label: Qwen2.5-Coder 3B (local)
+    pricing: {input_per_mtok: 0, output_per_mtok: 0}
+  qwen7b:
+    provider: openai_compatible
+    model: qwen2.5-coder:7b
+    base_url: http://127.0.0.1:11434/v1
+    api_key_env: VERIDIST_UNUSED_LOCAL_KEY
+    structured_output: false
+    label: Qwen2.5-Coder 7B (local)
+    pricing: {input_per_mtok: 0, output_per_mtok: 0}

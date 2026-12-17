@@ -1,0 +1,159 @@
+{
+  "created_utc": "2026-12-17T22:41:40+00:00",
+  "tla2tools_sha256": "b6cd3c359d6b9f5ee8af6699fb8e0e87606cbbff644954fbe79fd8f4b68da6f7",
+  "trusted_hashes": {
+    "consensus": {
+      "template": "0497abaf090ea0d89db16e03dba5bad39f014e7546b7377a728ca7699dad4c38",
+      "properties": "edad6ca57c504ef57ef6907b5e1815068df562fd90990c5c1a6c896aa2415619",
+      "vocabulary": "af8f12ed60feb5cb7d730d9d941b6994dd64185bf28ba89bf6c551f88768a8a2",
+      "benchmark": "767d7b3026b9e62c8fba5c1b710110042f274273d4503fb22e8b61fb052626cc"
+    }
+  },
+  "mismatches": 0,
+  "records": [
+    {
+      "benchmark": "consensus",
+      "candidate": "ref_paxos_style",
+      "kind": "reference",
+      "fault_model": "dup_reorder",
+      "scale": {
+        "NAcc": 3,
+        "MaxBallot": 2
+      },
+      "expected": "PASS",
+      "outcome": "PASS",
+      "violated_property": null,
+      "distinct_states": 6916,
+      "runtime_seconds": 12.03,
+      "ok": true
+    },
+    {
+      "benchmark": "consensus",
+      "candidate": "accept_ignores_promise",
+      "kind": "defective",
+      "fault_model": "dup_reorder",
+      "scale": {
+        "NAcc": 3,
+        "MaxBallot": 2
+      },
+      "expected": "SAFETY_VIOLATION/Agreement",
+      "outcome": "SAFETY_VIOLATION",
+      "violated_property": "Agreement",
+      "distinct_states": 15212,
+      "runtime_seconds": 5.22,
+      "ok": true
+    },
+    {
+      "benchmark": "consensus",
+      "candidate": "minority_quorum",
+      "kind": "defective",
+      "fault_model": "dup_reorder",
+      "scale": {
+        "NAcc": 3,
+        "MaxBallot": 2
+      },
+      "expected": "SAFETY_VIOLATION/Agreement",
+      "outcome": "SAFETY_VIOLATION",
+      "violated_property": "Agreement",
+      "distinct_states": 8775,
+      "runtime_seconds": 4.63,
+      "ok": true
+    },
+    {
+      "benchmark": "consensus",
+      "candidate": "promise_not_recorded",
+      "kind": "defective",
+      "fault_model": "dup_reorder",
+      "scale": {
+        "NAcc": 3,
+        "MaxBallot": 2
+      },
+      "expected": "SAFETY_VIOLATION/Agreement",
+      "outcome": "SAFETY_VIOLATION",
+      "violated_property": "Agreement",
+      "distinct_states": 10611,
+      "runtime_seconds": 3.91,
+      "ok": true
+    },
+    {
+      "benchmark": "consensus",
+      "candidate": "promise_without_history",
+      "kind": "defective",
+      "fault_model": "dup_reorder",
+      "scale": {
+        "NAcc": 3,
+        "MaxBallot": 2
+      },
+      "expected": "SAFETY_VIOLATION/Agreement",
+      "outcome": "SAFETY_VIOLATION",
+      "violated_property": "Agreement",
+      "distinct_states": 5004,
+      "runtime_seconds": 2.42,
+      "ok": true
+    },
+    {
+      "benchmark": "consensus",
+      "candidate": "propose_own_value",
+      "kind": "defective",
+      "fault_model": "dup_reorder",
+      "scale": {
+        "NAcc": 3,
+        "MaxBallot": 2
+      },
+      "expected": "SAFETY_VIOLATION/Agreement",
+      "outcome": "SAFETY_VIOLATION",
+      "violated_property": "Agreement",
+      "distinct_states": 5004,
+      "runtime_seconds": 1.9,
+      "ok": true
+    },
+    {
+      "benchmark": "consensus",
+      "candidate": "strict_accept",
+      "kind": "defective",
+      "fault_model": "dup_reorder",
+      "scale": {
+        "NAcc": 3,
+        "MaxBallot": 2
+      },
+      "expected": "VACUOUS/NothingChosen",
+      "outcome": "VACUOUS",
+      "violated_property": "NothingChosen",
+      "distinct_states": 1030,
+      "runtime_seconds": 2.58,
+      "ok": true
+    },
+    {
+      "benchmark": "consensus",
+      "candidate": "baseline.tla",
+      "kind": "handwritten",
+      "fault_model": "dup_reorder",
+      "scale": {
+        "NAcc": 3,
+        "MaxBallot": 2
+      },
+      "expected": "PASS",
+      "outcome": "PASS",
+      "violated_property": null,
+      "distinct_states": 6916,
+      "runtime_seconds": 11.7,
+      "ok": true
+    },
+    {
+      "benchmark": "consensus",
+      "candidate": "faulty.tla",
+      "kind": "handwritten",
+      "fault_model": "dup_reorder",
+      "scale": {
+        "NAcc": 3,
+        "MaxBallot": 2
+      },
+      "expected": "SAFETY_VIOLATION",
+      "outcome": "SAFETY_VIOLATION",
+      "violated_property": "Agreement",
+      "distinct_states": 5004,
+      "runtime_seconds": 2.14,
+      "ok": true
+    }
+  ]
+}

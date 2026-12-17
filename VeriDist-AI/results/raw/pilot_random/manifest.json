@@ -1,0 +1,80 @@
+{
+  "experiment": "pilot_random",
+  "created_utc": "2026-12-10T02:00:40+00:00",
+  "veridist_version": "0.1.0",
+  "git_commit": null,
+  "python": "3.13.18",
+  "platform": "Linux-6.18.44-fc-v1478-x86_64-with-glibc2.39",
+  "java": "openjdk version \"21.0.13.1\" 2026-11-17",
+  "tla2tools_sha256": "28db9aefb82351b746c3d87cfab58a9c82ae704ebcc9ee7544b79e68462d6f1b",
+  "config": {
+    "budget": 10,
+    "history_window": 4,
+    "raw_trace_chars": 12000,
+    "sampling": {
+      "temperature": 0.7,
+      "max_tokens": 2000
+    },
+    "structured_output": true,
+    "tlc": {
+      "timeout_seconds": 120,
+      "workers": 1,
+      "heap": "1g"
+    },
+    "parallel_runs": 2,
+    "held_out": true,
+    "base_seed": 20261209,
+    "shuffle_run_order": true,
+    "description": "Uniform random-search baseline (no LLM, no feedback).",
+    "benchmarks": [
+      "mutual_exclusion",
+      "reliable_delivery"
+    ],
+    "fault_models": [
+      "normal",
+      "duplication",
+      "dup_reorder"
+    ],
+    "models": [
+      "random"
+    ],
+    "strategies": [
+      "S0"
+    ],
+    "repetitions": 30,
+    "name": "pilot_random"
+  },
+  "models": {
+    "random": {
+      "provider": "random",
+      "model": "uniform-vocabulary",
+      "label": "Uniform random search (non-LLM baseline)",
+      "pricing": {
+        "input_per_mtok": 0,
+        "output_per_mtok": 0
+      }
+    }
+  },
+  "trusted_hashes": {
+    "mutual_exclusion": {
+      "template": "0373836c4842b9fdd48d97e8dd467a131b1b1b6bd258bd22125c1aa2d2fa3100",
+      "properties": "47e931dad1ca934b028ffed4f4e72fbc4daec528ff98292f142778780df56f58",
+      "vocabulary": "0582e984782488f1a7e4df925fb1d58c2f26982b52fd4aee29b0462cf680bba3",
+      "benchmark": "4a7995335d51b80134af854a829986735d9682934f6791f1d85b966fccc36e1c"
+    },
+    "reliable_delivery": {
+      "template": "2a9421d5993d7df2c5069b3ec29478e8c41e4a2adf18f0ef960a7591a810f2e2",
+      "properties": "1f374b8e0b8f570d56f292c570a76c5371e4141cf6e3559f7772b54ab9c4c8b5",
+      "vocabulary": "18b6c0e1c7a71b54950be32ed94cb5559b5624ec5ba0e21131feca534b28cff4",
+      "benchmark": "f6c0c50eb66579dbd9f99ecada0a2abd61bfbf4e9d766cf0226305e0204a4227"
+    }
+  },
+  "prompt_templates": {
+    "generic_feedback.md": "9950b6a7ae683485",
+    "initial_generation.md": "7ee44b296aa18645",
+    "raw_counterexample.md": "bf9900979f162623",
+    "schema_error.md": "50043c9e0c3e4ea3",
+    "structured_counterexample.md": "80b236588ef05aa1"
+  },
+  "n_runs_planned": 180
+}

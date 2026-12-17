@@ -1,0 +1,516 @@
+{
+  "candidate_id": "pilot_ollama_v2__mutual_exclusion__dup1_reorder__qwen7b__S0__r000-a0",
+  "fingerprint": "697b8c343e8f2fc5",
+  "outcome": "DEADLOCK",
+  "violated_property": "ProgressPossible",
+  "failing_config": "dup1_reorder-N2-MaxReq2",
+  "runtime_seconds": 1.172,
+  "states_generated": 520,
+  "distinct_states": 261,
+  "error_text": "",
+  "results": [
+    {
+      "config": "dup1_reorder-N2-MaxReq2",
+      "fault_model": "dup1_reorder",
+      "scale": {
+        "N": 2,
+        "MaxReq": 2
+      },
+      "outcome": "DEADLOCK",
+      "violated_property": "ProgressPossible",
+      "runtime_seconds": 1.172,
+      "states_generated": 520,
+      "distinct_states": 261,
+      "search_depth": 10,
+      "cached": false,
+      "safety_run": {
+        "outcome": "DEADLOCK",
+        "exit_code": 12,
+        "violated_property": "ProgressPossible",
+        "states_generated": 520,
+        "distinct_states": 261,
+        "search_depth": 10,
+        "runtime_seconds": 1.156,
+        "trace": [
+          {
+            "index": 1,
+            "action": "Init",
+            "location": null,
+            "bindings": {},
+            "state": {
+              "staleClear": false,
+              "dupLeft": 1,
+              "pc": [
+                "idle",
+                "idle"
+              ],
+              "toProc": [
+                [],
+                []
+              ],
+              "lossLeft": 0,
+              "issued": [],
+              "served": [
+                0,
+                0
+              ],
+              "toCoord": [
+                [],
+                []
+              ],
+              "ownerReq": 0,
+              "reqId": [
+                0,
+                0
+              ],
+              "owner": 0
+            }
+          },
+          {
+            "index": 2,
+            "action": "ClientRequest",
+            "location": "line 93-99 of Protocol",
+            "bindings": {
+              "p": 1
+            },
+            "state": {
+              "staleClear": false,
+              "dupLeft": 1,
+              "pc": [
+                "waiting",
+                "idle"
+              ],
+              "toProc": [
+                [],
+                []
+              ],
+              "lossLeft": 0,
+              "issued": [],
+              "served": [
+                0,
+                0
+              ],
+              "toCoord": [
+                [
+                  {
+                    "type": "req",
+                    "pid": 1,
+                    "rid": 1
+                  }
+                ],
+                []
+              ],
+              "ownerReq": 0,
+              "reqId": [
+                1,
+                0
+              ],
+              "owner": 0
+            }
+          },
+          {
+            "index": 3,
+            "action": "ClientRequest",
+            "location": "line 93-99 of Protocol",
+            "bindings": {
+              "p": 2
+            },
+            "state": {
+              "staleClear": false,
+              "dupLeft": 1,
+              "pc": [
+                "waiting",
+                "waiting"
+              ],
+              "toProc": [
+                [],
+                []
+              ],
+              "lossLeft": 0,
+              "issued": [],
+              "served": [
+                0,
+                0
+              ],
+              "toCoord": [
+                [
+                  {
+                    "type": "req",
+                    "pid": 1,
+                    "rid": 1
+                  }
+                ],
+                [
+                  {
+                    "type": "req",
+                    "pid": 2,
+                    "rid": 1
+                  }
+                ]
+              ],
+              "ownerReq": 0,
+              "reqId": [
+                1,
+                1
+              ],
+              "owner": 0
+            }
+          },
+          {
+            "index": 4,
+            "action": "CoordOnRequest",
+            "location": "line 118-129 of Protocol",
+            "bindings": {
+              "p": 1,
+              "i": 1,
+              "dup": false
+            },
+            "state": {
+              "staleClear": false,
+              "dupLeft": 1,
+              "pc": [
+                "waiting",
+                "waiting"
+              ],
+              "toProc": [
+                [
+                  {
+                    "type": "grant",
+                    "pid": 1,
+                    "rid": 1
+                  }
+                ],
+                []
+              ],
+              "lossLeft": 0,
+              "issued": [
+                [
+                  1,
+                  1
+                ]
+              ],
+              "served": [
+                1,
+                0
+              ],
+              "toCoord": [
+                [],
+                [
+                  {
+                    "type": "req",
+                    "pid": 2,
+                    "rid": 1
+                  }
+                ]
+              ],
+              "ownerReq": 1,
+              "reqId": [
+                1,
+                1
+              ],
+              "owner": 1
+            }
+          },
+          {
+            "index": 5,
+            "action": "CoordOnRequest",
+            "location": "line 118-129 of Protocol",
+            "bindings": {
+              "p": 2,
+              "i": 1,
+              "dup": false
+            },
+            "state": {
+              "staleClear": false,
+              "dupLeft": 1,
+              "pc": [
+                "waiting",
+                "waiting"
+              ],
+              "toProc": [
+                [
+                  {
+                    "type": "grant",
+                    "pid": 1,
+                    "rid": 1
+                  }
+                ],
+                []
+              ],
+              "lossLeft": 0,
+              "issued": [
+                [
+                  1,
+                  1
+                ]
+              ],
+              "served": [
+                1,
+                0
+              ],
+              "toCoord": [
+                [],
+                []
+              ],
+              "ownerReq": 1,
+              "reqId": [
+                1,
+                1
+              ],
+              "owner": 1
+            }
+          },
+          {
+            "index": 6,
+            "action": "ClientOnGrant",
+            "location": "line 149-157 of Protocol",
+            "bindings": {
+              "p": 1,
+              "i": 1,
+              "dup": false
+            },
+            "state": {
+              "staleClear": false,
+              "dupLeft": 1,
+              "pc": [
+                "CS",
+                "waiting"
+              ],
+              "toProc": [
+                [],
+                []
+              ],
+              "lossLeft": 0,
+              "issued": [
+                [
+                  1,
+                  1
+                ]
+              ],
+              "served": [
+                1,
+                0
+              ],
+              "toCoord": [
+                [],
+                []
+              ],
+              "ownerReq": 1,
+              "reqId": [
+                1,
+                1
+              ],
+              "owner": 1
+            }
+          },
+          {
+            "index": 7,
+            "action": "ClientExit",
+            "location": "line 102-106 of Protocol",
+            "bindings": {
+              "p": 1
+            },
+            "state": {
+              "staleClear": false,
+              "dupLeft": 1,
+              "pc": [
+                "idle",
+                "waiting"
+              ],
+              "toProc": [
+                [],
+                []
+              ],
+              "lossLeft": 0,
+              "issued": [
+                [
+                  1,
+                  1
+                ]
+              ],
+              "served": [
+                1,
+                0
+              ],
+              "toCoord": [
+                [
+                  {
+                    "type": "rel",
+                    "pid": 1,
+                    "rid": 1
+                  }
+                ],
+                []
+              ],
+              "ownerReq": 1,
+              "reqId": [
+                1,
+                1
+              ],
+              "owner": 1
+            }
+          },
+          {
+            "index": 8,
+            "action": "ClientRequest",
+            "location": "line 93-99 of Protocol",
+            "bindings": {
+              "p": 1
+            },
+            "state": {
+              "staleClear": false,
+              "dupLeft": 1,
+              "pc": [
+                "waiting",
+                "waiting"
+              ],
+              "toProc": [
+                [],
+                []
+              ],
+              "lossLeft": 0,
+              "issued": [
+                [
+                  1,
+                  1
+                ]
+              ],
+              "served": [
+                1,
+                0
+              ],
+              "toCoord": [
+                [
+                  {
+                    "type": "rel",
+                    "pid": 1,
+                    "rid": 1
+                  },
+                  {
+                    "type": "req",
+                    "pid": 1,
+                    "rid": 2
+                  }
+                ],
+                []
+              ],
+              "ownerReq": 1,
+              "reqId": [
+                2,
+                1
+              ],
+              "owner": 1
+            }
+          },
+          {
+            "index": 9,
+            "action": "CoordOnRequest",
+            "location": "line 118-129 of Protocol",
+            "bindings": {
+              "p": 1,
+              "i": 2,
+              "dup": false
+            },
+            "state": {
+              "staleClear": false,
+              "dupLeft": 1,
+              "pc": [
+                "waiting",
+                "waiting"
+              ],
+              "toProc": [
+                [],
+                []
+              ],
+              "lossLeft": 0,
+              "issued": [
+                [
+                  1,
+                  1
+                ]
+              ],
+              "served": [
+                1,
+                0
+              ],
+              "toCoord": [
+                [
+                  {
+                    "type": "rel",
+                    "pid": 1,
+                    "rid": 1
+                  }
+                ],
+                []
+              ],
+              "ownerReq": 1,
+              "reqId": [
+                2,
+                1
+              ],
+              "owner": 1
+            }
+          },
+          {
+            "index": 10,
+            "action": "CoordOnRelease",
+            "location": "line 134-145 of Protocol",
+            "bindings": {
+              "p": 1,
+              "i": 1,
+              "dup": false
+            },
+            "state": {
+              "staleClear": false,
+              "dupLeft": 1,
+              "pc": [
+                "waiting",
+                "waiting"
+              ],
+              "toProc": [
+                [],
+                []
+              ],
+              "lossLeft": 0,
+              "issued": [
+                [
+                  1,
+                  1
+                ]
+              ],
+              "served": [
+                1,
+                0
+              ],
+              "toCoord": [
+                [],
+                []
+              ],
+              "ownerReq": 0,
+              "reqId": [
+                2,
+                1
+              ],
+              "owner": 0
+            }
+          }
+        ],
+        "error_text": "",
+        "raw_trace_text": "Error: Invariant ProgressPossible is violated.\nError: The behavior up to this point is:\nState 1: <Initial predicate>\n/\\ staleClear = FALSE\n/\\ dupLeft = 1\n/\\ pc = <<\"idle\", \"idle\">>\n/\\ toProc = <<<<>>, <<>>>>\n/\\ lossLeft = 0\n/\\ issued = {}\n/\\ served = <<0, 0>>\n/\\ toCoord = <<<<>>, <<>>>>\n/\\ ownerReq = 0\n/\\ reqId = <<0, 0>>\n/\\ owner = 0\n\nState 2: <ClientRequest(1) line 93, col 5 to line 99, col 39 of module Protocol>\n/\\ staleClear = FALSE\n/\\ dupLeft = 1\n/\\ pc = <<\"waiting\", \"idle\">>\n/\\ toProc = <<<<>>, <<>>>>\n/\\ lossLeft = 0\n/\\ issued = {}\n/\\ served = <<0, 0>>\n/\\ toCoord = <<<<[type |-> \"req\", pid |-> 1, rid |-> 1]>>, <<>>>>\n/\\ ownerReq = 0\n/\\ reqId = <<1, 0>>\n/\\ owner = 0\n\nState 3: <ClientRequest(2) line 93, col 5 to line 99, col 39 of module Protocol>\n/\\ staleClear = FALSE\n/\\ dupLeft = 1\n/\\ pc = <<\"waiting\", \"waiting\">>\n/\\ toProc = <<<<>>, <<>>>>\n/\\ lossLeft = 0\n/\\ issued = {}\n/\\ served = <<0, 0>>\n/\\ toCoord = << <<[type |-> \"req\", pid |-> 1, rid |-> 1]>>,\n   <<[type |-> \"req\", pid |-> 2, rid |-> 1]>> >>\n/\\ ownerReq = 0\n/\\ reqId = <<1, 1>>\n/\\ owner = 0\n\nState 4: <CoordOnRequest(1,1,FALSE) line 118, col 5 to line 129, col 52 of module Protocol>\n/\\ staleClear = FALSE\n/\\ dupLeft = 1\n/\\ pc = <<\"waiting\", \"waiting\">>\n/\\ toProc = <<<<[type |-> \"grant\", pid |-> 1, rid |-> 1]>>, <<>>>>\n/\\ lossLeft = 0\n/\\ issued = {<<1, 1>>}\n/\\ served = <<1, 0>>\n/\\ toCoord = <<<<>>, <<[type |-> \"req\", pid |-> 2, rid |-> 1]>>>>\n/\\ ownerReq = 1\n/\\ reqId = <<1, 1>>\n/\\ owner = 1\n\nState 5: <CoordOnRequest(2,1,FALSE) line 118, col 5 to line 129, col 52 of module Protocol>\n/\\ staleClear = FALSE\n/\\ dupLeft = 1\n/\\ pc = <<\"waiting\", \"waiting\">>\n/\\ toProc = <<<<[type |-> \"grant\", pid |-> 1, rid |-> 1]>>, <<>>>>\n/\\ lossLeft = 0\n/\\ issued = {<<1, 1>>}\n/\\ served = <<1, 0>>\n/\\ toCoord = <<<<>>, <<>>>>\n/\\ ownerReq = 1\n/\\ reqId = <<1, 1>>\n/\\ owner = 1\n\nState 6: <ClientOnGrant(1,1,FALSE) line 149, col 5 to line 157, col 39 of module Protocol>\n/\\ staleClear = FALSE\n/\\ dupLeft = 1\n/\\ pc = <<\"CS\", \"waiting\">>\n/\\ toProc = <<<<>>, <<>>>>\n/\\ lossLeft = 0\n/\\ issued = {<<1, 1>>}\n/\\ served = <<1, 0>>\n/\\ toCoord = <<<<>>, <<>>>>\n/\\ ownerReq = 1\n/\\ reqId = <<1, 1>>\n/\\ owner = 1\n\nState 7: <ClientExit(1) line 102, col 5 to line 106, col 39 of module Protocol>\n/\\ staleClear = FALSE\n/\\ dupLeft = 1\n/\\ pc = <<\"idle\", \"waiting\">>\n/\\ toProc = <<<<>>, <<>>>>\n/\\ lossLeft = 0\n/\\ issued = {<<1, 1>>}\n/\\ served = <<1, 0>>\n/\\ toCoord = <<<<[type |-> \"rel\", pid |-> 1, rid |-> 1]>>, <<>>>>\n/\\ ownerReq = 1\n/\\ reqId = <<1, 1>>\n/\\ owner = 1\n\nState 8: <ClientRequest(1) line 93, col 5 to line 99, col 39 of module Protocol>\n/\\ staleClear = FALSE\n/\\ dupLeft = 1\n/\\ pc = <<\"waiting\", \"waiting\">>\n/\\ toProc = <<<<>>, <<>>>>\n/\\ lossLeft = 0\n/\\ issued = {<<1, 1>>}\n/\\ served = <<1, 0>>\n/\\ toCoord = << << [type |-> \"rel\", pid |-> 1, rid |-> 1],\n      [type |-> \"req\", pid |-> 1, rid |-> 2] >>,\n   <<>> >>\n/\\ ownerReq = 1\n/\\ reqId = <<2, 1>>\n/\\ owner = 1\n\nState 9: <CoordOnRequest(1,2,FALSE) line 118, col 5 to line 129, col 52 of module Protocol>\n/\\ staleClear = FALSE\n/\\ dupLeft = 1\n/\\ pc = <<\"waiting\", \"waiting\">>\n/\\ toProc = <<<<>>, <<>>>>\n/\\ lossLeft = 0\n/\\ issued = {<<1, 1>>}\n/\\ served = <<1, 0>>\n/\\ toCoord = <<<<[type |-> \"rel\", pid |-> 1, rid |-> 1]>>, <<>>>>\n/\\ ownerReq = 1\n/\\ reqId = <<2, 1>>\n/\\ owner = 1\n\nState 10: <CoordOnRelease(1,1,FALSE) line 134, col 5 to line 145, col 48 of module Protocol>\n/\\ staleClear = FALSE\n/\\ dupLeft = 1\n/\\ pc = <<\"waiting\", \"waiting\">>\n/\\ toProc = <<<<>>, <<>>>>\n/\\ lossLeft = 0\n/\\ issued = {<<1, 1>>}\n/\\ served = <<1, 0>>\n/\\ toCoord = <<<<>>, <<>>>>\n/\\ ownerReq = 0\n/\\ reqId = <<2, 1>>\n/\\ owner = 0\n\n\"CounterExample written: C:\\\\Users\\\\REDACTED\\\\AppData\\\\Local\\\\Temp\\\\veridist-safety-u39froyq\\\\trace.json\""
+      },
+      "witness_run": null,
+      "liveness_run": null,
+      "profile": "v2",
+      "tier": "training",
+      "kind": "training",
+      "checks": {
+        "safety": null,
+        "deadlock_freedom": false,
+        "deadlock_checked": true,
+        "existential_progress": null,
+        "liveness": null,
+        "liveness_checked": true
+      }
+    }
+  ]
+}

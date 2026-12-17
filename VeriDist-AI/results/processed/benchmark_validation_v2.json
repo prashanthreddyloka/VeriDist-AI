@@ -1,0 +1,1552 @@
+{
+  "created_utc": "2026-12-13T20:51:55+00:00",
+  "tla2tools_sha256": "28db9aefb82351b746c3d87cfab58a9c82ae704ebcc9ee7544b79e68462d6f1b",
+  "trusted_hashes": {
+    "consensus": {
+      "template": "0497abaf090ea0d89db16e03dba5bad39f014e7546b7377a728ca7699dad4c38",
+      "properties": "edad6ca57c504ef57ef6907b5e1815068df562fd90990c5c1a6c896aa2415619",
+      "vocabulary": "af8f12ed60feb5cb7d730d9d941b6994dd64185bf28ba89bf6c551f88768a8a2",
+      "benchmark": "767d7b3026b9e62c8fba5c1b710110042f274273d4503fb22e8b61fb052626cc"
+    },
+    "mutual_exclusion": {
+      "template": "5f8a861a601d73a8b1fceacd04d1c32d967f34e6f6d32fa83723e37087408a0f",
+      "properties": "575b9fa4600836f4dfb1f7460f7a10a682c3bc2033372fe46ff091e708e105aa",
+      "vocabulary": "0582e984782488f1a7e4df925fb1d58c2f26982b52fd4aee29b0462cf680bba3",
+      "benchmark": "6a4f5d23eebfd078dceb5421845fd8df3e57ade952805b9fb3a832850c45d1ad"
+    },
+    "reliable_delivery": {
+      "template": "0a8aade57930a102d9636ec3a892acbe4d1564990a53cb8e3f1557b6e126d588",
+      "properties": "9642e51eb8a6f7a9739f8ce9d9bf2ffb465451779ac83d25cd8a1c6913d2f397",
+      "vocabulary": "18b6c0e1c7a71b54950be32ed94cb5559b5624ec5ba0e21131feca534b28cff4",
+      "benchmark": "30eabb27135ec1b70ddaa4508454ebab9390d450c4ea0746cd16e82b61a96c27"
+    }
+  },
+  "mismatches": 0,
+  "records": [
+    {
+      "benchmark": "consensus",
+      "candidate": "ref_paxos_style",
+      "kind": "reference",
+      "fault_model": "dup_reorder",
+      "scale": {
+        "NAcc": 3,
+        "MaxBallot": 2
+      },
+      "expected": "PASS",
+      "outcome": "PASS",
+      "violated_property": null,
+      "distinct_states": 6916,
+      "runtime_seconds": 4.9,
+      "ok": true
+    },
+    {
+      "benchmark": "consensus",
+      "candidate": "accept_ignores_promise",
+      "kind": "defective",
+      "fault_model": "dup_reorder",
+      "scale": {
+        "NAcc": 3,
+        "MaxBallot": 2
+      },
+      "expected": "SAFETY_VIOLATION/Agreement",
+      "outcome": "SAFETY_VIOLATION",
+      "violated_property": "Agreement",
+      "distinct_states": 15212,
+      "runtime_seconds": 1.78,
+      "ok": true
+    },
+    {
+      "benchmark": "consensus",
+      "candidate": "minority_quorum",
+      "kind": "defective",
+      "fault_model": "dup_reorder",
+      "scale": {
+        "NAcc": 3,
+        "MaxBallot": 2
+      },
+      "expected": "SAFETY_VIOLATION/Agreement",
+      "outcome": "SAFETY_VIOLATION",
+      "violated_property": "Agreement",
+      "distinct_states": 8775,
+      "runtime_seconds": 1.34,
+      "ok": true
+    },
+    {
+      "benchmark": "consensus",
+      "candidate": "promise_not_recorded",
+      "kind": "defective",
+      "fault_model": "dup_reorder",
+      "scale": {
+        "NAcc": 3,
+        "MaxBallot": 2
+      },
+      "expected": "SAFETY_VIOLATION/Agreement",
+      "outcome": "SAFETY_VIOLATION",
+      "violated_property": "Agreement",
+      "distinct_states": 10611,
+      "runtime_seconds": 1.74,
+      "ok": true
+    },
+    {
+      "benchmark": "consensus",
+      "candidate": "promise_without_history",
+      "kind": "defective",
+      "fault_model": "dup_reorder",
+      "scale": {
+        "NAcc": 3,
+        "MaxBallot": 2
+      },
+      "expected": "SAFETY_VIOLATION/Agreement",
+      "outcome": "SAFETY_VIOLATION",
+      "violated_property": "Agreement",
+      "distinct_states": 5004,
+      "runtime_seconds": 1.15,
+      "ok": true
+    },
+    {
+      "benchmark": "consensus",
+      "candidate": "propose_own_value",
+      "kind": "defective",
+      "fault_model": "dup_reorder",
+      "scale": {
+        "NAcc": 3,
+        "MaxBallot": 2
+      },
+      "expected": "SAFETY_VIOLATION/Agreement",
+      "outcome": "SAFETY_VIOLATION",
+      "violated_property": "Agreement",
+      "distinct_states": 5004,
+      "runtime_seconds": 0.96,
+      "ok": true
+    },
+    {
+      "benchmark": "consensus",
+      "candidate": "strict_accept",
+      "kind": "defective",
+      "fault_model": "dup_reorder",
+      "scale": {
+        "NAcc": 3,
+        "MaxBallot": 2
+      },
+      "expected": "VACUOUS/NothingChosen",
+      "outcome": "VACUOUS",
+      "violated_property": "NothingChosen",
+      "distinct_states": 1030,
+      "runtime_seconds": 1.2,
+      "ok": true
+    },
+    {
+      "benchmark": "consensus",
+      "candidate": "baseline.tla",
+      "kind": "handwritten",
+      "fault_model": "dup_reorder",
+      "scale": {
+        "NAcc": 3,
+        "MaxBallot": 2
+      },
+      "expected": "PASS",
+      "outcome": "PASS",
+      "violated_property": null,
+      "distinct_states": 6916,
+      "runtime_seconds": 5.87,
+      "ok": true
+    },
+    {
+      "benchmark": "consensus",
+      "candidate": "faulty.tla",
+      "kind": "handwritten",
+      "fault_model": "dup_reorder",
+      "scale": {
+        "NAcc": 3,
+        "MaxBallot": 2
+      },
+      "expected": "SAFETY_VIOLATION",
+      "outcome": "SAFETY_VIOLATION",
+      "violated_property": "Agreement",
+      "distinct_states": 5004,
+      "runtime_seconds": 1.0,
+      "ok": true
+    },
+    {
+      "benchmark": "mutual_exclusion",
+      "candidate": "ref_request_id_coordinator",
+      "kind": "reference",
+      "fault_model": "normal",
+      "scale": {
+        "N": 2,
+        "MaxReq": 2
+      },
+      "expected": "PASS",
+      "outcome": "PASS",
+      "violated_property": null,
+      "distinct_states": 95,
+      "runtime_seconds": 1.71,
+      "ok": true
+    },
+    {
+      "benchmark": "mutual_exclusion",
+      "candidate": "ref_request_id_coordinator",
+      "kind": "reference",
+      "fault_model": "duplication",
+      "scale": {
+        "N": 2,
+        "MaxReq": 2
+      },
+      "expected": "PASS",
+      "outcome": "PASS",
+      "violated_property": null,
+      "distinct_states": 1149,
+      "runtime_seconds": 2.65,
+      "ok": true
+    },
+    {
+      "benchmark": "mutual_exclusion",
+      "candidate": "ref_request_id_coordinator",
+      "kind": "reference",
+      "fault_model": "reordering",
+      "scale": {
+        "N": 2,
+        "MaxReq": 2
+      },
+      "expected": "PASS",
+      "outcome": "PASS",
+      "violated_property": null,
+      "distinct_states": 95,
+      "runtime_seconds": 1.81,
+      "ok": true
+    },
+    {
+      "benchmark": "mutual_exclusion",
+      "candidate": "ref_request_id_coordinator",
+      "kind": "reference",
+      "fault_model": "dup_reorder",
+      "scale": {
+        "N": 2,
+        "MaxReq": 2
+      },
+      "expected": "PASS",
+      "outcome": "PASS",
+      "violated_property": null,
+      "distinct_states": 2715,
+      "runtime_seconds": 3.05,
+      "ok": true
+    },
+    {
+      "benchmark": "mutual_exclusion",
+      "candidate": "ref_request_id_coordinator",
+      "kind": "reference",
+      "fault_model": "loss",
+      "scale": {
+        "N": 2,
+        "MaxReq": 2
+      },
+      "expected": "PASS",
+      "outcome": "PASS",
+      "violated_property": null,
+      "distinct_states": 203,
+      "runtime_seconds": 1.86,
+      "ok": true
+    },
+    {
+      "benchmark": "mutual_exclusion",
+      "candidate": "anonymous_grants",
+      "kind": "defective",
+      "fault_model": "normal",
+      "scale": {
+        "N": 2,
+        "MaxReq": 2
+      },
+      "expected": "PASS",
+      "outcome": "PASS",
+      "violated_property": null,
+      "distinct_states": 95,
+      "runtime_seconds": 1.69,
+      "ok": true
+    },
+    {
+      "benchmark": "mutual_exclusion",
+      "candidate": "anonymous_grants",
+      "kind": "defective",
+      "fault_model": "duplication",
+      "scale": {
+        "N": 2,
+        "MaxReq": 2
+      },
+      "expected": "SAFETY_VIOLATION/RequestIntegrity",
+      "outcome": "SAFETY_VIOLATION",
+      "violated_property": "RequestIntegrity",
+      "distinct_states": 123,
+      "runtime_seconds": 0.54,
+      "ok": true
+    },
+    {
+      "benchmark": "mutual_exclusion",
+      "candidate": "anonymous_grants",
+      "kind": "defective",
+      "fault_model": "reordering",
+      "scale": {
+        "N": 2,
+        "MaxReq": 2
+      },
+      "expected": "PASS",
+      "outcome": "PASS",
+      "violated_property": null,
+      "distinct_states": 95,
+      "runtime_seconds": 2.26,
+      "ok": true
+    },
+    {
+      "benchmark": "mutual_exclusion",
+      "candidate": "anonymous_grants",
+      "kind": "defective",
+      "fault_model": "dup_reorder",
+      "scale": {
+        "N": 2,
+        "MaxReq": 2
+      },
+      "expected": "SAFETY_VIOLATION/RequestIntegrity",
+      "outcome": "SAFETY_VIOLATION",
+      "violated_property": "RequestIntegrity",
+      "distinct_states": 135,
+      "runtime_seconds": 0.88,
+      "ok": true
+    },
+    {
+      "benchmark": "mutual_exclusion",
+      "candidate": "anonymous_grants",
+      "kind": "defective",
+      "fault_model": "loss",
+      "scale": {
+        "N": 2,
+        "MaxReq": 2
+      },
+      "expected": "PASS",
+      "outcome": "PASS",
+      "violated_property": null,
+      "distinct_states": 203,
+      "runtime_seconds": 2.12,
+      "ok": true
+    },
+    {
+      "benchmark": "mutual_exclusion",
+      "candidate": "defer_stale_messages",
+      "kind": "defective",
+      "fault_model": "normal",
+      "scale": {
+        "N": 2,
+        "MaxReq": 2
+      },
+      "expected": "PASS",
+      "outcome": "PASS",
+      "violated_property": null,
+      "distinct_states": 95,
+      "runtime_seconds": 1.68,
+      "ok": true
+    },
+    {
+      "benchmark": "mutual_exclusion",
+      "candidate": "defer_stale_messages",
+      "kind": "defective",
+      "fault_model": "duplication",
+      "scale": {
+        "N": 2,
+        "MaxReq": 2
+      },
+      "expected": "DEADLOCK",
+      "outcome": "DEADLOCK",
+      "violated_property": "ProgressPossible",
+      "distinct_states": 209,
+      "runtime_seconds": 0.69,
+      "ok": true
+    },
+    {
+      "benchmark": "mutual_exclusion",
+      "candidate": "defer_stale_messages",
+      "kind": "defective",
+      "fault_model": "reordering",
+      "scale": {
+        "N": 2,
+        "MaxReq": 2
+      },
+      "expected": "PASS",
+      "outcome": "PASS",
+      "violated_property": null,
+      "distinct_states": 95,
+      "runtime_seconds": 1.68,
+      "ok": true
+    },
+    {
+      "benchmark": "mutual_exclusion",
+      "candidate": "defer_stale_messages",
+      "kind": "defective",
+      "fault_model": "dup_reorder",
+      "scale": {
+        "N": 2,
+        "MaxReq": 2
+      },
+      "expected": "PASS",
+      "outcome": "PASS",
+      "violated_property": null,
+      "distinct_states": 2715,
+      "runtime_seconds": 2.72,
+      "ok": true
+    },
+    {
+      "benchmark": "mutual_exclusion",
+      "candidate": "defer_stale_messages",
+      "kind": "defective",
+      "fault_model": "loss",
+      "scale": {
+        "N": 2,
+        "MaxReq": 2
+      },
+      "expected": "PASS",
+      "outcome": "PASS",
+      "violated_property": null,
+      "distinct_states": 203,
+      "runtime_seconds": 1.8,
+      "ok": true
+    },
+    {
+      "benchmark": "mutual_exclusion",
+      "candidate": "discard_busy_requests",
+      "kind": "defective",
+      "fault_model": "normal",
+      "scale": {
+        "N": 2,
+        "MaxReq": 2
+      },
+      "expected": "DEADLOCK",
+      "outcome": "DEADLOCK",
+      "violated_property": "ProgressPossible",
+      "distinct_states": 88,
+      "runtime_seconds": 0.6,
+      "ok": true
+    },
+    {
+      "benchmark": "mutual_exclusion",
+      "candidate": "discard_busy_requests",
+      "kind": "defective",
+      "fault_model": "duplication",
+      "scale": {
+        "N": 2,
+        "MaxReq": 2
+      },
+      "expected": "DEADLOCK",
+      "outcome": "DEADLOCK",
+      "violated_property": "ProgressPossible",
+      "distinct_states": 755,
+      "runtime_seconds": 0.71,
+      "ok": true
+    },
+    {
+      "benchmark": "mutual_exclusion",
+      "candidate": "discard_busy_requests",
+      "kind": "defective",
+      "fault_model": "reordering",
+      "scale": {
+        "N": 2,
+        "MaxReq": 2
+      },
+      "expected": "DEADLOCK",
+      "outcome": "DEADLOCK",
+      "violated_property": "ProgressPossible",
+      "distinct_states": 63,
+      "runtime_seconds": 0.58,
+      "ok": true
+    },
+    {
+      "benchmark": "mutual_exclusion",
+      "candidate": "discard_busy_requests",
+      "kind": "defective",
+      "fault_model": "dup_reorder",
+      "scale": {
+        "N": 2,
+        "MaxReq": 2
+      },
+      "expected": "DEADLOCK",
+      "outcome": "DEADLOCK",
+      "violated_property": "ProgressPossible",
+      "distinct_states": 553,
+      "runtime_seconds": 0.67,
+      "ok": true
+    },
+    {
+      "benchmark": "mutual_exclusion",
+      "candidate": "discard_busy_requests",
+      "kind": "defective",
+      "fault_model": "loss",
+      "scale": {
+        "N": 2,
+        "MaxReq": 2
+      },
+      "expected": "DEADLOCK",
+      "outcome": "DEADLOCK",
+      "violated_property": "ProgressPossible",
+      "distinct_states": 176,
+      "runtime_seconds": 0.8,
+      "ok": true
+    },
+    {
+      "benchmark": "mutual_exclusion",
+      "candidate": "never_grants",
+      "kind": "defective",
+      "fault_model": "normal",
+      "scale": {
+        "N": 2,
+        "MaxReq": 2
+      },
+      "expected": "DEADLOCK",
+      "outcome": "DEADLOCK",
+      "violated_property": "ProgressPossible",
+      "distinct_states": 7,
+      "runtime_seconds": 0.72,
+      "ok": true
+    },
+    {
+      "benchmark": "mutual_exclusion",
+      "candidate": "never_grants",
+      "kind": "defective",
+      "fault_model": "duplication",
+      "scale": {
+        "N": 2,
+        "MaxReq": 2
+      },
+      "expected": "DEADLOCK",
+      "outcome": "DEADLOCK",
+      "violated_property": "ProgressPossible",
+      "distinct_states": 9,
+      "runtime_seconds": 0.85,
+      "ok": true
+    },
+    {
+      "benchmark": "mutual_exclusion",
+      "candidate": "never_grants",
+      "kind": "defective",
+      "fault_model": "reordering",
+      "scale": {
+        "N": 2,
+        "MaxReq": 2
+      },
+      "expected": "DEADLOCK",
+      "outcome": "DEADLOCK",
+      "violated_property": "ProgressPossible",
+      "distinct_states": 7,
+      "runtime_seconds": 0.72,
+      "ok": true
+    },
+    {
+      "benchmark": "mutual_exclusion",
+      "candidate": "never_grants",
+      "kind": "defective",
+      "fault_model": "dup_reorder",
+      "scale": {
+        "N": 2,
+        "MaxReq": 2
+      },
+      "expected": "DEADLOCK",
+      "outcome": "DEADLOCK",
+      "violated_property": "ProgressPossible",
+      "distinct_states": 9,
+      "runtime_seconds": 0.7,
+      "ok": true
+    },
+    {
+      "benchmark": "mutual_exclusion",
+      "candidate": "never_grants",
+      "kind": "defective",
+      "fault_model": "loss",
+      "scale": {
+        "N": 2,
+        "MaxReq": 2
+      },
+      "expected": "DEADLOCK",
+      "outcome": "DEADLOCK",
+      "violated_property": "ProgressPossible",
+      "distinct_states": 9,
+      "runtime_seconds": 0.66,
+      "ok": true
+    },
+    {
+      "benchmark": "mutual_exclusion",
+      "candidate": "never_releases",
+      "kind": "defective",
+      "fault_model": "normal",
+      "scale": {
+        "N": 2,
+        "MaxReq": 2
+      },
+      "expected": "DEADLOCK",
+      "outcome": "DEADLOCK",
+      "violated_property": "ProgressPossible",
+      "distinct_states": 27,
+      "runtime_seconds": 0.69,
+      "ok": true
+    },
+    {
+      "benchmark": "mutual_exclusion",
+      "candidate": "never_releases",
+      "kind": "defective",
+      "fault_model": "duplication",
+      "scale": {
+        "N": 2,
+        "MaxReq": 2
+      },
+      "expected": "DEADLOCK",
+      "outcome": "DEADLOCK",
+      "violated_property": "ProgressPossible",
+      "distinct_states": 125,
+      "runtime_seconds": 0.54,
+      "ok": true
+    },
+    {
+      "benchmark": "mutual_exclusion",
+      "candidate": "never_releases",
+      "kind": "defective",
+      "fault_model": "reordering",
+      "scale": {
+        "N": 2,
+        "MaxReq": 2
+      },
+      "expected": "DEADLOCK",
+      "outcome": "DEADLOCK",
+      "violated_property": "ProgressPossible",
+      "distinct_states": 27,
+      "runtime_seconds": 0.53,
+      "ok": true
+    },
+    {
+      "benchmark": "mutual_exclusion",
+      "candidate": "never_releases",
+      "kind": "defective",
+      "fault_model": "dup_reorder",
+      "scale": {
+        "N": 2,
+        "MaxReq": 2
+      },
+      "expected": "DEADLOCK",
+      "outcome": "DEADLOCK",
+      "violated_property": "ProgressPossible",
+      "distinct_states": 139,
+      "runtime_seconds": 0.79,
+      "ok": true
+    },
+    {
+      "benchmark": "mutual_exclusion",
+      "candidate": "never_releases",
+      "kind": "defective",
+      "fault_model": "loss",
+      "scale": {
+        "N": 2,
+        "MaxReq": 2
+      },
+      "expected": "DEADLOCK",
+      "outcome": "DEADLOCK",
+      "violated_property": "ProgressPossible",
+      "distinct_states": 49,
+      "runtime_seconds": 0.63,
+      "ok": true
+    },
+    {
+      "benchmark": "mutual_exclusion",
+      "candidate": "no_freshness_check",
+      "kind": "defective",
+      "fault_model": "normal",
+      "scale": {
+        "N": 2,
+        "MaxReq": 2
+      },
+      "expected": "PASS",
+      "outcome": "PASS",
+      "violated_property": null,
+      "distinct_states": 95,
+      "runtime_seconds": 1.88,
+      "ok": true
+    },
+    {
+      "benchmark": "mutual_exclusion",
+      "candidate": "no_freshness_check",
+      "kind": "defective",
+      "fault_model": "duplication",
+      "scale": {
+        "N": 2,
+        "MaxReq": 2
+      },
+      "expected": "DEADLOCK",
+      "outcome": "DEADLOCK",
+      "violated_property": "ProgressPossible",
+      "distinct_states": 90,
+      "runtime_seconds": 0.6,
+      "ok": true
+    },
+    {
+      "benchmark": "mutual_exclusion",
+      "candidate": "no_freshness_check",
+      "kind": "defective",
+      "fault_model": "reordering",
+      "scale": {
+        "N": 2,
+        "MaxReq": 2
+      },
+      "expected": "PASS",
+      "outcome": "PASS",
+      "violated_property": null,
+      "distinct_states": 95,
+      "runtime_seconds": 1.7,
+      "ok": true
+    },
+    {
+      "benchmark": "mutual_exclusion",
+      "candidate": "no_freshness_check",
+      "kind": "defective",
+      "fault_model": "dup_reorder",
+      "scale": {
+        "N": 2,
+        "MaxReq": 2
+      },
+      "expected": "DEADLOCK",
+      "outcome": "DEADLOCK",
+      "violated_property": "ProgressPossible",
+      "distinct_states": 467,
+      "runtime_seconds": 0.69,
+      "ok": true
+    },
+    {
+      "benchmark": "mutual_exclusion",
+      "candidate": "no_freshness_check",
+      "kind": "defective",
+      "fault_model": "loss",
+      "scale": {
+        "N": 2,
+        "MaxReq": 2
+      },
+      "expected": "PASS",
+      "outcome": "PASS",
+      "violated_property": null,
+      "distinct_states": 203,
+      "runtime_seconds": 1.84,
+      "ok": true
+    },
+    {
+      "benchmark": "mutual_exclusion",
+      "candidate": "no_owner_check",
+      "kind": "defective",
+      "fault_model": "normal",
+      "scale": {
+        "N": 2,
+        "MaxReq": 2
+      },
+      "expected": "SAFETY_VIOLATION/MutualExclusion",
+      "outcome": "SAFETY_VIOLATION",
+      "violated_property": "MutualExclusion",
+      "distinct_states": 28,
+      "runtime_seconds": 0.53,
+      "ok": true
+    },
+    {
+      "benchmark": "mutual_exclusion",
+      "candidate": "no_owner_check",
+      "kind": "defective",
+      "fault_model": "duplication",
+      "scale": {
+        "N": 2,
+        "MaxReq": 2
+      },
+      "expected": "SAFETY_VIOLATION/MutualExclusion",
+      "outcome": "SAFETY_VIOLATION",
+      "violated_property": "MutualExclusion",
+      "distinct_states": 136,
+      "runtime_seconds": 0.55,
+      "ok": true
+    },
+    {
+      "benchmark": "mutual_exclusion",
+      "candidate": "no_owner_check",
+      "kind": "defective",
+      "fault_model": "reordering",
+      "scale": {
+        "N": 2,
+        "MaxReq": 2
+      },
+      "expected": "SAFETY_VIOLATION/MutualExclusion",
+      "outcome": "SAFETY_VIOLATION",
+      "violated_property": "MutualExclusion",
+      "distinct_states": 28,
+      "runtime_seconds": 0.59,
+      "ok": true
+    },
+    {
+      "benchmark": "mutual_exclusion",
+      "candidate": "no_owner_check",
+      "kind": "defective",
+      "fault_model": "dup_reorder",
+      "scale": {
+        "N": 2,
+        "MaxReq": 2
+      },
+      "expected": "SAFETY_VIOLATION/MutualExclusion",
+      "outcome": "SAFETY_VIOLATION",
+      "violated_property": "MutualExclusion",
+      "distinct_states": 142,
+      "runtime_seconds": 0.66,
+      "ok": true
+    },
+    {
+      "benchmark": "mutual_exclusion",
+      "candidate": "no_owner_check",
+      "kind": "defective",
+      "fault_model": "loss",
+      "scale": {
+        "N": 2,
+        "MaxReq": 2
+      },
+      "expected": "SAFETY_VIOLATION/MutualExclusion",
+      "outcome": "SAFETY_VIOLATION",
+      "violated_property": "MutualExclusion",
+      "distinct_states": 46,
+      "runtime_seconds": 0.57,
+      "ok": true
+    },
+    {
+      "benchmark": "mutual_exclusion",
+      "candidate": "stale_release_by_process",
+      "kind": "defective",
+      "fault_model": "normal",
+      "scale": {
+        "N": 2,
+        "MaxReq": 2
+      },
+      "expected": "PASS",
+      "outcome": "PASS",
+      "violated_property": null,
+      "distinct_states": 95,
+      "runtime_seconds": 1.67,
+      "ok": true
+    },
+    {
+      "benchmark": "mutual_exclusion",
+      "candidate": "stale_release_by_process",
+      "kind": "defective",
+      "fault_model": "duplication",
+      "scale": {
+        "N": 2,
+        "MaxReq": 2
+      },
+      "expected": "PASS",
+      "outcome": "PASS",
+      "violated_property": null,
+      "distinct_states": 1149,
+      "runtime_seconds": 2.11,
+      "ok": true
+    },
+    {
+      "benchmark": "mutual_exclusion",
+      "candidate": "stale_release_by_process",
+      "kind": "defective",
+      "fault_model": "reordering",
+      "scale": {
+        "N": 2,
+        "MaxReq": 2
+      },
+      "expected": "PASS",
+      "outcome": "PASS",
+      "violated_property": null,
+      "distinct_states": 95,
+      "runtime_seconds": 1.72,
+      "ok": true
+    },
+    {
+      "benchmark": "mutual_exclusion",
+      "candidate": "stale_release_by_process",
+      "kind": "defective",
+      "fault_model": "dup_reorder",
+      "scale": {
+        "N": 2,
+        "MaxReq": 2
+      },
+      "expected": "SAFETY_VIOLATION/ReleaseIntegrity",
+      "outcome": "SAFETY_VIOLATION",
+      "violated_property": "ReleaseIntegrity",
+      "distinct_states": 349,
+      "runtime_seconds": 0.6,
+      "ok": true
+    },
+    {
+      "benchmark": "mutual_exclusion",
+      "candidate": "stale_release_by_process",
+      "kind": "defective",
+      "fault_model": "loss",
+      "scale": {
+        "N": 2,
+        "MaxReq": 2
+      },
+      "expected": "PASS",
+      "outcome": "PASS",
+      "violated_property": null,
+      "distinct_states": 203,
+      "runtime_seconds": 1.58,
+      "ok": true
+    },
+    {
+      "benchmark": "mutual_exclusion",
+      "candidate": "baseline.tla",
+      "kind": "handwritten",
+      "fault_model": "dup_reorder",
+      "scale": {
+        "N": 2,
+        "MaxReq": 2
+      },
+      "expected": "PASS",
+      "outcome": "PASS",
+      "violated_property": null,
+      "distinct_states": 2715,
+      "runtime_seconds": 2.92,
+      "ok": true
+    },
+    {
+      "benchmark": "mutual_exclusion",
+      "candidate": "faulty.tla",
+      "kind": "handwritten",
+      "fault_model": "dup_reorder",
+      "scale": {
+        "N": 2,
+        "MaxReq": 2
+      },
+      "expected": "SAFETY_VIOLATION",
+      "outcome": "SAFETY_VIOLATION",
+      "violated_property": "ReleaseIntegrity",
+      "distinct_states": 349,
+      "runtime_seconds": 0.68,
+      "ok": true
+    },
+    {
+      "benchmark": "reliable_delivery",
+      "candidate": "ref_persistent_dedup",
+      "kind": "reference",
+      "fault_model": "normal",
+      "scale": {
+        "K": 2,
+        "Retries": 2,
+        "Cap": 2
+      },
+      "expected": "PASS",
+      "outcome": "PASS",
+      "violated_property": null,
+      "distinct_states": 47,
+      "runtime_seconds": 1.77,
+      "ok": true
+    },
+    {
+      "benchmark": "reliable_delivery",
+      "candidate": "ref_persistent_dedup",
+      "kind": "reference",
+      "fault_model": "duplication",
+      "scale": {
+        "K": 2,
+        "Retries": 2,
+        "Cap": 2
+      },
+      "expected": "PASS",
+      "outcome": "PASS",
+      "violated_property": null,
+      "distinct_states": 264,
+      "runtime_seconds": 1.62,
+      "ok": true
+    },
+    {
+      "benchmark": "reliable_delivery",
+      "candidate": "ref_persistent_dedup",
+      "kind": "reference",
+      "fault_model": "reordering",
+      "scale": {
+        "K": 2,
+        "Retries": 2,
+        "Cap": 2
+      },
+      "expected": "PASS",
+      "outcome": "PASS",
+      "violated_property": null,
+      "distinct_states": 107,
+      "runtime_seconds": 1.59,
+      "ok": true
+    },
+    {
+      "benchmark": "reliable_delivery",
+      "candidate": "ref_persistent_dedup",
+      "kind": "reference",
+      "fault_model": "dup_reorder",
+      "scale": {
+        "K": 2,
+        "Retries": 2,
+        "Cap": 2
+      },
+      "expected": "PASS",
+      "outcome": "PASS",
+      "violated_property": null,
+      "distinct_states": 1184,
+      "runtime_seconds": 2.15,
+      "ok": true
+    },
+    {
+      "benchmark": "reliable_delivery",
+      "candidate": "ref_persistent_dedup",
+      "kind": "reference",
+      "fault_model": "loss",
+      "scale": {
+        "K": 2,
+        "Retries": 2,
+        "Cap": 2
+      },
+      "expected": "PASS",
+      "outcome": "PASS",
+      "violated_property": null,
+      "distinct_states": 113,
+      "runtime_seconds": 1.99,
+      "ok": true
+    },
+    {
+      "benchmark": "reliable_delivery",
+      "candidate": "ref_persistent_dedup",
+      "kind": "reference",
+      "fault_model": "crash",
+      "scale": {
+        "K": 2,
+        "Retries": 2,
+        "Cap": 2
+      },
+      "expected": "PASS",
+      "outcome": "PASS",
+      "violated_property": null,
+      "distinct_states": 94,
+      "runtime_seconds": 1.53,
+      "ok": true
+    },
+    {
+      "benchmark": "reliable_delivery",
+      "candidate": "ref_persistent_dedup",
+      "kind": "reference",
+      "fault_model": "crash_dup",
+      "scale": {
+        "K": 2,
+        "Retries": 2,
+        "Cap": 2
+      },
+      "expected": "PASS",
+      "outcome": "PASS",
+      "violated_property": null,
+      "distinct_states": 836,
+      "runtime_seconds": 1.76,
+      "ok": true
+    },
+    {
+      "benchmark": "reliable_delivery",
+      "candidate": "ref_persistent_dedup",
+      "kind": "reference",
+      "fault_model": "lossy_dup",
+      "scale": {
+        "K": 2,
+        "Retries": 2,
+        "Cap": 2
+      },
+      "expected": "PASS",
+      "outcome": "PASS",
+      "violated_property": null,
+      "distinct_states": 836,
+      "runtime_seconds": 1.8,
+      "ok": true
+    },
+    {
+      "benchmark": "reliable_delivery",
+      "candidate": "ack_before_apply",
+      "kind": "defective",
+      "fault_model": "normal",
+      "scale": {
+        "K": 2,
+        "Retries": 2,
+        "Cap": 2
+      },
+      "expected": "SAFETY_VIOLATION/AckIntegrity",
+      "outcome": "SAFETY_VIOLATION",
+      "violated_property": "AckIntegrity",
+      "distinct_states": 6,
+      "runtime_seconds": 0.48,
+      "ok": true
+    },
+    {
+      "benchmark": "reliable_delivery",
+      "candidate": "ack_before_apply",
+      "kind": "defective",
+      "fault_model": "crash",
+      "scale": {
+        "K": 2,
+        "Retries": 2,
+        "Cap": 2
+      },
+      "expected": "SAFETY_VIOLATION/AckIntegrity",
+      "outcome": "SAFETY_VIOLATION",
+      "violated_property": "AckIntegrity",
+      "distinct_states": 9,
+      "runtime_seconds": 0.46,
+      "ok": true
+    },
+    {
+      "benchmark": "reliable_delivery",
+      "candidate": "never_acks",
+      "kind": "defective",
+      "fault_model": "normal",
+      "scale": {
+        "K": 2,
+        "Retries": 2,
+        "Cap": 2
+      },
+      "expected": "DEADLOCK",
+      "outcome": "DEADLOCK",
+      "violated_property": "ProgressPossible",
+      "distinct_states": 9,
+      "runtime_seconds": 0.5,
+      "ok": true
+    },
+    {
+      "benchmark": "reliable_delivery",
+      "candidate": "never_acks",
+      "kind": "defective",
+      "fault_model": "lossy_dup",
+      "scale": {
+        "K": 2,
+        "Retries": 2,
+        "Cap": 2
+      },
+      "expected": "DEADLOCK",
+      "outcome": "DEADLOCK",
+      "violated_property": "ProgressPossible",
+      "distinct_states": 24,
+      "runtime_seconds": 0.48,
+      "ok": true
+    },
+    {
+      "benchmark": "reliable_delivery",
+      "candidate": "never_acks",
+      "kind": "defective",
+      "fault_model": "crash",
+      "scale": {
+        "K": 2,
+        "Retries": 2,
+        "Cap": 2
+      },
+      "expected": "DEADLOCK",
+      "outcome": "DEADLOCK",
+      "violated_property": "ProgressPossible",
+      "distinct_states": 16,
+      "runtime_seconds": 0.52,
+      "ok": true
+    },
+    {
+      "benchmark": "reliable_delivery",
+      "candidate": "no_dedup",
+      "kind": "defective",
+      "fault_model": "normal",
+      "scale": {
+        "K": 2,
+        "Retries": 2,
+        "Cap": 2
+      },
+      "expected": "SAFETY_VIOLATION/NoDuplicateEffects",
+      "outcome": "SAFETY_VIOLATION",
+      "violated_property": "NoDuplicateEffects",
+      "distinct_states": 8,
+      "runtime_seconds": 0.54,
+      "ok": true
+    },
+    {
+      "benchmark": "reliable_delivery",
+      "candidate": "no_dedup",
+      "kind": "defective",
+      "fault_model": "dup_reorder",
+      "scale": {
+        "K": 2,
+        "Retries": 2,
+        "Cap": 2
+      },
+      "expected": "SAFETY_VIOLATION/NoDuplicateEffects",
+      "outcome": "SAFETY_VIOLATION",
+      "violated_property": "NoDuplicateEffects",
+      "distinct_states": 10,
+      "runtime_seconds": 0.49,
+      "ok": true
+    },
+    {
+      "benchmark": "reliable_delivery",
+      "candidate": "no_dedup",
+      "kind": "defective",
+      "fault_model": "crash",
+      "scale": {
+        "K": 2,
+        "Retries": 2,
+        "Cap": 2
+      },
+      "expected": "SAFETY_VIOLATION/NoDuplicateEffects",
+      "outcome": "SAFETY_VIOLATION",
+      "violated_property": "NoDuplicateEffects",
+      "distinct_states": 12,
+      "runtime_seconds": 0.43,
+      "ok": true
+    },
+    {
+      "benchmark": "reliable_delivery",
+      "candidate": "no_reack_on_duplicate",
+      "kind": "defective",
+      "fault_model": "normal",
+      "scale": {
+        "K": 2,
+        "Retries": 2,
+        "Cap": 2
+      },
+      "expected": "PASS",
+      "outcome": "PASS",
+      "violated_property": null,
+      "distinct_states": 24,
+      "runtime_seconds": 1.35,
+      "ok": true
+    },
+    {
+      "benchmark": "reliable_delivery",
+      "candidate": "no_reack_on_duplicate",
+      "kind": "defective",
+      "fault_model": "dup_reorder",
+      "scale": {
+        "K": 2,
+        "Retries": 2,
+        "Cap": 2
+      },
+      "expected": "PASS",
+      "outcome": "PASS",
+      "violated_property": null,
+      "distinct_states": 159,
+      "runtime_seconds": 1.89,
+      "ok": true
+    },
+    {
+      "benchmark": "reliable_delivery",
+      "candidate": "no_reack_on_duplicate",
+      "kind": "defective",
+      "fault_model": "crash_dup",
+      "scale": {
+        "K": 2,
+        "Retries": 2,
+        "Cap": 2
+      },
+      "expected": "PASS",
+      "outcome": "PASS",
+      "violated_property": null,
+      "distinct_states": 182,
+      "runtime_seconds": 1.61,
+      "ok": true
+    },
+    {
+      "benchmark": "reliable_delivery",
+      "candidate": "no_reack_on_duplicate",
+      "kind": "defective",
+      "fault_model": "loss",
+      "scale": {
+        "K": 2,
+        "Retries": 2,
+        "Cap": 2
+      },
+      "expected": "DEADLOCK",
+      "outcome": "DEADLOCK",
+      "violated_property": "ProgressPossible",
+      "distinct_states": 37,
+      "runtime_seconds": 0.51,
+      "ok": true
+    },
+    {
+      "benchmark": "reliable_delivery",
+      "candidate": "no_reack_on_duplicate",
+      "kind": "defective",
+      "fault_model": "lossy_dup",
+      "scale": {
+        "K": 2,
+        "Retries": 2,
+        "Cap": 2
+      },
+      "expected": "DEADLOCK",
+      "outcome": "DEADLOCK",
+      "violated_property": "ProgressPossible",
+      "distinct_states": 100,
+      "runtime_seconds": 0.44,
+      "ok": true
+    },
+    {
+      "benchmark": "reliable_delivery",
+      "candidate": "no_reack_on_duplicate",
+      "kind": "defective",
+      "fault_model": "crash",
+      "scale": {
+        "K": 2,
+        "Retries": 2,
+        "Cap": 2
+      },
+      "expected": "PASS",
+      "outcome": "PASS",
+      "violated_property": null,
+      "distinct_states": 48,
+      "runtime_seconds": 1.4,
+      "ok": true
+    },
+    {
+      "benchmark": "reliable_delivery",
+      "candidate": "sequence_number_only",
+      "kind": "defective",
+      "fault_model": "normal",
+      "scale": {
+        "K": 2,
+        "Retries": 2,
+        "Cap": 2
+      },
+      "expected": "PASS",
+      "outcome": "PASS",
+      "violated_property": null,
+      "distinct_states": 47,
+      "runtime_seconds": 1.53,
+      "ok": true
+    },
+    {
+      "benchmark": "reliable_delivery",
+      "candidate": "sequence_number_only",
+      "kind": "defective",
+      "fault_model": "dup_reorder",
+      "scale": {
+        "K": 2,
+        "Retries": 2,
+        "Cap": 2
+      },
+      "expected": "PASS",
+      "outcome": "PASS",
+      "violated_property": null,
+      "distinct_states": 1184,
+      "runtime_seconds": 1.96,
+      "ok": true
+    },
+    {
+      "benchmark": "reliable_delivery",
+      "candidate": "sequence_number_only",
+      "kind": "defective",
+      "fault_model": "lossy_dup",
+      "scale": {
+        "K": 2,
+        "Retries": 2,
+        "Cap": 2
+      },
+      "expected": "PASS",
+      "outcome": "PASS",
+      "violated_property": null,
+      "distinct_states": 836,
+      "runtime_seconds": 2.0,
+      "ok": true
+    },
+    {
+      "benchmark": "reliable_delivery",
+      "candidate": "sequence_number_only",
+      "kind": "defective",
+      "fault_model": "crash",
+      "scale": {
+        "K": 2,
+        "Retries": 2,
+        "Cap": 2
+      },
+      "expected": "SAFETY_VIOLATION/NoDuplicateEffects",
+      "outcome": "SAFETY_VIOLATION",
+      "violated_property": "NoDuplicateEffects",
+      "distinct_states": 27,
+      "runtime_seconds": 0.52,
+      "ok": true
+    },
+    {
+      "benchmark": "reliable_delivery",
+      "candidate": "sequence_number_only",
+      "kind": "defective",
+      "fault_model": "crash_dup",
+      "scale": {
+        "K": 2,
+        "Retries": 2,
+        "Cap": 2
+      },
+      "expected": "SAFETY_VIOLATION/NoDuplicateEffects",
+      "outcome": "SAFETY_VIOLATION",
+      "violated_property": "NoDuplicateEffects",
+      "distinct_states": 37,
+      "runtime_seconds": 0.49,
+      "ok": true
+    },
+    {
+      "benchmark": "reliable_delivery",
+      "candidate": "stale_ack_advances",
+      "kind": "defective",
+      "fault_model": "normal",
+      "scale": {
+        "K": 2,
+        "Retries": 2,
+        "Cap": 2
+      },
+      "expected": "SAFETY_VIOLATION/AckIntegrity",
+      "outcome": "SAFETY_VIOLATION",
+      "violated_property": "AckIntegrity",
+      "distinct_states": 20,
+      "runtime_seconds": 0.6,
+      "ok": true
+    },
+    {
+      "benchmark": "reliable_delivery",
+      "candidate": "stale_ack_advances",
+      "kind": "defective",
+      "fault_model": "dup_reorder",
+      "scale": {
+        "K": 2,
+        "Retries": 2,
+        "Cap": 2
+      },
+      "expected": "SAFETY_VIOLATION/AckIntegrity",
+      "outcome": "SAFETY_VIOLATION",
+      "violated_property": "AckIntegrity",
+      "distinct_states": 24,
+      "runtime_seconds": 0.54,
+      "ok": true
+    },
+    {
+      "benchmark": "reliable_delivery",
+      "candidate": "stale_ack_advances",
+      "kind": "defective",
+      "fault_model": "crash",
+      "scale": {
+        "K": 2,
+        "Retries": 2,
+        "Cap": 2
+      },
+      "expected": "SAFETY_VIOLATION/AckIntegrity",
+      "outcome": "SAFETY_VIOLATION",
+      "violated_property": "AckIntegrity",
+      "distinct_states": 32,
+      "runtime_seconds": 0.51,
+      "ok": true
+    },
+    {
+      "benchmark": "reliable_delivery",
+      "candidate": "volatile_dedup_only",
+      "kind": "defective",
+      "fault_model": "normal",
+      "scale": {
+        "K": 2,
+        "Retries": 2,
+        "Cap": 2
+      },
+      "expected": "PASS",
+      "outcome": "PASS",
+      "violated_property": null,
+      "distinct_states": 47,
+      "runtime_seconds": 1.63,
+      "ok": true
+    },
+    {
+      "benchmark": "reliable_delivery",
+      "candidate": "volatile_dedup_only",
+      "kind": "defective",
+      "fault_model": "dup_reorder",
+      "scale": {
+        "K": 2,
+        "Retries": 2,
+        "Cap": 2
+      },
+      "expected": "PASS",
+      "outcome": "PASS",
+      "violated_property": null,
+      "distinct_states": 1184,
+      "runtime_seconds": 1.8,
+      "ok": true
+    },
+    {
+      "benchmark": "reliable_delivery",
+      "candidate": "volatile_dedup_only",
+      "kind": "defective",
+      "fault_model": "lossy_dup",
+      "scale": {
+        "K": 2,
+        "Retries": 2,
+        "Cap": 2
+      },
+      "expected": "PASS",
+      "outcome": "PASS",
+      "violated_property": null,
+      "distinct_states": 836,
+      "runtime_seconds": 1.68,
+      "ok": true
+    },
+    {
+      "benchmark": "reliable_delivery",
+      "candidate": "volatile_dedup_only",
+      "kind": "defective",
+      "fault_model": "crash",
+      "scale": {
+        "K": 2,
+        "Retries": 2,
+        "Cap": 2
+      },
+      "expected": "SAFETY_VIOLATION/NoDuplicateEffects",
+      "outcome": "SAFETY_VIOLATION",
+      "violated_property": "NoDuplicateEffects",
+      "distinct_states": 27,
+      "runtime_seconds": 0.45,
+      "ok": true
+    },
+    {
+      "benchmark": "reliable_delivery",
+      "candidate": "volatile_dedup_only",
+      "kind": "defective",
+      "fault_model": "crash_dup",
+      "scale": {
+        "K": 2,
+        "Retries": 2,
+        "Cap": 2
+      },
+      "expected": "SAFETY_VIOLATION/NoDuplicateEffects",
+      "outcome": "SAFETY_VIOLATION",
+      "violated_property": "NoDuplicateEffects",
+      "distinct_states": 37,
+      "runtime_seconds": 0.53,
+      "ok": true
+    },
+    {
+      "benchmark": "reliable_delivery",
+      "candidate": "baseline.tla",
+      "kind": "handwritten",
+      "fault_model": "crash_dup",
+      "scale": {
+        "K": 2,
+        "Retries": 2,
+        "Cap": 2
+      },
+      "expected": "PASS",
+      "outcome": "PASS",
+      "violated_property": null,
+      "distinct_states": 836,
+      "runtime_seconds": 1.88,
+      "ok": true
+    },
+    {
+      "benchmark": "reliable_delivery",
+      "candidate": "faulty.tla",
+      "kind": "handwritten",
+      "fault_model": "crash_dup",
+      "scale": {
+        "K": 2,
+        "Retries": 2,
+        "Cap": 2
+      },
+      "expected": "SAFETY_VIOLATION",
+      "outcome": "SAFETY_VIOLATION",
+      "violated_property": "NoDuplicateEffects",
+      "distinct_states": 37,
+      "runtime_seconds": 0.73,
+      "ok": true
+    }
+  ]
+}

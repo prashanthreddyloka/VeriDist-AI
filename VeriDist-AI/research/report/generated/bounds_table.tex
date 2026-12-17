@@ -1,0 +1,37 @@
+\begin{table}[h]\centering\scriptsize
+\begin{adjustbox}{max width=\linewidth}\begin{tabular}{lllllrr}\toprule
+Benchmark & Tier & Kind & Fault model & Constants & States (ref.) & TLC s \\\midrule
+consensus & training & training & dup\_reorder & NAcc=3 MaxBallot=2 & 6,916 & 4.6 \\
+consensus & exploratory & scale\_only & dup\_reorder & NAcc=3 MaxBallot=3 & 580,552 & 432.5 \\
+consensus & confirmatory & scale\_only & dup\_reorder & NAcc=4 MaxBallot=2 & 38,276 & 31.8 \\
+mutual\_exclusion & training & training & dup1\_reorder & N=2 MaxReq=2 DupBudget=1 LossBudget=0 Reorder=True & 684 & 1.9 \\
+mutual\_exclusion & exploratory & scale\_only & dup1\_reorder & N=3 MaxReq=2 DupBudget=1 LossBudget=0 Reorder=True & 6,287 & 5.4 \\
+mutual\_exclusion & exploratory & fault\_only & dup1 & N=2 MaxReq=2 DupBudget=1 LossBudget=0 Reorder=False & 460 & 2.8 \\
+mutual\_exclusion & exploratory & fault\_only & reorder & N=2 MaxReq=2 DupBudget=0 LossBudget=0 Reorder=True & 95 & 2.1 \\
+mutual\_exclusion & exploratory & fault\_only & loss1 & N=2 MaxReq=2 DupBudget=0 LossBudget=1 Reorder=False & 203 & 2.1 \\
+mutual\_exclusion & exploratory & scale\_and\_fault & reorder\_loss1 & N=3 MaxReq=2 DupBudget=0 LossBudget=1 Reorder=True & 1,670 & 2.6 \\
+mutual\_exclusion & confirmatory & scale\_only & dup1\_reorder & N=2 MaxReq=3 DupBudget=1 LossBudget=0 Reorder=True & 2,060 & 2.6 \\
+mutual\_exclusion & confirmatory & fault\_only & duplication & N=2 MaxReq=2 DupBudget=2 LossBudget=0 Reorder=False & 1,149 & 2.3 \\
+mutual\_exclusion & confirmatory & fault\_only & dup\_reorder & N=2 MaxReq=2 DupBudget=2 LossBudget=0 Reorder=True & 2,715 & 3.0 \\
+mutual\_exclusion & confirmatory & fault\_only & dup1\_reorder\_loss1 & N=2 MaxReq=2 DupBudget=1 LossBudget=1 Reorder=True & 1,495 & 2.7 \\
+mutual\_exclusion & confirmatory & scale\_and\_fault & dup\_reorder & N=2 MaxReq=3 DupBudget=2 LossBudget=0 Reorder=True & 11,508 & 7.7 \\
+mutual\_exclusion & training & training & normal & N=2 MaxReq=2 DupBudget=0 LossBudget=0 Reorder=False & 95 & 1.7 \\
+mutual\_exclusion & exploratory & scale\_only & normal & N=3 MaxReq=2 DupBudget=0 LossBudget=0 Reorder=False & 650 & 2.1 \\
+mutual\_exclusion & confirmatory & scale\_only & normal & N=2 MaxReq=3 DupBudget=0 LossBudget=0 Reorder=False & 203 & 1.7 \\
+reliable\_delivery & training & training & dup1\_reorder & K=2 Retries=2 Cap=2 DupBudget=1 LossBudget=0 Reorder=True CrashBudget=0 & 418 & 1.7 \\
+reliable\_delivery & exploratory & scale\_only & dup1\_reorder & K=3 Retries=2 Cap=2 DupBudget=1 LossBudget=0 Reorder=True CrashBudget=0 & 3,510 & 2.5 \\
+reliable\_delivery & exploratory & fault\_only & dup1 & K=2 Retries=2 Cap=2 DupBudget=1 LossBudget=0 Reorder=False CrashBudget=0 & 132 & 1.9 \\
+reliable\_delivery & exploratory & fault\_only & reorder & K=2 Retries=2 Cap=2 DupBudget=0 LossBudget=0 Reorder=True CrashBudget=0 & 107 & 1.6 \\
+reliable\_delivery & exploratory & fault\_only & loss1 & K=2 Retries=2 Cap=2 DupBudget=0 LossBudget=1 Reorder=False CrashBudget=0 & 113 & 1.7 \\
+reliable\_delivery & exploratory & fault\_only & crash1 & K=2 Retries=2 Cap=2 DupBudget=0 LossBudget=0 Reorder=False CrashBudget=1 & 94 & 1.6 \\
+reliable\_delivery & exploratory & scale\_and\_fault & crash1 & K=3 Retries=2 Cap=2 DupBudget=0 LossBudget=0 Reorder=False CrashBudget=1 & 158 & 1.6 \\
+reliable\_delivery & confirmatory & scale\_only & dup1\_reorder & K=2 Retries=3 Cap=3 DupBudget=1 LossBudget=0 Reorder=True CrashBudget=0 & 1,893 & 2.2 \\
+reliable\_delivery & confirmatory & fault\_only & dup1\_crash1 & K=2 Retries=2 Cap=2 DupBudget=1 LossBudget=0 Reorder=False CrashBudget=1 & 264 & 1.9 \\
+reliable\_delivery & confirmatory & fault\_only & reorder\_crash1 & K=2 Retries=2 Cap=2 DupBudget=0 LossBudget=0 Reorder=True CrashBudget=1 & 214 & 1.7 \\
+reliable\_delivery & confirmatory & fault\_only & all1 & K=2 Retries=2 Cap=2 DupBudget=1 LossBudget=1 Reorder=True CrashBudget=1 & 1,672 & 2.0 \\
+reliable\_delivery & confirmatory & scale\_and\_fault & all1 & K=2 Retries=3 Cap=3 DupBudget=1 LossBudget=1 Reorder=True CrashBudget=1 & 7,434 & 4.0 \\
+reliable\_delivery & training & training & normal & K=2 Retries=2 Cap=2 DupBudget=0 LossBudget=0 Reorder=False CrashBudget=0 & 47 & 1.8 \\
+reliable\_delivery & exploratory & scale\_only & normal & K=3 Retries=2 Cap=2 DupBudget=0 LossBudget=0 Reorder=False CrashBudget=0 & 79 & 1.9 \\
+reliable\_delivery & confirmatory & scale\_only & normal & K=2 Retries=3 Cap=3 DupBudget=0 LossBudget=0 Reorder=False CrashBudget=0 & 94 & 1.8 \\
+\bottomrule\end{tabular}\end{adjustbox}
+\caption{Finite instances model-checked in version 2, with the reachable states of the reference protocol. All verdicts hold for these instances only.}\label{tab:bounds}\end{table}

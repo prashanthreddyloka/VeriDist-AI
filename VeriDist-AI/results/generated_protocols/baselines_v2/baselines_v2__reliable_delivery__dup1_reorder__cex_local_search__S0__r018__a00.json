@@ -1,0 +1,36 @@
+{
+  "attempt": 0,
+  "outcome": "DEADLOCK",
+  "candidate": {
+    "protocol_id": "baselines_v2__reliable_delivery__dup1_reorder__cex_local_search__S0__r018-a0",
+    "benchmark": "reliable_delivery",
+    "rules": [
+      {
+        "handler": "on_ack",
+        "accept_guards": [
+          "ack_matches_current"
+        ],
+        "wait_guards": [],
+        "effects": [
+          "advance_next"
+        ],
+        "reject_effects": []
+      },
+      {
+        "handler": "on_data",
+        "accept_guards": [
+          "id_not_in_volatile_dedup"
+        ],
+        "wait_guards": [
+          "id_is_expected"
+        ],
+        "effects": [
+          "advance_expected",
+          "apply_effect"
+        ],
+        "reject_effects": []
+      }
+    ],
+    "rationale": null
+  }
+}

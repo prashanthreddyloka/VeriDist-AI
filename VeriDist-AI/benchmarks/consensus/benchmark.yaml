@@ -1,0 +1,41 @@
+name: consensus
+version: 2
+title: Single-decree ballot-based consensus (optional advanced benchmark)
+template: template.tla
+properties: invariants.tla
+vocabulary: vocabulary.yaml
+requirements: requirements.md
+
+scale_constants: [NAcc, MaxBallot]
+# The network is a message set, which already allows arbitrary delay,
+# duplication, reordering and loss; there are no fault parameters. Only the
+# fault model that describes this network is accepted.
+fault_constants: {}
+supported_fault_models: [dup_reorder]
+unsupported_faults: []
+
+safety_invariants: [TypeOK, Agreement, Validity, Integrity]
+witness_invariant: NothingChosen
+witness_meaning: some value can be chosen
+
+# Termination is impossible to guarantee in asynchronous consensus (FLP).
+deadlock_check: false
+deadlock_check_disabled_when: []
+handwritten_fault_model: dup_reorder
+
+fair_spec: FairSpec
+liveness_properties: [EventuallyChosen]
+
+message_sources: {}
+
+# Which synthesised handler each TLA+ action belongs to (used by the
+# counterexample-guided local-search baseline).
+action_handlers:
+  AcceptorOnPrepare: on_prepare
+  AcceptorOnAccept: on_accept
+  ProposerOnPromises: on_promises
+
+# CHANGELOG
+# v1 (2026-12-09): initial version.
+# v2 (2026-12-13): liveness property EventuallyChosen under per-action weak
+#     fairness; template and safety properties unchanged.

@@ -1,0 +1,14 @@
+Traceback (most recent call last):
+  File "/usr/local/bin/veridist", line 6, in <module>
+    sys.exit(main())
+             ~~~~^^
+  File "/home/REDACTED/veridist-ai/src/veridist/cli.py", line 369, in main
+    return int(args.fn(args) or 0)
+               ~~~~~~~^^^^^^
+  File "/home/REDACTED/veridist-ai/src/veridist/cli.py", line 192, in cmd_run
+    r.run()
+    ~~~~~^^
+  File "/home/REDACTED/veridist-ai/src/veridist/experiments/runner.py", line 404, in run
+    raise IncompatibleResume("working tree has uncommitted changes in code/benchmarks/configs; "
+                             "commit first or pass allow_dirty=True (recorded)")
+veridist.experiments.runner.IncompatibleResume: working tree has uncommitted changes in code/benchmarks/configs; commit first or pass allow_dirty=True (recorded)

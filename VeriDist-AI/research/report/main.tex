@@ -1,0 +1,204 @@
+\documentclass[11pt,a4paper]{article}
+\usepackage[margin=2.5cm]{geometry}
+\usepackage[T1]{fontenc}
+\usepackage{adjustbox}
+\usepackage[section]{placeins}
+\usepackage{lmodern,microtype,amsmath,amssymb,booktabs,graphicx,xcolor,hyperref,listings,tcolorbox,enumitem}
+\hypersetup{colorlinks=true,linkcolor=blue!50!black,citecolor=blue!50!black,urlcolor=blue!50!black,pdfauthor={Prashanth Reddy Loka},pdftitle={VeriDist AI -- Technical research report (draft)}}
+\lstset{basicstyle=\ttfamily\footnotesize,breaklines=true,columns=fullflexible,frame=single,framerule=0.3pt}
+\graphicspath{{../../results/figures/}}
+
+% Results that have not been produced yet are shown in red boxes. A box is
+% replaced only by numbers generated from recorded data (scripts/export_report_artifacts.py).
+\newtcolorbox{pending}{colback=red!4,colframe=red!60!black,title=Pending -- not yet measured,fonttitle=\bfseries\small}
+% Text that only the human researcher can write (own contribution, interpretation).
+\newtcolorbox{human}{colback=blue!4,colframe=blue!50!black,title=To be written by the researcher,fonttitle=\bfseries\small}
+\newcommand{\IfGenerated}[2]{\IfFileExists{#1}{\input{#1}}{\begin{pending}#2\end{pending}}}
+
+\title{Beyond Bounded Correctness: Evaluating Counterexample-Guided LLM Protocol Synthesis under Unseen Distributed Fault Models\\[0.5em]\large Technical research report (draft, verification version 2)}
+\author{Prashanth Reddy Loka}
+\date{December 13, 2026}
+
+\begin{document}
+\maketitle
+
+\begin{abstract}
+A protocol that passes a model checker under the faults it was refined
+against may still fail under faults it has never met. We ask whether
+counterexample-guided LLM protocol synthesis produces protocols that
+generalise to unseen distributed fault models, or whether it mainly
+optimises for the verification environments seen during refinement.
+Candidate protocols are choices from a trusted vocabulary of guards and
+effects for handler slots in trusted TLA\textsuperscript{+} templates.
+They are verified exhaustively by TLC on finite instances, at four separate
+levels: safety, progress (deadlock freedom), existential non-vacuity, and
+liveness under an explicitly stated fairness assumption. Five feedback arms
+isolate history, failure category, counterexample, and counterexample
+representation. Non-LLM baselines are uniform random search,
+counterexample-guided local search and, for one benchmark, exhaustive
+enumeration. Every selected protocol is re-checked on held-out
+configurations of three kinds: larger scale, unseen fault model, and both.
+These are split into an exploratory and a confirmatory tier and are never
+fed back. This draft reports the benchmarks, their validation, and the
+non-LLM baselines. \textbf{LLM results are pending}
+(Section~\ref{sec:results-llm}).
+\end{abstract}
+
+\section{Introduction}
+LLMs can write plausible distributed-protocol logic, and recent work couples
+them with model checkers~\cite{xia2026tracefix,egolf2026llmsynthesis}. A
+passing verdict, however, is relative to a finite instance and a fault
+model. Our exploratory pilot with random search (Section~\ref{sec:results-random})
+suggested that this matters asymmetrically. Protocols correct at the training
+instance rarely failed at a larger scale, but often failed under fault
+models they were never checked against. This motivates the question:
+
+\begin{quote}\itshape
+Does counterexample-guided LLM protocol synthesis produce protocols that
+generalise to unseen distributed fault models more effectively than
+independent generation and non-LLM search, or does it primarily optimise
+correctness within observed verification environments?
+\end{quote}
+
+\begin{table}[h]\centering\small
+\begin{tabular}{llp{11cm}}\toprule
+H3 & primary & Among training-verified runs, protocols fail unseen fault models more often than larger scales, and counterexample-guided arms do not reduce this gap relative to S0/SH.\\
+H1 & secondary & Counterexample feedback (S2, S3) increases training-verified success relative to S0 and SH.\\
+H2 & secondary & With identical property information, structured counterexamples (S3) need fewer attempts than raw traces (S2).\\
+H4 & deferred & Constraining the search space improves success and reduces cost (needs a free-form arm).\\\bottomrule
+\end{tabular}\caption{Hypotheses (protocol version 2; investigated, not presupposed).}\label{tab:hyp}
+\end{table}
+
+\paragraph{Scope of claims.} Neither counterexample-guided protocol
+synthesis~\cite{solarlezama2006sketching,egolf2024scythe,egolf2025interpretation}
+nor LLMs with TLC are new~\cite{egolf2026llmsynthesis,xia2026tracefix}. The
+contribution under evaluation is the experimental design: feedback arms that
+separate history, category, counterexample and representation; progress and
+liveness criteria beyond safety; tiered held-out evaluation across fault
+models; and non-LLM baselines with exhaustive ground truth.
+
+\section{Background and related work}
+\label{sec:related}
+TLC~\cite{yu1999tlc,lamport2002specifying} explores all reachable states of
+a finite instance. Its verdicts hold for that instance only.
+Scythe~\cite{egolf2024scythe} and PolySemist~\cite{egolf2025interpretation}
+complete TLA\textsuperscript{+} protocol sketches by counterexample-guided
+enumeration. Egolf, Zhou and Tripakis~\cite{egolf2026llmsynthesis} compare
+LLMs (Qwen-2.5-Coder-32B, GPT-5) with PolySemist on 171 sketch benchmarks
+without verifier feedback. TraceFix~\cite{xia2026tracefix} repairs
+LLM-designed coordination protocols with TLC counterexamples, checking safety
+only, without a comparison of feedback formats or a no-feedback ablation.
+Other work evaluates LLM-written TLA\textsuperscript{+}~\cite{nl2tla2026,tlabench2026}
+and LLM-guided invariant synthesis~\cite{wu2024lemur,xia2025guiding,ic3syn2026}.
+Veresov et al.~\cite{veresov2024failure} prove failure transparency for a
+model of Flink's recovery; our reliable-delivery benchmark is a small,
+finite-state illustration of the same concern. A comparison matrix is in
+\texttt{research/literature\_review.md}.
+\begin{human}Rewrite this section after reading the closest papers in full yourself (in particular \cite{egolf2026llmsynthesis} and \cite{xia2026tracefix}).\end{human}
+
+\section{System model and benchmarks}
+\label{sec:model}
+A handler processes one delivered message. If an \emph{accept guard} fails,
+the message is consumed and the \emph{reject effects} apply. If a \emph{wait
+guard} fails, the message stays in the channel. Otherwise the \emph{effects}
+apply atomically. Protocol steps (\texttt{ProtocolNext}) are separated from
+fault steps (\texttt{FaultNext}), so that progress is judged on protocol
+steps only and fairness never forces a fault.
+
+\begin{description}[leftmargin=1em]
+\item[Mutual exclusion] ($N$ clients, coordinator; 34{,}992 candidates):
+MutualExclusion, RequestIntegrity, ReleaseIntegrity; progress with an excuse
+only after an actual message loss (no retransmission); liveness
+\texttt{EveryRequestServed} under \texttt{WF(ProtocolNext)}.
+\item[Reliable delivery] (stop-and-wait sender, receiver crash-recovery;
+10{,}368 candidates): NoDuplicateEffects, AckIntegrity,
+NoUnauthorizedDelivery (holds by construction, kept as a guard); progress;
+liveness \texttt{EventuallyAllAcknowledged}.
+\item[Consensus] (optional; 104{,}976 candidates): Agreement, Validity,
+Integrity; liveness \texttt{EventuallyChosen} under per-action weak fairness
+in a crash-free finite instance (no FLP claim~\cite{fischer1985flp}).
+\end{description}
+Assumptions, lemmas and findings are given in \texttt{research/formal\_audit.md}.
+
+\section{Method}
+\paragraph{Trust boundary.} Models output vocabulary identifiers only. TLA\textsuperscript{+}
+fragments, properties, configurations and fault models are fixed independently of candidate generation and
+hash-checked before every TLC run.
+\paragraph{Verification levels.} For each configuration: (1) safety and
+progress in one run; (2) the existential witness; (3) liveness. Each level
+is recorded separately, and a timeout never counts as a pass.
+\paragraph{Feedback arms.} S0 (none), SH (history only), S1 (+category),
+S2 (+property definition and raw TLC trace), S3 (+the same property
+information and a normalized trace). Budget 10 per run for every arm.
+\paragraph{Held-out tiers.} Exploratory (evaluated after each run) and
+confirmatory (evaluated once, after the analysis plan is frozen), each with
+scale-only, fault-only and scale-and-fault configurations.
+\paragraph{Provenance.} Immutable experiment manifests with configuration
+fingerprints, refusal of incompatible resumes, git commit and dirty state per
+run, and stored raw TLC output.
+
+\section{Results}
+\label{sec:results}
+
+\subsection{Benchmark validation}
+\IfGenerated{generated/validation_table.tex}{Run \texttt{veridist validate --json results/processed/benchmark\_validation\_v2.json}.}
+\IfGenerated{generated/crosscheck_table.tex}{Cross-check pending.}
+\IfGenerated{generated/bounds_table.tex}{Run \texttt{scripts/state\_space\_bounds.py}.}
+
+\subsection{Effect of the stronger criteria (v1 vs v2, same candidates)}
+\IfGenerated{generated/v1_v2_table.tex}{Run \texttt{scripts/compare\_v1\_v2.py} after \texttt{pilot\_random\_v2}.}
+
+\subsection{Non-LLM baselines and ground truth}
+\label{sec:results-random}
+\IfGenerated{generated/pilot_random_v2_table.tex}{pilot\_random\_v2 pending.}
+\IfGenerated{generated/pilot_random_v2_generalization.tex}{pilot\_random\_v2 generalization pending.}
+\IfGenerated{generated/baselines_v2_table.tex}{baselines\_v2 pending.}
+\IfGenerated{generated/baselines_v2_generalization.tex}{baselines\_v2 generalization pending.}
+\IfGenerated{generated/baselines_cex_v2_table.tex}{baselines\_cex\_v2 pending.}
+\IfGenerated{generated/enumeration_table.tex}{Enumeration pending.}
+\IfGenerated{generated/property_discrimination_table.tex}{Property discrimination pending.}
+\IfGenerated{generated/baselines_text.tex}{Data-derived statements pending.}
+
+\subsection{LLM feedback arms (H1--H3)}
+\label{sec:results-llm}
+\begin{pending}Requires \texttt{veridist smoke}, \texttt{pilot\_llm\_v2}, then \texttt{main\_v2} (API keys and budget), \texttt{veridist analyze main\_v2} and \texttt{veridist confirm main\_v2}. Report the primary H3 analysis (paired scale-only vs fault-only, exact McNemar, per arm; robust success, Fisher/Holm), then H1/H2, including null results.\end{pending}
+
+\section{Counterexample analysis}
+\IfGenerated{generated/stale_release_trace.tex}{Trace pending.}
+
+\section{Discussion}
+\begin{human}Interpret only the measured results. Questions to address: do the baselines show that this vocabulary is easy or hard by chance? Does counterexample-guided local search already capture most of the benefit of counterexamples? What does the scale/fault asymmetry imply for the value of a single passing verdict?\end{human}
+
+\section{Contribution and research status}
+Project owner: Prashanth Reddy Loka. The initial framework and Phase 2
+implementation, experiment and documentation records were produced with
+AI coding assistance. Independent personal review and interpretation remain
+pending; the contribution statement documents this distinction.
+
+\section{Threats to validity}
+Finite instances and bounded fault budgets; project-defined benchmarks;
+constrained vocabulary; provider nondeterminism and differing
+structured-output mechanisms; small numbers of verified runs for the primary
+(paired) analysis; behavioural fingerprints that over-approximate observable
+distinctness. Full list: \texttt{research/limitations.md}.
+
+\section{Conclusion}
+\begin{human}Evidence-supported conclusions only, after the LLM experiments.\end{human}
+
+\bibliographystyle{plain}
+\bibliography{references}
+
+\appendix
+\section{Reproduction}
+\begin{lstlisting}
+make install tools
+veridist validate --json results/processed/benchmark_validation_v2.json
+scripts/run_phase2_batch.sh            # pilot_random_v2, baselines, enumeration, bounds
+python scripts/compare_v1_v2.py
+veridist analyze pilot_random_v2       # and baselines_v2, baselines_cex_v2
+python scripts/export_report_artifacts.py
+cd research/report && latexmk -pdf main.tex
+\end{lstlisting}
+\section{Vocabulary (mutual exclusion)}
+\IfGenerated{generated/vocabulary_mutex.tex}{Generated by the export script.}
+\end{document}

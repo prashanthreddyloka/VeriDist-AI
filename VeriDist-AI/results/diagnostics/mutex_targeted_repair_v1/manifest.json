@@ -1,0 +1,50 @@
+{
+  "model": "qwen2.5-coder:7b",
+  "local_model_metadata": [
+    {
+      "name": "qwen2.5-coder:7b",
+      "model": "qwen2.5-coder:7b",
+      "modified_at": "2026-12-13T23:41:14.5646617-05:00",
+      "size": 4683087561,
+      "digest": "dae161e27b0e90dd1856c8bb3209201fd6736d8eb66298e75ed87571486f4364",
+      "details": {
+        "parent_model": "",
+        "format": "gguf",
+        "family": "qwen2",
+        "families": [
+          "qwen2"
+        ],
+        "parameter_size": "7.6B",
+        "quantization_level": "Q4_K_M",
+        "context_length": 32768,
+        "embedding_length": 3584,
+        "runner": "ggml"
+      },
+      "capabilities": [
+        "completion",
+        "tools",
+        "insert"
+      ]
+    }
+  ],
+  "git_head": "607ec9ae78f59b15ed72ebe7bf894dce8ff8912e",
+  "git_status": "?? results/counterexamples/followup_ollama_v2.jsonl\n?? results/generated_protocols/followup_ollama_v2/\n",
+  "script_sha256": "ab749aae7a89f865cc6a7bb5ab32fecbea1ba4efca322a2d179b76d13a974095",
+  "source_sha256": "e7cde96f29daae8862ad2a7a7d6081bdbebc7714bc2c50489592eb47f8a0b601",
+  "trusted_hashes": {
+    "template": "5f8a861a601d73a8b1fceacd04d1c32d967f34e6f6d32fa83723e37087408a0f",
+    "properties": "575b9fa4600836f4dfb1f7460f7a10a682c3bc2033372fe46ff091e708e105aa",
+    "vocabulary": "0582e984782488f1a7e4df925fb1d58c2f26982b52fd4aee29b0462cf680bba3",
+    "benchmark": "6a4f5d23eebfd078dceb5421845fd8df3e57ade952805b9fb3a832850c45d1ad"
+  },
+  "seeds": [
+    20261214,
+    20261215,
+    20261216
+  ],
+  "temperature": 0.7,
+  "num_predict": 128,
+  "num_ctx": 8192,
+  "fault_model": "dup1_reorder",
+  "design": "Same defective candidate; paired generic vs structured trace; one edit per call; exploratory."
+}

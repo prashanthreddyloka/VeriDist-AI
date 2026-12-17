@@ -1,0 +1,42 @@
+{
+  "attempt": 1,
+  "outcome": "PASS",
+  "candidate": {
+    "protocol_id": "pilot_ollama_v2__reliable_delivery__dup1_reorder__qwen7b__S2__r000-a1",
+    "benchmark": "reliable_delivery",
+    "rules": [
+      {
+        "handler": "on_data",
+        "accept_guards": [
+          "id_is_expected"
+        ],
+        "wait_guards": [
+          "id_not_in_persistent_dedup",
+          "id_not_in_volatile_dedup"
+        ],
+        "effects": [
+          "apply_effect",
+          "record_persistent_dedup",
+          "record_volatile_dedup",
+          "advance_expected",
+          "send_ack"
+        ],
+        "reject_effects": [
+          "send_ack_on_reject"
+        ]
+      },
+      {
+        "handler": "on_ack",
+        "accept_guards": [
+          "ack_matches_current"
+        ],
+        "wait_guards": [],
+        "effects": [
+          "advance_next"
+        ],
+        "reject_effects": []
+      }
+    ],
+    "rationale": "This protocol ensures that each message's effect is applied exactly once and that the sender only treats a message as done after its effect was applied, despite duplication, reordering, loss, and receiver crashes. It uses a volatile dedup set to track messages currently being processed and a persistent dedup set to ensure effects are applied only once even after receiver crashes."
+  }
+}

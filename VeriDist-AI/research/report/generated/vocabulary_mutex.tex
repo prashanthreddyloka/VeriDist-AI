@@ -1,0 +1,15 @@
+\begin{small}\begin{adjustbox}{max width=\linewidth}\begin{tabular}{lllp{6.5cm}}\toprule
+Handler & Kind & Identifier & TLA\textsuperscript{+} meaning \\\midrule
+on\_request & guard & owner\_is\_empty & \texttt{owner = None} \\
+on\_request & guard & request\_is\_fresh & \texttt{m.rid > served[m.pid]} \\
+on\_request & effect & assign\_request\_owner & writes owner'; ownerReq' \\
+on\_request & effect & record\_served\_request & writes served' \\
+on\_request & effect & send\_grant\_with\_request\_id & writes toProc' \\
+on\_request & effect & send\_grant\_without\_request\_id & writes toProc' \\
+on\_release & guard & owner\_matches\_process & \texttt{owner = m.pid} \\
+on\_release & guard & owner\_matches\_request & \texttt{owner = m.pid /\ ownerReq = m.rid} \\
+on\_release & effect & clear\_owner & writes owner'; ownerReq' \\
+on\_grant & guard & process\_is\_waiting & \texttt{pc[p] = "waiting"} \\
+on\_grant & guard & grant\_matches\_request & \texttt{m.rid = reqId[p]} \\
+on\_grant & effect & enter\_critical\_section & writes pc' \\
+\bottomrule\end{tabular}\end{adjustbox}\end{small}

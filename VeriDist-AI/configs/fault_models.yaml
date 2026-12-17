@@ -1,0 +1,38 @@
+# Fault models (TRUSTED). Budgets bound how many faults of each kind the
+# environment may inject in one execution; TLC explores every placement.
+#
+# Note on "delay": the network is asynchronous in every fault model, so
+# arbitrarily long message delays are always possible. "reorder" removes the
+# per-channel FIFO guarantee, which is what makes delays observable as
+# reordering. A separate "delay" model would be identical to "normal".
+#
+# Two families:
+#  * v1 models (used by pilot_random, unchanged): normal ... lossy_dup.
+#    Their budgets differ (duplication 2 vs 1), so they confound fault type
+#    with fault budget.
+#  * v2 single- and combined-fault models with EQUAL budgets (1 per fault
+#    type), so that the effect of each fault type can be isolated:
+#    dup1, reorder, loss1, crash1 and their combinations.
+fault_models:
+  # ---- v1 (frozen; referenced by results/raw/pilot_random)
+  normal:       {duplication: 0, loss: 0, reorder: false, crash: 0}
+  duplication:  {duplication: 2, loss: 0, reorder: false, crash: 0}
+  reordering:   {duplication: 0, loss: 0, reorder: true,  crash: 0}
+  dup_reorder:  {duplication: 2, loss: 0, reorder: true,  crash: 0}
+  loss:         {duplication: 0, loss: 1, reorder: false, crash: 0}
+  crash:        {duplication: 0, loss: 0, reorder: false, crash: 1}
+  crash_dup:    {duplication: 1, loss: 0, reorder: true,  crash: 1}
+  lossy_dup:    {duplication: 1, loss: 1, reorder: true,  crash: 0}
+  # ---- v2 single faults, budget 1 each
+  dup1:         {duplication: 1, loss: 0, reorder: false, crash: 0}
+  reorder:      {duplication: 0, loss: 0, reorder: true,  crash: 0}
+  loss1:        {duplication: 0, loss: 1, reorder: false, crash: 0}
+  crash1:       {duplication: 0, loss: 0, reorder: false, crash: 1}
+  # ---- v2 combinations, budget 1 per fault type
+  dup1_reorder:        {duplication: 1, loss: 0, reorder: true,  crash: 0}
+  dup1_loss1:          {duplication: 1, loss: 1, reorder: false, crash: 0}
+  reorder_loss1:       {duplication: 0, loss: 1, reorder: true,  crash: 0}
+  dup1_crash1:         {duplication: 1, loss: 0, reorder: false, crash: 1}
+  reorder_crash1:      {duplication: 0, loss: 0, reorder: true,  crash: 1}
+  dup1_reorder_loss1:  {duplication: 1, loss: 1, reorder: true,  crash: 0}
+  all1:                {duplication: 1, loss: 1, reorder: true,  crash: 1}

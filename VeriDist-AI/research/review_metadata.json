@@ -1,0 +1,35 @@
+{
+  "source_archive": "VeriDist_AI_Final.zip",
+  "source_sha256": "8514c4352dc4705ed91317c2b5b354850084ff8984cff6ec49b3a88e9fda8980",
+  "privacy_redactions": {
+    "files": 5585,
+    "windows": 2115,
+    "posix": 44565
+  },
+  "excluded_file_types": {
+    "cache": 2,
+    ".md": 1,
+    ".TAG": 1,
+    ".jar": 1,
+    ".pyc": 42,
+    ".pdf": 25,
+    ".png": 24,
+    ".parquet": 12,
+    ".sqlite": 5
+  },
+  "scope": "Core archived v2 snapshot. Subsequent separately archived FACS v3 studies not included or independently assessed.",
+  "fresh_validation": {
+    "records": 93,
+    "mismatches": 0,
+    "by_benchmark": {
+      "consensus": 9,
+      "mutual_exclusion": 47,
+      "reliable_delivery": 37
+    },
+    "tlc_sha256": "b6cd3c359d6b9f5ee8af6699fb8e0e87606cbbff644954fbe79fd8f4b68da6f7",
+    "historical_tlc_sha256": "28db9aefb82351b746c3d87cfab58a9c82ae704ebcc9ee7544b79e68462d6f1b",
+    "fast_pytest_passed": 81,
+    "fast_pytest_deselected": 108,
+    "full_tlc_pytest_status": "not yet completed"
+  }
+}

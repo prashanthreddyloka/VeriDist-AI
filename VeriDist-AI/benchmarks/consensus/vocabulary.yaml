@@ -1,0 +1,77 @@
+# TRUSTED vocabulary for Benchmark 3 (consensus). Handlers do not consume
+# messages (the network is a message set), so "discard" means "ignore".
+benchmark: consensus
+message_var: m
+
+handlers:
+  on_prepare:
+    node: acceptor
+    description: >
+      Acceptor a handles a prepare message m = [type |-> "1a", bal |-> b].
+    writable: [maxBal, msgs]
+    guards:
+      ballot_above_promise:
+        tla: "m.bal > maxBal[a]"
+        description: The ballot is strictly higher than any ballot a has promised.
+      ballot_not_below_promise:
+        tla: "m.bal >= maxBal[a]"
+        description: The ballot is at least the highest ballot a has promised.
+    effects:
+      raise_promise:
+        writes: {maxBal: "[maxBal EXCEPT ![a] = m.bal]"}
+        description: Promise not to participate in lower ballots (maxBal[a] := b).
+      send_promise_reporting_accepted:
+        writes: {msgs: "msgs \\cup {Promise1b(a, m.bal, maxVBal[a], maxVal[a])}"}
+        description: Reply with a promise that reports a's last accepted ballot and value.
+      send_promise_without_history:
+        writes: {msgs: "msgs \\cup {Promise1b(a, m.bal, 0, None)}"}
+        description: Reply with a promise that reports nothing previously accepted.
+    reject_effects: {}
+
+  on_accept:
+    node: acceptor
+    description: >
+      Acceptor a handles an accept request m = [type |-> "2a", bal |-> b,
+      val |-> v].
+    writable: [maxBal, maxVBal, maxVal, msgs]
+    guards:
+      ballot_above_promise:
+        tla: "m.bal > maxBal[a]"
+        description: The ballot is strictly higher than any ballot a has promised.
+      ballot_not_below_promise:
+        tla: "m.bal >= maxBal[a]"
+        description: The ballot is at least the highest ballot a has promised.
+    effects:
+      record_accepted:
+        writes: {maxVBal: "[maxVBal EXCEPT ![a] = m.bal]", maxVal: "[maxVal EXCEPT ![a] = m.val]"}
+        description: Remember (b, v) as a's last accepted proposal.
+      raise_promise:
+        writes: {maxBal: "[maxBal EXCEPT ![a] = m.bal]"}
+        description: Raise a's promise to b.
+      send_accepted:
+        writes: {msgs: "msgs \\cup {Accepted2b(a, m.bal, m.val)}"}
+        description: Announce acceptance of (b, v) to the learner.
+    reject_effects: {}
+
+  on_promises:
+    node: proposer
+    description: >
+      Proposer of ballot b handles m, the set of promise messages
+      [type |-> "1b", acc, bal |-> b, mbal, mval] it has received so far from
+      some non-empty set S of acceptors, and may send its accept request.
+    writable: [msgs]
+    guards:
+      promises_from_majority:
+        tla: "2 * Cardinality(S) > NAcc"
+        description: The promises come from a strict majority of acceptors.
+      no_value_reported:
+        tla: "\\A r \\in m : r.mbal = 0"
+        description: No promise reports a previously accepted value.
+    effects:
+      propose_highest_reported_value:
+        writes: {msgs: "msgs \\cup {Accept2a(b, HighestReported(m, b))}"}
+        description: Request acceptance of the value reported with the highest ballot, or the proposer's own input if none was reported.
+      propose_own_value:
+        writes: {msgs: "msgs \\cup {Accept2a(b, initVal[b])}"}
+        description: Request acceptance of the proposer's own input value.
+    reject_effects: {}

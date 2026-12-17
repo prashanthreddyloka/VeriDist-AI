@@ -1,0 +1,25 @@
+{
+  "benchmark": "reliable_delivery",
+  "fault_model": "dup1_reorder",
+  "benchmark_version": 2,
+  "trusted_hashes": {
+    "template": "0a8aade57930a102d9636ec3a892acbe4d1564990a53cb8e3f1557b6e126d588",
+    "properties": "9642e51eb8a6f7a9739f8ce9d9bf2ffb465451779ac83d25cd8a1c6913d2f397",
+    "vocabulary": "18b6c0e1c7a71b54950be32ed94cb5559b5624ec5ba0e21131feca534b28cff4",
+    "benchmark": "30eabb27135ec1b70ddaa4508454ebab9390d450c4ea0746cd16e82b61a96c27"
+  },
+  "sample": null,
+  "seed": 20261213,
+  "git_commit": "bf32be603ce78546cbbc71a56b7e023b112e5e57",
+  "git_dirty": true,
+  "git_diff_sha256": "b122cd546a39b4d79195dee2fbadd89334324fcecfed4fb3a2259adc95320b56",
+  "dependencies": {
+    "pydantic": "2.13.5",
+    "PyYAML": "6.0.3",
+    "numpy": "2.5.3",
+    "pandas": "3.0.5",
+    "scipy": "1.18.1",
+    "matplotlib": "3.11.2",
+    "simpy": "4.1.2"
+  }
+}

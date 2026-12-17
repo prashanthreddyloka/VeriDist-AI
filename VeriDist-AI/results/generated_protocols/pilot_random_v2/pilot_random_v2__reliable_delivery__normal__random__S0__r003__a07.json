@@ -1,0 +1,37 @@
+{
+  "attempt": 7,
+  "outcome": "SAFETY_VIOLATION",
+  "candidate": {
+    "protocol_id": "pilot_random_v2__reliable_delivery__normal__random__S0__r003-a7",
+    "benchmark": "reliable_delivery",
+    "rules": [
+      {
+        "handler": "on_data",
+        "accept_guards": [],
+        "wait_guards": [
+          "id_not_in_persistent_dedup",
+          "id_not_in_volatile_dedup"
+        ],
+        "effects": [
+          "record_persistent_dedup",
+          "send_ack"
+        ],
+        "reject_effects": [
+          "send_ack_on_reject"
+        ]
+      },
+      {
+        "handler": "on_ack",
+        "accept_guards": [],
+        "wait_guards": [
+          "ack_matches_current"
+        ],
+        "effects": [
+          "advance_next"
+        ],
+        "reject_effects": []
+      }
+    ],
+    "rationale": "uniform random sample (non-LLM baseline)"
+  }
+}

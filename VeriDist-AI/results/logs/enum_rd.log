@@ -1,0 +1,35 @@
+reliable_delivery/dup1_reorder: 10368 candidates, 0 done, 10368 to go
+  500/10368  2.29 cand/s  eta 72 min
+  1000/10368  2.27 cand/s  eta 69 min
+  1500/10368  2.25 cand/s  eta 66 min
+  2000/10368  2.27 cand/s  eta 61 min
+  2500/10368  2.32 cand/s  eta 57 min
+  3000/10368  2.36 cand/s  eta 52 min
+  3500/10368  2.39 cand/s  eta 48 min
+  4000/10368  2.40 cand/s  eta 44 min
+  4500/10368  2.42 cand/s  eta 40 min
+  5000/10368  2.42 cand/s  eta 37 min
+  5500/10368  2.43 cand/s  eta 33 min
+  6000/10368  2.44 cand/s  eta 30 min
+  6500/10368  2.45 cand/s  eta 26 min
+  7000/10368  2.46 cand/s  eta 23 min
+  7500/10368  2.46 cand/s  eta 19 min
+  8000/10368  2.47 cand/s  eta 16 min
+  8500/10368  2.47 cand/s  eta 13 min
+  9000/10368  2.47 cand/s  eta 9 min
+  9500/10368  2.48 cand/s  eta 6 min
+  10000/10368  2.48 cand/s  eta 2 min
+{
+  "evaluated": 10368,
+  "verdicts": {
+    "DEADLOCK": 6392,
+    "SAFETY_VIOLATION": 3562,
+    "PASS": 414
+  },
+  "pass_fraction": 0.03993055555555555,
+  "distinct_behaviours": 530,
+  "distinct_passing_behaviours": 42,
+  "never_violated_properties": [
+    "NoUnauthorizedDelivery"
+  ]
+}

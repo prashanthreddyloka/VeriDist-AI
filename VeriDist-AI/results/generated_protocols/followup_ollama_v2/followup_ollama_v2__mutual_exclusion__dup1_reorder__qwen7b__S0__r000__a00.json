@@ -1,0 +1,48 @@
+{
+  "attempt": 0,
+  "outcome": "DEADLOCK",
+  "candidate": {
+    "protocol_id": "followup_ollama_v2__mutual_exclusion__dup1_reorder__qwen7b__S0__r000-a0",
+    "benchmark": "mutual_exclusion",
+    "rules": [
+      {
+        "handler": "on_request",
+        "accept_guards": [
+          "owner_is_empty",
+          "request_is_fresh"
+        ],
+        "wait_guards": [],
+        "effects": [
+          "assign_request_owner",
+          "record_served_request",
+          "send_grant_with_request_id"
+        ],
+        "reject_effects": []
+      },
+      {
+        "handler": "on_release",
+        "accept_guards": [
+          "owner_matches_request"
+        ],
+        "wait_guards": [],
+        "effects": [
+          "clear_owner"
+        ],
+        "reject_effects": []
+      },
+      {
+        "handler": "on_grant",
+        "accept_guards": [
+          "grant_matches_request",
+          "process_is_waiting"
+        ],
+        "wait_guards": [],
+        "effects": [
+          "enter_critical_section"
+        ],
+        "reject_effects": []
+      }
+    ],
+    "rationale": "This protocol ensures mutual exclusion and integrity under a fault model with message duplication, reordering, and loss. Clients request the lock by sending their request ID, and the coordinator grants the lock to the highest request ID if no other process has the lock. Clients release the lock with their current request ID, and the coordinator clears the lock if the released ID matches the current owner's ID. The protocol avoids deadlock by ensuring that clients can always progress after receiving a grant. It handles message duplication by ensuring that only the highest request ID is granted, and it handles message loss by granting the lock based on the highest request ID received."
+  }
+}

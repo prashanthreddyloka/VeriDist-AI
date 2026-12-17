@@ -1,0 +1,33 @@
+benchmark,benchmark_version,tier,kind,fault_model,constants,reference_outcome,distinct_states,states_generated,liveness_checked,tlc_seconds_total,tlc_seconds_liveness
+consensus,2,training,training,dup_reorder,NAcc=3 MaxBallot=2,PASS,6916,75780,True,4.6,2.8
+consensus,2,exploratory,scale_only,dup_reorder,NAcc=3 MaxBallot=3,PASS,580552,9537032,True,432.5,335.2
+consensus,2,confirmatory,scale_only,dup_reorder,NAcc=4 MaxBallot=2,PASS,38276,564308,True,31.8,23.5
+mutual_exclusion,2,training,training,dup1_reorder,N=2 MaxReq=2 DupBudget=1 LossBudget=0 Reorder=True,PASS,684,1601,True,1.9,0.7
+mutual_exclusion,2,exploratory,scale_only,dup1_reorder,N=3 MaxReq=2 DupBudget=1 LossBudget=0 Reorder=True,PASS,6287,17607,True,5.4,3.9
+mutual_exclusion,2,exploratory,fault_only,dup1,N=2 MaxReq=2 DupBudget=1 LossBudget=0 Reorder=False,PASS,460,1015,True,2.8,1.1
+mutual_exclusion,2,exploratory,fault_only,reorder,N=2 MaxReq=2 DupBudget=0 LossBudget=0 Reorder=True,PASS,95,152,True,2.1,0.8
+mutual_exclusion,2,exploratory,fault_only,loss1,N=2 MaxReq=2 DupBudget=0 LossBudget=1 Reorder=False,PASS,203,462,True,2.1,0.8
+mutual_exclusion,2,exploratory,scale_and_fault,reorder_loss1,N=3 MaxReq=2 DupBudget=0 LossBudget=1 Reorder=True,PASS,1670,4766,True,2.6,1.3
+mutual_exclusion,2,confirmatory,scale_only,dup1_reorder,N=2 MaxReq=3 DupBudget=1 LossBudget=0 Reorder=True,PASS,2060,5081,True,2.6,1.2
+mutual_exclusion,2,confirmatory,fault_only,duplication,N=2 MaxReq=2 DupBudget=2 LossBudget=0 Reorder=False,PASS,1149,3328,True,2.3,1.0
+mutual_exclusion,2,confirmatory,fault_only,dup_reorder,N=2 MaxReq=2 DupBudget=2 LossBudget=0 Reorder=True,PASS,2715,8786,True,3.0,1.6
+mutual_exclusion,2,confirmatory,fault_only,dup1_reorder_loss1,N=2 MaxReq=2 DupBudget=1 LossBudget=1 Reorder=True,PASS,1495,4901,True,2.7,1.4
+mutual_exclusion,2,confirmatory,scale_and_fault,dup_reorder,N=2 MaxReq=3 DupBudget=2 LossBudget=0 Reorder=True,PASS,11508,39271,True,7.7,5.4
+mutual_exclusion,2,training,training,normal,N=2 MaxReq=2 DupBudget=0 LossBudget=0 Reorder=False,PASS,95,152,True,1.7,0.6
+mutual_exclusion,2,exploratory,scale_only,normal,N=3 MaxReq=2 DupBudget=0 LossBudget=0 Reorder=False,PASS,650,1325,True,2.1,0.8
+mutual_exclusion,2,confirmatory,scale_only,normal,N=2 MaxReq=3 DupBudget=0 LossBudget=0 Reorder=False,PASS,203,336,True,1.7,0.6
+reliable_delivery,2,training,training,dup1_reorder,K=2 Retries=2 Cap=2 DupBudget=1 LossBudget=0 Reorder=True CrashBudget=0,PASS,418,2172,True,1.7,0.7
+reliable_delivery,2,exploratory,scale_only,dup1_reorder,K=3 Retries=2 Cap=2 DupBudget=1 LossBudget=0 Reorder=True CrashBudget=0,PASS,3510,23466,True,2.5,1.1
+reliable_delivery,2,exploratory,fault_only,dup1,K=2 Retries=2 Cap=2 DupBudget=1 LossBudget=0 Reorder=False CrashBudget=0,PASS,132,332,True,1.9,0.6
+reliable_delivery,2,exploratory,fault_only,reorder,K=2 Retries=2 Cap=2 DupBudget=0 LossBudget=0 Reorder=True CrashBudget=0,PASS,107,388,True,1.6,0.6
+reliable_delivery,2,exploratory,fault_only,loss1,K=2 Retries=2 Cap=2 DupBudget=0 LossBudget=1 Reorder=False CrashBudget=0,PASS,113,327,True,1.7,0.6
+reliable_delivery,2,exploratory,fault_only,crash1,K=2 Retries=2 Cap=2 DupBudget=0 LossBudget=0 Reorder=False CrashBudget=1,PASS,94,230,True,1.6,0.5
+reliable_delivery,2,exploratory,scale_and_fault,crash1,K=3 Retries=2 Cap=2 DupBudget=0 LossBudget=0 Reorder=False CrashBudget=1,PASS,158,388,True,1.6,0.5
+reliable_delivery,2,confirmatory,scale_only,dup1_reorder,K=2 Retries=3 Cap=3 DupBudget=1 LossBudget=0 Reorder=True CrashBudget=0,PASS,1893,14045,True,2.2,0.9
+reliable_delivery,2,confirmatory,fault_only,dup1_crash1,K=2 Retries=2 Cap=2 DupBudget=1 LossBudget=0 Reorder=False CrashBudget=1,PASS,264,795,True,1.9,0.7
+reliable_delivery,2,confirmatory,fault_only,reorder_crash1,K=2 Retries=2 Cap=2 DupBudget=0 LossBudget=0 Reorder=True CrashBudget=1,PASS,214,882,True,1.7,0.6
+reliable_delivery,2,confirmatory,fault_only,all1,K=2 Retries=2 Cap=2 DupBudget=1 LossBudget=1 Reorder=True CrashBudget=1,PASS,1672,12039,True,2.0,0.9
+reliable_delivery,2,confirmatory,scale_and_fault,all1,K=2 Retries=3 Cap=3 DupBudget=1 LossBudget=1 Reorder=True CrashBudget=1,PASS,7434,77382,True,4.0,2.3
+reliable_delivery,2,training,training,normal,K=2 Retries=2 Cap=2 DupBudget=0 LossBudget=0 Reorder=False CrashBudget=0,PASS,47,92,True,1.8,0.6
+reliable_delivery,2,exploratory,scale_only,normal,K=3 Retries=2 Cap=2 DupBudget=0 LossBudget=0 Reorder=False CrashBudget=0,PASS,79,155,True,1.9,0.7
+reliable_delivery,2,confirmatory,scale_only,normal,K=2 Retries=3 Cap=3 DupBudget=0 LossBudget=0 Reorder=False CrashBudget=0,PASS,94,205,True,1.8,0.6

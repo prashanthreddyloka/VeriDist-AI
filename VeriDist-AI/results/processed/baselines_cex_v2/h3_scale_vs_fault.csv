@@ -1,0 +1,7 @@
+benchmark,fault_model,model,strategy,verified_with_both,scale_only_pass,fault_only_pass,scale_only_rate,fault_only_rate,scale_ci,fault_ci,discordant_scale_only,discordant_fault_only,mcnemar_p
+mutual_exclusion,dup_reorder,cex_local_search,S0,1,1,1,1.0,1.0,"(np.float64(0.20654931437723745), 1.0)","(np.float64(0.20654931437723745), 1.0)",0,0,1.0
+mutual_exclusion,duplication,cex_local_search,S0,1,1,1,1.0,1.0,"(np.float64(0.20654931437723745), 1.0)","(np.float64(0.20654931437723745), 1.0)",0,0,1.0
+mutual_exclusion,normal,cex_local_search,S0,5,5,0,1.0,0.0,"(np.float64(0.5655175352168251), 1.0)","(0.0, np.float64(0.43448246478317476))",5,0,0.0625
+reliable_delivery,dup_reorder,cex_local_search,S0,5,5,0,1.0,0.0,"(np.float64(0.5655175352168251), 1.0)","(0.0, np.float64(0.43448246478317476))",5,0,0.0625
+reliable_delivery,duplication,cex_local_search,S0,7,7,2,1.0,0.2857142857142857,"(np.float64(0.6456695649333126), 1.0)","(np.float64(0.08221892400405678), np.float64(0.6410655481673808))",5,0,0.0625
+reliable_delivery,normal,cex_local_search,S0,6,6,0,1.0,0.0,"(np.float64(0.6096657120978346), 1.0)","(np.float64(2.7755575615628914e-17), np.float64(0.3903342879021653))",6,0,0.03125

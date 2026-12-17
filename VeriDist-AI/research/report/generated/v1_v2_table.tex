@@ -1,0 +1,8 @@
+\begin{table}[h]\centering\small
+\begin{adjustbox}{max width=\linewidth}\begin{tabular}{lrrr}\toprule
+v1 $\downarrow$ / v2 $\rightarrow$ & DEADLOCK & PASS & SAFETY\_VIOLATION \\\midrule
+DEADLOCK & 1206 & 0 & 0 \\
+PASS & 0 & 30 & 0 \\
+SAFETY\_VIOLATION & 11 & 0 & 399 \\
+\bottomrule\end{tabular}\end{adjustbox}
+\caption{The same random candidates (identical seeds) verified under version 1 and version 2: verdict of each attempt. Off-diagonal cells are candidates whose verdict changed because of the v2 criteria (progress under loss, liveness).}\label{tab:v1v2}\end{table}

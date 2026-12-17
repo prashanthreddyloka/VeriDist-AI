@@ -1,0 +1,39 @@
+\begin{table}[h]\centering\scriptsize
+\begin{adjustbox}{max width=\linewidth}\begin{tabular}{lc}
+\toprule
+\textbf{consensus} & dup\_reorder \\\midrule
+ref\_paxos\_style & P \\
+accept\_ignores\_promise & S\textsubscript{Agreement} \\
+minority\_quorum & S\textsubscript{Agreement} \\
+promise\_not\_recorded & S\textsubscript{Agreement} \\
+promise\_without\_history & S\textsubscript{Agreement} \\
+propose\_own\_value & S\textsubscript{Agreement} \\
+strict\_accept & V \\
+\bottomrule\end{tabular}\end{adjustbox}\\[4pt]
+\begin{adjustbox}{max width=\linewidth}\begin{tabular}{lccccc}
+\toprule
+\textbf{mutual\_exclusion} & normal & duplication & reordering & dup\_reorder & loss \\\midrule
+ref\_request\_id\_coordinator & P & P & P & P & P \\
+anonymous\_grants & P & S\textsubscript{RequestIntegrity} & P & S\textsubscript{RequestIntegrity} & P \\
+defer\_stale\_messages & P & D & P & P & P \\
+discard\_busy\_requests & D & D & D & D & D \\
+never\_grants & D & D & D & D & D \\
+never\_releases & D & D & D & D & D \\
+no\_freshness\_check & P & D & P & D & P \\
+no\_owner\_check & S\textsubscript{MutualExclusion} & S\textsubscript{MutualExclusion} & S\textsubscript{MutualExclusion} & S\textsubscript{MutualExclusion} & S\textsubscript{MutualExclusion} \\
+stale\_release\_by\_process & P & P & P & S\textsubscript{ReleaseIntegrity} & P \\
+\bottomrule\end{tabular}\end{adjustbox}\\[4pt]
+\begin{adjustbox}{max width=\linewidth}\begin{tabular}{lcccccccc}
+\toprule
+\textbf{reliable\_delivery} & normal & duplication & reordering & dup\_reorder & loss & crash & crash\_dup & lossy\_dup \\\midrule
+ref\_persistent\_dedup & P & P & P & P & P & P & P & P \\
+ack\_before\_apply & S\textsubscript{AckIntegrity} &  &  &  &  & S\textsubscript{AckIntegrity} &  &  \\
+never\_acks & D &  &  &  &  & D &  & D \\
+no\_dedup & S\textsubscript{NoDuplicateEffects} &  &  & S\textsubscript{NoDuplicateEffects} &  & S\textsubscript{NoDuplicateEffects} &  &  \\
+no\_reack\_on\_duplicate & P &  &  & P & D & P & P & D \\
+sequence\_number\_only & P &  &  & P &  & S\textsubscript{NoDuplicateEffects} & S\textsubscript{NoDuplicateEffects} & P \\
+stale\_ack\_advances & S\textsubscript{AckIntegrity} &  &  & S\textsubscript{AckIntegrity} &  & S\textsubscript{AckIntegrity} &  &  \\
+volatile\_dedup\_only & P &  &  & P &  & S\textsubscript{NoDuplicateEffects} & S\textsubscript{NoDuplicateEffects} & P \\
+\bottomrule\end{tabular}\end{adjustbox}\\[4pt]
+\caption{TLC outcomes of reference (\texttt{ref\_*}) and defective protocols at the training scale. P = pass, S = safety violation (property), D = deadlock, V = vacuous. 93/93 checks matched the expected outcome. Recorded 2026-12-13T20:51:55+00:00.}
+\label{tab:validation}\end{table}

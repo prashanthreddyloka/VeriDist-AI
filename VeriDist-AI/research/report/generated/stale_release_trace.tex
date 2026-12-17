@@ -1,0 +1,37 @@
+\begin{figure}[h]\begin{lstlisting}
+1. Init: dupLeft = 2, issued = <<>>, lossLeft = 0, owner = 0, ownerReq = 0, pc = <<"idle", "idle">>, reqId = <<0, 0>>, served = <<0, 0>>, staleClear =
+2. ClientRequest(p=1):
+     pc[1]: "idle" -> "waiting"
+     reqId[1]: 0 -> 1
+     toCoord[1]: <<>> -> <<[type |-> "req", pid |-> 1, rid |-> 1]>>
+3. CoordOnRequest(p=1, i=1, dup=FALSE) handling m = [type |-> "req", pid |-> 1, rid |-> 1]:
+     owner: 0 -> 1
+     ownerReq: 0 -> 1
+     served[1]: 0 -> 1
+     toCoord[1]: <<[type |-> "req", pid |-> 1, rid |-> 1]>> -> <<>>
+     toProc[1]: <<>> -> <<[type |-> "grant", pid |-> 1, rid |-> 1]>>
+4. ClientOnGrant(p=1, i=1, dup=FALSE) handling m = [type |-> "grant", pid |-> 1, rid |-> 1]:
+     pc[1]: "waiting" -> "CS"
+     toProc[1]: <<[type |-> "grant", pid |-> 1, rid |-> 1]>> -> <<>>
+5. ClientExit(p=1):
+     pc[1]: "CS" -> "idle"
+     toCoord[1]: <<>> -> <<[type |-> "rel", pid |-> 1, rid |-> 1]>>
+6. ClientRequest(p=1):
+     pc[1]: "idle" -> "waiting"
+     reqId[1]: 1 -> 2
+     toCoord[1]: <<[type |-> "rel", pid |-> 1, rid |-> 1]>> -> <<[type |-> "rel", pid |-> 1, rid |-> 1], [type |-> "req", pid |-> 1, rid |-> 2]>>
+7. CoordOnRelease(p=1, i=1, dup=TRUE) handling m = [type |-> "rel", pid |-> 1, rid |-> 1] [delivery duplicated: a copy stays in flight]:
+     owner: 1 -> 0
+     ownerReq: 1 -> 0
+8. CoordOnRequest(p=1, i=2, dup=FALSE) handling m = [type |-> "req", pid |-> 1, rid |-> 2]:
+     owner: 0 -> 1
+     ownerReq: 0 -> 2
+     served[1]: 1 -> 2
+     toCoord[1]: <<[type |-> "rel", pid |-> 1, rid |-> 1], [type |-> "req", pid |-> 1, rid |-> 2]>> -> <<[type |-> "rel", pid |-> 1, rid |-> 1]>>
+     toProc[1]: <<>> -> <<[type |-> "grant", pid |-> 1, rid |-> 2]>>
+9. CoordOnRelease(p=1, i=1, dup=FALSE) handling m = [type |-> "rel", pid |-> 1, rid |-> 1]:
+     owner: 1 -> 0
+     ownerReq: 2 -> 0
+     staleClear: FALSE -> TRUE
+     toCoord[1]: <<[type |-> "rel", pid |-> 1, rid |-> 1]>> -> <<>>
+\end{lstlisting}\caption{TLC counterexample (ReleaseIntegrity violated, configuration dup\_reorder-N2-MaxReq2), structured as in strategy S3 (ghost-variable changes omitted for space). The duplicated release of request 1 (step 7 keeps a copy) clears the lock that the same process re-acquired with request 2 (step 9).}\label{fig:stale}\end{figure}

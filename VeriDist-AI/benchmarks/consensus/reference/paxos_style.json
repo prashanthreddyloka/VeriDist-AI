@@ -1,0 +1,43 @@
+{
+  "protocol_id": "ref_paxos_style",
+  "benchmark": "consensus",
+  "rationale": "Reference protocol (human-authored, Paxos-style single decree). Acceptors promise only strictly higher ballots and report their last accepted proposal; they accept any ballot not below their promise, raising the promise. A proposer waits for promises from a majority and proposes the value reported with the highest ballot, or its own input if none was reported.",
+  "rules": [
+    {
+      "handler": "on_prepare",
+      "accept_guards": [
+        "ballot_above_promise"
+      ],
+      "wait_guards": [],
+      "effects": [
+        "raise_promise",
+        "send_promise_reporting_accepted"
+      ],
+      "reject_effects": []
+    },
+    {
+      "handler": "on_accept",
+      "accept_guards": [
+        "ballot_not_below_promise"
+      ],
+      "wait_guards": [],
+      "effects": [
+        "record_accepted",
+        "raise_promise",
+        "send_accepted"
+      ],
+      "reject_effects": []
+    },
+    {
+      "handler": "on_promises",
+      "accept_guards": [],
+      "wait_guards": [
+        "promises_from_majority"
+      ],
+      "effects": [
+        "propose_highest_reported_value"
+      ],
+      "reject_effects": []
+    }
+  ]
+}

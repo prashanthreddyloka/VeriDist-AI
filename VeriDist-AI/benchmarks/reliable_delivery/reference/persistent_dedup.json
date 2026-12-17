@@ -1,0 +1,33 @@
+{
+  "protocol_id": "ref_persistent_dedup",
+  "benchmark": "reliable_delivery",
+  "rationale": "Reference protocol (human-authored). The receiver deduplicates with a persistent set that survives crashes, applies and records atomically, and acknowledges both new and duplicate messages (so a lost ack is repaired by a retransmission). The sender only advances on an ack for the message it is currently sending, so stale duplicate acks cannot skip messages.",
+  "rules": [
+    {
+      "handler": "on_data",
+      "accept_guards": [
+        "id_not_in_persistent_dedup"
+      ],
+      "wait_guards": [],
+      "effects": [
+        "apply_effect",
+        "record_persistent_dedup",
+        "send_ack"
+      ],
+      "reject_effects": [
+        "send_ack_on_reject"
+      ]
+    },
+    {
+      "handler": "on_ack",
+      "accept_guards": [
+        "ack_matches_current"
+      ],
+      "wait_guards": [],
+      "effects": [
+        "advance_next"
+      ],
+      "reject_effects": []
+    }
+  ]
+}

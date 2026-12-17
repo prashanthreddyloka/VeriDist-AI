@@ -1,0 +1,42 @@
+{
+  "mutual_exclusion / dup1_reorder / cex_local_search": {
+    "success_counts": {
+      "S0": [
+        0,
+        30
+      ]
+    },
+    "pairwise_fisher_holm": [],
+    "logrank": []
+  },
+  "mutual_exclusion / dup1_reorder / random": {
+    "success_counts": {
+      "S0": [
+        0,
+        30
+      ]
+    },
+    "pairwise_fisher_holm": [],
+    "logrank": []
+  },
+  "reliable_delivery / dup1_reorder / cex_local_search": {
+    "success_counts": {
+      "S0": [
+        5,
+        30
+      ]
+    },
+    "pairwise_fisher_holm": [],
+    "logrank": []
+  },
+  "reliable_delivery / dup1_reorder / random": {
+    "success_counts": {
+      "S0": [
+        9,
+        30
+      ]
+    },
+    "pairwise_fisher_holm": [],
+    "logrank": []
+  }
+}

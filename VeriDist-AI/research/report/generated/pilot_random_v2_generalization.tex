@@ -1,0 +1,12 @@
+\begin{table}[h]\centering\scriptsize
+\begin{adjustbox}{max width=\linewidth}\begin{tabular}{llllrrrrrrr}\toprule
+Benchmark & Fault & Model & Str. & Verified & Robust [95\% CI] & Scale & Fault & Scale+fault & Safety kept & Progress kept \\\midrule
+mutual\_exclusion & dup\_reorder & random & S0 & 0/30 & 0\% [0\%, 11\%] & -- & -- & -- & -- & -- \\
+mutual\_exclusion & duplication & random & S0 & 0/30 & 0\% [0\%, 11\%] & -- & -- & -- & -- & -- \\
+mutual\_exclusion & normal & random & S0 & 6/30 & 0\% [0\%, 11\%] & 100\% & 0\% & 100\% & 33\% & 0\% \\
+reliable\_delivery & dup\_reorder & random & S0 & 7/30 & 0\% [0\%, 11\%] & 100\% & 0\% & 0\% & 14\% & 29\% \\
+reliable\_delivery & duplication & random & S0 & 5/30 & 3\% [1\%, 17\%] & 100\% & 20\% & 40\% & 80\% & 20\% \\
+reliable\_delivery & normal & random & S0 & 12/30 & 0\% [0\%, 11\%] & 100\% & 0\% & 0\% & 17\% & 42\% \\
+\bottomrule\end{tabular}\end{adjustbox}
+\caption{pilot\_random\_v2: exploratory held-out results. Held-out rates are among verified runs; robust success is over all runs.}
+\end{table}

@@ -1,0 +1,34 @@
+{
+  "attempt": 3,
+  "outcome": "SAFETY_VIOLATION",
+  "candidate": {
+    "protocol_id": "baselines_cex_v2__reliable_delivery__dup_reorder__cex_local_search__S0__r001-a3",
+    "benchmark": "reliable_delivery",
+    "rules": [
+      {
+        "handler": "on_ack",
+        "accept_guards": [
+          "ack_matches_current"
+        ],
+        "wait_guards": [],
+        "effects": [],
+        "reject_effects": []
+      },
+      {
+        "handler": "on_data",
+        "accept_guards": [],
+        "wait_guards": [
+          "id_not_in_persistent_dedup"
+        ],
+        "effects": [
+          "advance_expected",
+          "apply_effect",
+          "record_volatile_dedup",
+          "send_ack"
+        ],
+        "reject_effects": []
+      }
+    ],
+    "rationale": null
+  }
+}

@@ -1,0 +1,43 @@
+{
+  "protocol_id": "never_releases",
+  "benchmark": "mutual_exclusion",
+  "rationale": "Defect: releases never clear the lock.",
+  "rules": [
+    {
+      "handler": "on_request",
+      "accept_guards": [
+        "request_is_fresh"
+      ],
+      "wait_guards": [
+        "owner_is_empty"
+      ],
+      "effects": [
+        "assign_request_owner",
+        "record_served_request",
+        "send_grant_with_request_id"
+      ],
+      "reject_effects": []
+    },
+    {
+      "handler": "on_release",
+      "accept_guards": [
+        "owner_matches_request"
+      ],
+      "wait_guards": [],
+      "effects": [],
+      "reject_effects": []
+    },
+    {
+      "handler": "on_grant",
+      "accept_guards": [
+        "process_is_waiting",
+        "grant_matches_request"
+      ],
+      "wait_guards": [],
+      "effects": [
+        "enter_critical_section"
+      ],
+      "reject_effects": []
+    }
+  ]
+}

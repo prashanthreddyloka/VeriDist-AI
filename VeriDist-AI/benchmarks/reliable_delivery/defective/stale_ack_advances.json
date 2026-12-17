@@ -1,0 +1,31 @@
+{
+  "protocol_id": "stale_ack_advances",
+  "benchmark": "reliable_delivery",
+  "rationale": "Defect: the sender advances on any ack, so a duplicated stale ack makes it skip a message whose effect was never applied.",
+  "rules": [
+    {
+      "handler": "on_data",
+      "accept_guards": [
+        "id_not_in_persistent_dedup"
+      ],
+      "wait_guards": [],
+      "effects": [
+        "apply_effect",
+        "record_persistent_dedup",
+        "send_ack"
+      ],
+      "reject_effects": [
+        "send_ack_on_reject"
+      ]
+    },
+    {
+      "handler": "on_ack",
+      "accept_guards": [],
+      "wait_guards": [],
+      "effects": [
+        "advance_next"
+      ],
+      "reject_effects": []
+    }
+  ]
+}

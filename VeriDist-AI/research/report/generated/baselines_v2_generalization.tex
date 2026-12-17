@@ -1,0 +1,10 @@
+\begin{table}[h]\centering\scriptsize
+\begin{adjustbox}{max width=\linewidth}\begin{tabular}{llllrrrrrrr}\toprule
+Benchmark & Fault & Model & Str. & Verified & Robust [95\% CI] & Scale & Fault & Scale+fault & Safety kept & Progress kept \\\midrule
+mutual\_exclusion & dup1\_reorder & cex\_local\_search & S0 & 0/30 & 0\% [0\%, 11\%] & -- & -- & -- & -- & -- \\
+mutual\_exclusion & dup1\_reorder & random & S0 & 0/30 & 0\% [0\%, 11\%] & -- & -- & -- & -- & -- \\
+reliable\_delivery & dup1\_reorder & cex\_local\_search & S0 & 5/30 & 3\% [1\%, 17\%] & 100\% & 20\% & 40\% & 80\% & 20\% \\
+reliable\_delivery & dup1\_reorder & random & S0 & 9/30 & 0\% [0\%, 11\%] & 100\% & 0\% & 0\% & 33\% & 44\% \\
+\bottomrule\end{tabular}\end{adjustbox}
+\caption{baselines\_v2: exploratory held-out results. Held-out rates are among verified runs; robust success is over all runs.}
+\end{table}

@@ -1,0 +1,118 @@
+{
+  "experiment": "pilot_ollama_v2",
+  "created_utc": "2026-12-14T16:54:41+00:00",
+  "fingerprint_id": "95d9232577bc982a",
+  "fingerprint": {
+    "experiment_config": {
+      "budget": 2,
+      "history_window": 1,
+      "raw_trace_chars": 12000,
+      "feedback_char_budget": null,
+      "sampling": {
+        "temperature": 0.7,
+        "max_tokens": 1500
+      },
+      "structured_output": true,
+      "verification_profile": "v2",
+      "tlc": {
+        "timeout_seconds": 120,
+        "workers": 1,
+        "heap": "1g",
+        "jvm": "fast"
+      },
+      "held_out": true,
+      "base_seed": 20261209,
+      "shuffle_run_order": true,
+      "benchmarks": [
+        "mutual_exclusion",
+        "reliable_delivery"
+      ],
+      "fault_models": [
+        "dup1_reorder"
+      ],
+      "models": [
+        "qwen3b",
+        "qwen7b"
+      ],
+      "strategies": [
+        "S0",
+        "SH",
+        "S1",
+        "S2",
+        "S3"
+      ],
+      "repetitions": 1,
+      "name": "pilot_ollama_v2"
+    },
+    "models": {
+      "qwen3b": {
+        "provider": "openai_compatible",
+        "model": "qwen2.5-coder:3b",
+        "base_url": "http://127.0.0.1:11434/v1",
+        "api_key_env": "VERIDIST_UNUSED_LOCAL_KEY",
+        "structured_output": false
+      },
+      "qwen7b": {
+        "provider": "openai_compatible",
+        "model": "qwen2.5-coder:7b",
+        "base_url": "http://127.0.0.1:11434/v1",
+        "api_key_env": "VERIDIST_UNUSED_LOCAL_KEY",
+        "structured_output": false
+      }
+    },
+    "verification_profile": "v2",
+    "jvm_flags": "fast",
+    "tlc_timeout_seconds": 120.0,
+    "benchmarks": {
+      "mutual_exclusion": {
+        "version": 2,
+        "trusted_hashes": {
+          "template": "5f8a861a601d73a8b1fceacd04d1c32d967f34e6f6d32fa83723e37087408a0f",
+          "properties": "575b9fa4600836f4dfb1f7460f7a10a682c3bc2033372fe46ff091e708e105aa",
+          "vocabulary": "0582e984782488f1a7e4df925fb1d58c2f26982b52fd4aee29b0462cf680bba3",
+          "benchmark": "6a4f5d23eebfd078dceb5421845fd8df3e57ade952805b9fb3a832850c45d1ad"
+        },
+        "verification_scales_sha256": "a8c30723eea723f8ebd50a5ad772358424aca5591f91734be0d9815e3b8a6a4a"
+      },
+      "reliable_delivery": {
+        "version": 2,
+        "trusted_hashes": {
+          "template": "0a8aade57930a102d9636ec3a892acbe4d1564990a53cb8e3f1557b6e126d588",
+          "properties": "9642e51eb8a6f7a9739f8ce9d9bf2ffb465451779ac83d25cd8a1c6913d2f397",
+          "vocabulary": "18b6c0e1c7a71b54950be32ed94cb5559b5624ec5ba0e21131feca534b28cff4",
+          "benchmark": "30eabb27135ec1b70ddaa4508454ebab9390d450c4ea0746cd16e82b61a96c27"
+        },
+        "verification_scales_sha256": "a93ee2afc1d2b32b6d7e629c28176895dc52a58c9fb05f38793a507cb178908d"
+      }
+    },
+    "fault_models_yaml_sha256": "8ffc256652a26a98a2959421816caf9e5b0f0d3cf3da7dee6a60c1b9f0b04ea3",
+    "benchmarks_yaml_sha256": "ae4b00fe2312535586958b7bd9b2b4ded9326b0e51e1852c59da2e415f965273",
+    "prompt_templates": {
+      "generic_feedback.md": "9950b6a7ae683485",
+      "history_only.md": "390ee7b0b186c3df",
+      "initial_generation.md": "7ee44b296aa18645",
+      "raw_counterexample.md": "efb3226e4fd7c396",
+      "schema_error.md": "50043c9e0c3e4ea3",
+      "structured_counterexample.md": "80b236588ef05aa1"
+    },
+    "tla2tools_sha256": "a44d1d017b5f3c3c3e55434793e4ab35e740d08f3da2327b4733a184f90ed8b6",
+    "veridist_version": "0.1.0"
+  },
+  "git_commit": "54fe4b07aed5c44004291f03010292d3ef5ec418",
+  "git_dirty": false,
+  "git_diff_sha256": null,
+  "python": "3.11.9",
+  "platform": "Windows-10-10.0.26200-SP0",
+  "java": "java version \"17.0.12\" 2024-07-16 LTS",
+  "dependencies": {
+    "pydantic": "2.14.4",
+    "PyYAML": "6.0.4",
+    "numpy": "2.4.6",
+    "pandas": "3.1.2",
+    "scipy": "1.17.1",
+    "matplotlib": "3.11.2",
+    "simpy": "4.1.2"
+  },
+  "n_runs_planned": 20,
+  "run_ids_sha256": "ef1d58f075f48fc28723764be7142f1a6165e84e39639fbc2f6ae54565c0dae6"
+}

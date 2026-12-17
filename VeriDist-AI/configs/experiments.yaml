@@ -1,0 +1,138 @@
+# Experiment definitions. Every combination of
+#   benchmark x fault_model x model x strategy x repetition
+# is one independent run with a fixed candidate budget.
+#
+# Versioning: an experiment's manifest is immutable. Any change to its
+# configuration, the benchmarks, prompts, fault models, verification scales
+# or verification profile requires a NEW experiment name; resuming with a
+# different fingerprint is refused (src/veridist/experiments/runner.py).
+
+defaults:
+  budget: 10                      # maximum candidate attempts per run (equal for every arm)
+  history_window: 4               # SH/S1-S3: previous (candidate, feedback) pairs kept
+  raw_trace_chars: 12000          # S2/S3: counterexample part is middle-truncated to this size
+  feedback_char_budget: null      # set to an integer for a token-budget-controlled S2 vs S3 run
+  sampling: {temperature: 0.7, max_tokens: 2000}
+  structured_output: true         # OpenAI: response_format json_schema; Anthropic: forced tool call
+  verification_profile: v2        # v1 = safety + deadlock + existential witness; v2 adds liveness
+  tlc: {timeout_seconds: 120, workers: 1, heap: 1g, jvm: fast}
+  parallel_runs: 2
+  held_out: true                  # evaluate the EXPLORATORY tier after each verified run
+  base_seed: 20261209
+  shuffle_run_order: true         # interleave conditions to avoid time-of-day / API drift confounds
+
+experiments:
+  # ------------------------------------------------------------------ v1
+  # FROZEN. Run on 2026-12-09 with benchmark/verification version 1 and the
+  # v1 configuration layout. Its directory has no configuration fingerprint
+  # and cannot be resumed. Kept here so the record of what was run is complete.
+  pilot_random:
+    description: "[v1, exploratory] Uniform random-search baseline (no LLM, no feedback)."
+    benchmarks: [mutual_exclusion, reliable_delivery]
+    fault_models: [normal, duplication, dup_reorder]
+    models: [random]
+    strategies: [S0]
+    repetitions: 30
+    verification_profile: v1
+    tlc: {timeout_seconds: 120, workers: 1, heap: 1g, jvm: standard}
+
+  # ------------------------------------------------------------------ v2
+  # Reproduction of pilot_random under v2 verification. seed_namespace makes
+  # the random client generate exactly the same candidates as pilot_random,
+  # so verdicts can be compared candidate by candidate.
+  pilot_random_v2:
+    description: "[v2, exploratory] Reproduction of pilot_random with identical candidates, v2 verification and tiered held-out evaluation."
+    benchmarks: [mutual_exclusion, reliable_delivery]
+    fault_models: [normal, duplication, dup_reorder]
+    models: [random]
+    strategies: [S0]
+    repetitions: 30
+    seed_namespace: pilot_random
+
+  # Non-LLM baselines for the main design's training fault model.
+  baselines_v2:
+    description: "[v2] Random search and counterexample-guided local search (no LLM) under the main training fault model."
+    benchmarks: [mutual_exclusion, reliable_delivery]
+    fault_models: [dup1_reorder]
+    models: [random, cex_local_search]
+    strategies: [S0]
+    repetitions: 30
+
+  # Same baselines under the v1 pilot's fault models, for comparison with pilot_random_v2.
+  baselines_cex_v2:
+    description: "[v2] Counterexample-guided local search under the pilot fault models."
+    benchmarks: [mutual_exclusion, reliable_delivery]
+    fault_models: [normal, duplication, dup_reorder]
+    models: [cex_local_search]
+    strategies: [S0]
+    repetitions: 30
+
+  # Provider compatibility pilot: run `veridist smoke <model>` first.
+  pilot_llm_v2:
+    description: "[v2, exploratory] LLM pilot: one model, all arms, few repetitions. Used for sizing only."
+    benchmarks: [mutual_exclusion]
+    fault_models: [dup1_reorder]
+    models: [claude]
+    strategies: [S0, SH, S1, S2, S3]
+    repetitions: 3
+
+  # Main confirmatory comparison. Primary/secondary contrasts are defined in
+  # research/research_protocol.md BEFORE this is run.
+  main_v2:
+    description: "[v2, confirmatory] Feedback arms S0, SH, S1, S2, S3; training under dup1_reorder; exploratory held-out during the run; confirmatory tier via `veridist confirm main_v2` afterwards."
+    benchmarks: [mutual_exclusion, reliable_delivery]
+    fault_models: [dup1_reorder]
+    models: [gpt, claude]
+    strategies: [S0, SH, S1, S2, S3]
+    repetitions: 10
+
+  # Optional advanced benchmark.
+  consensus_v2:
+    description: "[v2] Optional consensus benchmark."
+    benchmarks: [consensus]
+    fault_models: [dup_reorder]
+    models: [gpt, claude]
+    strategies: [S0, SH, S1, S2, S3]
+    repetitions: 5
+    # The exploratory scale (MaxBallot=3) needs ~430 s of TLC time for the
+    # reference protocol including liveness (results/processed/state_space_bounds.csv);
+    # the default 120 s timeout would make it inconclusive.
+    tlc: {timeout_seconds: 900, workers: 1, heap: 2g, jvm: fast}
+
+  # Budget-limited exploratory feasibility study, not confirmatory.
+  pilot_openai_budget_v2:
+    description: "[v2, exploratory] Two-model, five-arm feasibility pilot; one run per cell, two attempts maximum; provider seed unsupported/omitted."
+    benchmarks: [mutual_exclusion, reliable_delivery]
+    fault_models: [dup1_reorder]
+    models: [terra, luna]
+    strategies: [S0, SH, S1, S2, S3]
+    repetitions: 1
+    budget: 2
+    history_window: 1
+    sampling: {temperature: 0.7, max_tokens: 1500}
+    parallel_runs: 1
+
+  # Local CPU feasibility pilot; not a confirmatory comparison.
+  pilot_ollama_v2:
+    description: "[v2, exploratory] Local Qwen 3B/7B, five feedback arms, one run per cell; no paid API."
+    benchmarks: [mutual_exclusion, reliable_delivery]
+    fault_models: [dup1_reorder]
+    models: [qwen3b, qwen7b]
+    strategies: [S0, SH, S1, S2, S3]
+    repetitions: 1
+    budget: 2
+    history_window: 1
+    sampling: {temperature: 0.7, max_tokens: 1500}
+    parallel_runs: 1
+
+  followup_ollama_v2:
+    description: "[Exploratory] Focused mutual exclusion repair study."
+    benchmarks: [mutual_exclusion]
+    fault_models: [dup1_reorder]
+    models: [qwen7b]
+    strategies: [S0, SH, S1, S2, S3]
+    repetitions: 3
+    budget: 4
+    history_window: 1
+    sampling: {temperature: 0.7, max_tokens: 1500}
+    parallel_runs: 1

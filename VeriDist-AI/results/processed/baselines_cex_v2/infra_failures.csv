@@ -1,0 +1,7 @@
+benchmark,fault_model,model,strategy,runs_recorded,infra_failures,success_rate_excluding_infra,success_rate_worst_case
+mutual_exclusion,dup_reorder,cex_local_search,S0,30,0,0.03333333333333333,0.03333333333333333
+mutual_exclusion,duplication,cex_local_search,S0,30,0,0.03333333333333333,0.03333333333333333
+mutual_exclusion,normal,cex_local_search,S0,30,0,0.16666666666666666,0.16666666666666666
+reliable_delivery,dup_reorder,cex_local_search,S0,30,0,0.16666666666666666,0.16666666666666666
+reliable_delivery,duplication,cex_local_search,S0,30,0,0.23333333333333334,0.23333333333333334
+reliable_delivery,normal,cex_local_search,S0,30,0,0.2,0.2

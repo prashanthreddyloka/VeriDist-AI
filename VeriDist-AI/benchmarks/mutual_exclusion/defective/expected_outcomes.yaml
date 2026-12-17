@@ -1,0 +1,28 @@
+# Expected TLC outcomes, verification profile v2, training scale (N=2, MaxReq=2).
+# v1 outcomes (pilot_random) are preserved in expected_outcomes_v1.yaml.
+# Changes v1 -> v2, each predicted before re-running TLC:
+#   never_releases/loss:  PASS -> DEADLOCK  (v1 disabled deadlock checking under loss;
+#                         v2 requires progress in every execution without an actual loss)
+#   never_grants/loss:    VACUOUS -> DEADLOCK (progress is checked before non-vacuity)
+#   discard_busy_requests: new starvation defect. It satisfies safety AND existential
+#                         progress (the witness is reachable) in every fault model, but
+#                         a client whose request was discarded waits forever.
+
+ref_request_id_coordinator:
+  {normal: PASS, duplication: PASS, reordering: PASS, dup_reorder: PASS, loss: PASS}
+stale_release_by_process:
+  {normal: PASS, duplication: PASS, reordering: PASS, dup_reorder: SAFETY_VIOLATION/ReleaseIntegrity, loss: PASS}
+no_owner_check:
+  {normal: SAFETY_VIOLATION/MutualExclusion, duplication: SAFETY_VIOLATION/MutualExclusion, reordering: SAFETY_VIOLATION/MutualExclusion, dup_reorder: SAFETY_VIOLATION/MutualExclusion, loss: SAFETY_VIOLATION/MutualExclusion}
+anonymous_grants:
+  {normal: PASS, duplication: SAFETY_VIOLATION/RequestIntegrity, reordering: PASS, dup_reorder: SAFETY_VIOLATION/RequestIntegrity, loss: PASS}
+defer_stale_messages:
+  {normal: PASS, duplication: DEADLOCK, reordering: PASS, dup_reorder: PASS, loss: PASS}
+no_freshness_check:
+  {normal: PASS, duplication: DEADLOCK, reordering: PASS, dup_reorder: DEADLOCK, loss: PASS}
+never_releases:
+  {normal: DEADLOCK, duplication: DEADLOCK, reordering: DEADLOCK, dup_reorder: DEADLOCK, loss: DEADLOCK}
+never_grants:
+  {normal: DEADLOCK, duplication: DEADLOCK, reordering: DEADLOCK, dup_reorder: DEADLOCK, loss: DEADLOCK}
+discard_busy_requests:
+  {normal: DEADLOCK, duplication: DEADLOCK, reordering: DEADLOCK, dup_reorder: DEADLOCK, loss: DEADLOCK}

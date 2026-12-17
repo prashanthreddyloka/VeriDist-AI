@@ -1,0 +1,16 @@
+services:
+  veridist:
+    build: .
+    image: veridist-ai:latest
+    env_file: [.env]
+    volumes:
+      - ./results:/app/results
+      - ./benchmarks:/app/benchmarks:ro
+      - ./configs:/app/configs:ro
+      - ./prompts:/app/prompts:ro
+  dashboard:
+    image: veridist-ai:latest
+    command: streamlit run dashboard/app.py --server.address 0.0.0.0
+    ports: ["8501:8501"]
+    volumes:
+      - ./results:/app/results:ro

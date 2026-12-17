@@ -1,0 +1,53 @@
+name: reliable_delivery
+version: 2
+title: Reliable effectively-once delivery with acks, retries and crash-recovery
+template: template.tla
+properties: invariants.tla
+vocabulary: vocabulary.yaml
+requirements: requirements.md
+
+scale_constants: [K, Retries, Cap]
+fault_constants:
+  duplication: DupBudget
+  loss: LossBudget
+  reorder: Reorder
+  crash: CrashBudget
+unsupported_faults: []
+
+safety_invariants: [TypeOK, NoDuplicateEffects, NoUnauthorizedDelivery, AckIntegrity]
+witness_invariant: NotAllAcknowledged
+witness_meaning: the sender can get every message acknowledged
+
+# Each message can be retransmitted Retries times, so with LossBudget <=
+# Retries a correct protocol always finishes: deadlock checking stays ON for
+# every fault model of this benchmark (keep loss budgets <= Retries).
+deadlock_check_disabled_when: []
+
+handwritten_fault_model: crash_dup
+
+# State invariants that express progress (a violation is a DEADLOCK).
+progress_invariants: [ProgressPossible]
+
+fair_spec: FairSpec
+liveness_properties: [EventuallyAllAcknowledged]
+
+# Configurations must keep LossBudget <= Retries (checked by make_config).
+max_loss_param: Retries
+
+message_sources:
+  ReceiverOnData: toR[i]
+  SenderOnAck: toS[i]
+
+# Which synthesised handler each TLA+ action belongs to (used by the
+# counterexample-guided local-search baseline).
+action_handlers:
+  ReceiverOnData: on_data
+  SenderOnAck: on_ack
+
+# CHANGELOG
+# NOTE v2: protocol and fault steps are separated; progress is the
+#     invariant ProgressPossible (ENABLED <<ProtocolNext>>_vars); in v1 an
+#     enabled loss/crash step could mask a stuck protocol in TLC's deadlock check.
+# v1 (2026-12-09): initial version (pilot_random).
+# v2 (2026-12-13): liveness property EventuallyAllAcknowledged under
+#     WF_vars(ProtocolNext); template and safety properties unchanged.

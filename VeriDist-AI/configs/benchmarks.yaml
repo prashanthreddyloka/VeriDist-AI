@@ -1,0 +1,56 @@
+# Verification configurations per benchmark (TRUSTED), version 2.
+#
+# training      used inside the generate-verify-repair loop; its
+#               counterexamples may be fed back.
+# exploratory   evaluated automatically once a run has selected a candidate;
+#               used for analysis while the study design is still evolving.
+#               NEVER fed back to a model.
+# confirmatory  reserved: evaluated only by `veridist confirm <experiment>`,
+#               once, after the experiment is finished and its analysis plan
+#               is frozen. Results are written once and never overwritten.
+#
+# Each held-out tier has three kinds:
+#   scale_only        larger instance, SAME fault model as training
+#   fault_only        training scale, a DIFFERENT fault model
+#   scale_and_fault   larger instance AND a different fault model
+# A held-out configuration identical to the training configuration is
+# dropped automatically. Fault models unsupported by a benchmark are skipped
+# (and listed in the experiment manifest).
+#
+# The v1 layout (training + held_out.scales + held_out.extra_fault_models)
+# used by pilot_random is preserved in git history (commit c636b6a).
+
+mutual_exclusion:
+  training: {scale: {N: 2, MaxReq: 2}}
+  exploratory:
+    scale_only: [{N: 3, MaxReq: 2}]
+    fault_only: [dup1, reorder, loss1, dup1_reorder]
+    # reorder_loss1 is not a training fault model of any planned experiment,
+    # so every experiment gets a scale-and-fault check.
+    scale_and_fault: [{scale: {N: 3, MaxReq: 2}, fault: reorder_loss1}]
+  confirmatory:
+    scale_only: [{N: 2, MaxReq: 3}]
+    fault_only: [duplication, dup_reorder, dup1_reorder_loss1]
+    scale_and_fault: [{scale: {N: 2, MaxReq: 3}, fault: dup_reorder}]
+
+reliable_delivery:
+  training: {scale: {K: 2, Retries: 2, Cap: 2}}
+  exploratory:
+    scale_only: [{K: 3, Retries: 2, Cap: 2}]
+    fault_only: [dup1, reorder, loss1, crash1]
+    scale_and_fault: [{scale: {K: 3, Retries: 2, Cap: 2}, fault: crash1}]
+  confirmatory:
+    scale_only: [{K: 2, Retries: 3, Cap: 3}]
+    fault_only: [dup1_crash1, reorder_crash1, all1]
+    scale_and_fault: [{scale: {K: 2, Retries: 3, Cap: 3}, fault: all1}]
+
+consensus:
+  training: {scale: {NAcc: 3, MaxBallot: 2}}
+  exploratory:
+    scale_only: [{NAcc: 3, MaxBallot: 3}]
+    fault_only: []          # single network model (message set)
+    scale_and_fault: []
+  confirmatory:
+    scale_only: [{NAcc: 4, MaxBallot: 2}]
+    fault_only: []
+    scale_and_fault: []

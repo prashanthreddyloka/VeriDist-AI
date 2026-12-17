@@ -1,0 +1,28 @@
+{
+  "protocol_id": "no_dedup",
+  "benchmark": "reliable_delivery",
+  "rationale": "Defect: no deduplication at all; any duplicate or retransmission re-applies the effect.",
+  "rules": [
+    {
+      "handler": "on_data",
+      "accept_guards": [],
+      "wait_guards": [],
+      "effects": [
+        "apply_effect",
+        "send_ack"
+      ],
+      "reject_effects": []
+    },
+    {
+      "handler": "on_ack",
+      "accept_guards": [
+        "ack_matches_current"
+      ],
+      "wait_guards": [],
+      "effects": [
+        "advance_next"
+      ],
+      "reject_effects": []
+    }
+  ]
+}

@@ -1,0 +1,33 @@
+{
+  "protocol_id": "volatile_dedup_only",
+  "benchmark": "reliable_delivery",
+  "rationale": "Defect: deduplication state is volatile; after a receiver crash a retransmitted message is applied a second time.",
+  "rules": [
+    {
+      "handler": "on_data",
+      "accept_guards": [
+        "id_not_in_volatile_dedup"
+      ],
+      "wait_guards": [],
+      "effects": [
+        "apply_effect",
+        "record_volatile_dedup",
+        "send_ack"
+      ],
+      "reject_effects": [
+        "send_ack_on_reject"
+      ]
+    },
+    {
+      "handler": "on_ack",
+      "accept_guards": [
+        "ack_matches_current"
+      ],
+      "wait_guards": [],
+      "effects": [
+        "advance_next"
+      ],
+      "reject_effects": []
+    }
+  ]
+}

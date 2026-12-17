@@ -1,0 +1,30 @@
+# FROZEN: expected outcomes under benchmark/verification version 1 (pilot_random).
+# Expected TLC outcomes at the training scale (N=2, MaxReq=2), established by
+# manual analysis of each defect and confirmed by TLC. Used as a regression
+# test of the whole verification pipeline (tests/test_verifier.py).
+# Format: candidate_id: {fault_model: OUTCOME[/ViolatedProperty]}
+ref_request_id_coordinator:
+  {normal: PASS, duplication: PASS, reordering: PASS, dup_reorder: PASS, loss: PASS}
+stale_release_by_process:
+  # FIFO channels deliver the duplicate release before the new request, so
+  # the defect needs duplication AND reordering to manifest.
+  {normal: PASS, duplication: PASS, reordering: PASS, dup_reorder: SAFETY_VIOLATION/ReleaseIntegrity, loss: PASS}
+no_owner_check:
+  {normal: SAFETY_VIOLATION/MutualExclusion, duplication: SAFETY_VIOLATION/MutualExclusion,
+   reordering: SAFETY_VIOLATION/MutualExclusion, dup_reorder: SAFETY_VIOLATION/MutualExclusion,
+   loss: SAFETY_VIOLATION/MutualExclusion}
+anonymous_grants:
+  {normal: PASS, duplication: SAFETY_VIOLATION/RequestIntegrity, reordering: PASS,
+   dup_reorder: SAFETY_VIOLATION/RequestIntegrity, loss: PASS}
+defer_stale_messages:
+  # Head-of-line blocking only exists with FIFO channels.
+  {normal: PASS, duplication: DEADLOCK, reordering: PASS, dup_reorder: PASS, loss: PASS}
+no_freshness_check:
+  {normal: PASS, duplication: DEADLOCK, reordering: PASS, dup_reorder: DEADLOCK, loss: PASS}
+never_releases:
+  # Under "loss" deadlock checking is disabled (loss without retransmission
+  # legitimately blocks progress), so only safety + non-vacuity are checked.
+  {normal: DEADLOCK, duplication: DEADLOCK, reordering: DEADLOCK, dup_reorder: DEADLOCK, loss: PASS}
+never_grants:
+  {normal: DEADLOCK, duplication: DEADLOCK, reordering: DEADLOCK, dup_reorder: DEADLOCK,
+   loss: VACUOUS/NoClientEverInCS}

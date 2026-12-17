@@ -1,0 +1,43 @@
+{
+  "protocol_id": "promise_without_history",
+  "benchmark": "consensus",
+  "rationale": "Defect: promises never report previously accepted values.",
+  "rules": [
+    {
+      "handler": "on_prepare",
+      "accept_guards": [
+        "ballot_above_promise"
+      ],
+      "wait_guards": [],
+      "effects": [
+        "raise_promise",
+        "send_promise_without_history"
+      ],
+      "reject_effects": []
+    },
+    {
+      "handler": "on_accept",
+      "accept_guards": [
+        "ballot_not_below_promise"
+      ],
+      "wait_guards": [],
+      "effects": [
+        "record_accepted",
+        "raise_promise",
+        "send_accepted"
+      ],
+      "reject_effects": []
+    },
+    {
+      "handler": "on_promises",
+      "accept_guards": [],
+      "wait_guards": [
+        "promises_from_majority"
+      ],
+      "effects": [
+        "propose_highest_reported_value"
+      ],
+      "reject_effects": []
+    }
+  ]
+}

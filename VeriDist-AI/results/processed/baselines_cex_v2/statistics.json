@@ -1,0 +1,62 @@
+{
+  "mutual_exclusion / dup_reorder / cex_local_search": {
+    "success_counts": {
+      "S0": [
+        1,
+        30
+      ]
+    },
+    "pairwise_fisher_holm": [],
+    "logrank": []
+  },
+  "mutual_exclusion / duplication / cex_local_search": {
+    "success_counts": {
+      "S0": [
+        1,
+        30
+      ]
+    },
+    "pairwise_fisher_holm": [],
+    "logrank": []
+  },
+  "mutual_exclusion / normal / cex_local_search": {
+    "success_counts": {
+      "S0": [
+        5,
+        30
+      ]
+    },
+    "pairwise_fisher_holm": [],
+    "logrank": []
+  },
+  "reliable_delivery / dup_reorder / cex_local_search": {
+    "success_counts": {
+      "S0": [
+        5,
+        30
+      ]
+    },
+    "pairwise_fisher_holm": [],
+    "logrank": []
+  },
+  "reliable_delivery / duplication / cex_local_search": {
+    "success_counts": {
+      "S0": [
+        7,
+        30
+      ]
+    },
+    "pairwise_fisher_holm": [],
+    "logrank": []
+  },
+  "reliable_delivery / normal / cex_local_search": {
+    "success_counts": {
+      "S0": [
+        6,
+        30
+      ]
+    },
+    "pairwise_fisher_holm": [],
+    "logrank": []
+  }
+}
